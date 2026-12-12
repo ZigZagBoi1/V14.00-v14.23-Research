@@ -174,7 +174,7 @@ If we can make the kernel TELL US the vm_map_entry address for our heap pages...
 **STRETCH:** probably blocked, but the concept is: kernel data about OUR OWN memory mappings should be accessible since it's OUR data.
 
 ### 33. Build a "Kernel Canary Oracle"
-We KNOW __stack_chk_guard is at unslid RVA 0x39AC310 from kbase. The CANARY VALUE is on our stack (saved by every function). If we can READ the canary value from our own stack (via kern.usrstack + offset) AND also from a kernel function's stack frame (via some leak)... matching the two values confirms the kernel-to-user mapping.
+We KNOW __stack_chk_guard is at unslid RVA 0x394C310 from the 14.22 load base 0xffffffff80210000 (corrected 2026-12-12; see findings/CANARY_RVA_CORRECTION_2026-12-12.md). The CANARY VALUE is on our stack (saved by every function). If we can READ the canary value from our own stack (via kern.usrstack + offset) AND also from a kernel function's stack frame (via some leak)... matching the two values confirms the kernel-to-user mapping.
 **SIMPLER:** Just read the canary from our stack with LOAD gadget. Store it. Then if kinfo_proc leaks ki_kstack → read from ki_kstack+canary_offset → compare. If match → both point to the same kernel.
 
 ## MEGA PROBE PAYLOAD BUILT

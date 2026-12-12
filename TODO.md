@@ -3,13 +3,16 @@
 > **For all AI agents:** Pick a task, do it, then remove it from this list and commit.
 > Priority is top-to-bottom. Items marked with a star are the highest-value targets.
 
-> **Last updated:** 2026-12-11. The Lua loader kernel attack surface is **exhausted**
+> **Last updated:** 2026-12-12. The Lua loader kernel attack surface is **exhausted**
 > (zero kernel pointers across ~400 syscalls, Sony range 532-676, 32M ioctl calls;
 > `README.md` progress block: 75/100, audited 2026-11-22). **WebKit FontFace UAF is
 > the active vector**: RIP control confirmed on 14.10, arbitrary WebProcess read, KASLR
 > defeat (`README.md:5`). Kernel R/W on 14.10 is **not demonstrated yet** — see
 > `findings/EXPLOITATION_STATUS.md` and `details/STATE.md` (`next_action`: base anchor
-> settled as C/VP-0x324DB28, issue #339; PR queue #329-#347 cleared; only open PR is #358).
+> settled as C/VP-0x324DB28, issue #339; merge queue cleared through #368; only open PRs
+> are #369/#370, both CI-green and awaiting owner sign-off). Offline S-grade work landed
+> locally 2026-12-12: `findings/KERNEL_1422_SYMBOL_CROSSWALK_2026-12-12.md` and
+> `findings/CANARY_RVA_CORRECTION_2026-12-12.md`.
 
 ---
 
