@@ -211,6 +211,7 @@
 | retStatic = 0x868650 (KASLR derivation offset, alternate anchor) | STATE.md | 2026-11-29 |
 | prison0 RVA: 0x2C26FE0, rootvnode: 0x1E3B510 | verified_offsets_14.22.md | 2026-11-29 |
 | pidhashtbl: 0x15B9E38, allproc: 0x15B9EA0 | verified_offsets_14.22.md | 2026-11-29 |
+| Correction 2026-12-12 to the 2026-12-04 canary-RVA row above: `__stack_chk_guard` unslid = `0xffffffff83b5c310`; with the committed 14.22 load base `0xffffffff80210000` its RVA is `0x394C310`, i.e. the older RVA was `0x60000` too high. The collab slide math uses the absolute and is unaffected. Static recompute; doc: findings/CANARY_RVA_CORRECTION_2026-12-12.md | static recompute + tools/validate_canary_rva.py | 2026-12-12 |
 
 ## 14.00 mitigations (collab, confirmed on console, 2026-12-04)
 

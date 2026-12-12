@@ -38,7 +38,7 @@ All absolutes are cited from `findings/kernel/verified_offsets_14.22.md` (confir
 | `allproc_lock` (sx) | `0xffffffff837c9e80` | `0x35B9E80` | [I] | findings/kernel/verified_offsets_14.22.md (confirmed). NOTE: findings/kernel/sysctl_oid_krw_technique.md lists `allprocLock = 0x35c9e80` (differs by `0x10000`); using the verified_offsets absolute, RVA = `0x35B9E80`. Reconcile the `0x10000` gap before relying on it. |
 | `proctree_lock` (sx) | `0xffffffff837c9e60` | `0x35B9E60` | [I] | findings/kernel/verified_offsets_14.22.md (confirmed). |
 | `zombproc` | `0xffffffff837c9e28` | `0x35B9E28` | [I] | findings/kernel/verified_offsets_14.22.md (probable, procinit). |
-| `__stack_chk_guard` | `0xffffffff83b5c310` | `0x394C310` | [I]/[R] | findings/kernel/verified_offsets_14.22.md (confirmed canary); collab KASLR anchor (findings/kernel/DISCOVERIES.md). NOTE: findings/kernel/DISCOVERIES.md states RVA `0x39AC310`; recomputed from load base = `0x394C310` (gap `0x60000`). The ABSOLUTE is the cross-doc-consistent value; reconcile the RVA before pinning. |
+| `__stack_chk_guard` | `0xffffffff83b5c310` | `0x394C310` | [I]/[R] | findings/kernel/verified_offsets_14.22.md (confirmed canary); collab KASLR anchor (findings/state/DISCOVERIES.md). RVA reconciled 2026-12-12: absolute minus load base `0xffffffff80210000` = `0x394C310`; the older collab RVA was `0x60000` too high. Absolute is cross-doc consistent; see findings/CANARY_RVA_CORRECTION_2026-12-12.md. |
 
 ### 1b. sysctl OIDs for the kind-flip R/W technique
 
@@ -166,6 +166,6 @@ Why this is assumption-plus-anchor and not a measured diff:
 
 1. Source "RVA" columns use at least three different bases (load base `0x80210000`, `0x82210000`, and `0x80000000`). Table 1 recomputes from the load base; `rootvnode`, `allproc`, `pidhashtbl`, and `__stack_chk_guard` RVAs here deliberately DIFFER from the source docs. Confirm which base the downstream code (kernel.js / payload.js, POCs/) actually uses before wiring these in.
 2. `allproc_lock` absolute (`0xffffffff837c9e80`, verified_offsets) vs sysctl doc RVA (`0x35c9e80`) differ by `0x10000`. Unreconciled.
-3. `__stack_chk_guard` RVA: `0x394C310` (recomputed) vs `0x39AC310` (findings/kernel/DISCOVERIES.md). The absolute `0xffffffff83b5c310` is cross-doc consistent; the RVA is not. Reconcile before using it as the slide anchor.
+3. ~~`__stack_chk_guard` RVA reconciliation~~ CLOSED 2026-12-12: `0x394C310` is the absolute-minus-load-base result; the older collab RVA was `0x60000` too high. The slide math uses the absolute and was unaffected. Correction doc: findings/CANARY_RVA_CORRECTION_2026-12-12.md.
 4. The AF_ROUTE leak is grade S for exactly one 14.00 boot. Multi-boot reproducibility and an absolute slide remain reporter-only `[R]`. Do not promote to `[M]` without more boots byte-verified offline.
 5. No 14.00 kernel R/W primitive is demonstrated (findings/kernel/DISCOVERIES.md: races and dmem dead on 14.00; H5 is a 14.22 static candidate only). This offset map is the target for a primitive that does not yet exist on 14.00, not a drop-in for a working one.

@@ -59,6 +59,8 @@ SAFE_TEST_MODULES = (
     "tools.test_tester_hub_stages",
     "tools.test_umtx454_correction",
     "tools.test_v88_forge_geometry",
+    "tools.test_validate_1422_symbol_crosswalk",
+    "tools.test_validate_canary_rva",
     "tools.test_validate_galberik_offsets",
     "tools.test_validate_p693_free",
     "tools.test_validate_p973_got_transfer",
