@@ -2,9 +2,10 @@
 
 Open, reproducible security research. Each document below records a **demonstrated stage** of the
 WebKit → kernel chain: what it does, how it was produced, the exact evidence behind it, and - just
-as importantly - what it does **not** establish. Nothing here claims arbitrary kernel read/write or a
-working jailbreak; those are in active development and are not credited until their evidence gate is
-met (`../findings/PROGRESS_AUDIT.md`).
+as importantly - what it does **not** establish. Nothing here claims arbitrary virtual-address kernel
+read/write or a working jailbreak. POC 12 reports a physical-page kernel memory read plus a per-boot
+KASLR slide leak on 14.00 ([R]); arbitrary kernel read/write remains in active development and is not
+credited until its evidence gate is met (`../findings/PROGRESS_AUDIT.md`).
 
 ## How to read these
 
@@ -43,6 +44,12 @@ are included because mapping the kernel attack surface is real work; they are **
 | [10](10-jailbreak-endgame-ucred.md) | Jailbreak endgame | The ucred/rootvnode patch roadmap that begins "we have kernel read/write" - a capability the project has not achieved. |
 | [11](11-namedobj-heap-spray-primitive.md) | namedobj heap-spray primitive | **Confirmed on 14.00 [M]:** namedobj_create/delete (557/558) alloc/free/reclaim on the 32-byte malloc zone - a real heap-grooming primitive (not kernel R/W). The one kernel-touching primitive here that is measured on hardware, not static analysis. |
 
+## Kernel memory disclosure (reported on 14.00, [R])
+
+| # | Stage | What it is |
+|---|---|---|
+| [12](12-gpu-stale-pte-kernel-read.md) | Kernel memory read + deterministic KASLR | GPU stale PTE on a freed shm page reclaims kernel thread stacks and reads 16 KiB of live kernel stack via PM4 DMA; an independent AF_ROUTE stack over-read yields the per-boot slide. Physical-page read, not VA-selected; the raw capture is not committed here. [R] |
+
 ## Full-chain candidates, ranked by honest odds
 
 The ranked index [00-FULL-CHAINS-RANKED.md](00-FULL-CHAINS-RANKED.md) composes the primitives above into
@@ -54,12 +61,14 @@ not a menu of working exploits.
 
 ## Chain status (honest)
 
-Stages 01-06 are demonstrated browser/userland primitives and attack-surface measurements. They do
-**not** yet compose into controlled kernel memory corruption. The kernel-bug docs (07-10) and the
-full-chain candidates are **static analysis only**: nothing from the corruption stage onward has run
-on a console. The chain is assembled in code but has **no on-device end-to-end run**, and every
-on-device kernel-R/W check in the rubric is 0. What is missing is a kernel *read* at a known
-address - not the base, which the stage-05 oracle already measures per boot (on 14.10). See
+Stages 01-06 are demonstrated browser/userland primitives and attack-surface measurements. POC 12
+additionally reports a physical-page kernel memory read and per-boot KASLR slide leak on 14.00 ([R])
+through the stale GPU-PTE path; that is not an arbitrary virtual-address read and does not provide
+controlled kernel memory corruption. The kernel-bug docs (07-10) and the full-chain candidates are
+**static analysis only**: nothing from the corruption stage onward has run on a console. The chain is
+assembled in code but has **no on-device end-to-end run**, and every on-device kernel-R/W check in the
+rubric is 0. What is still missing is an address-selected kernel read at a known VA and a reliable
+write; the stage-05 oracle already measures the base per boot (on 14.10). See
 `../findings/PROGRESS_AUDIT.md` for the full weighted rubric.
 
 ## Independent confirmations and refutations
