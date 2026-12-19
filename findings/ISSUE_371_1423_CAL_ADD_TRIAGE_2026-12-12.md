@@ -13,6 +13,16 @@ Sources: https://github.com/ZigZagBoi1/V14.00-v14.23-Research/issues/371 ,
 (https://raw.githubusercontent.com/WebKit/WebKit/main/Source/WebCore/css/FontFaceSet.cpp ,
 https://raw.githubusercontent.com/WebKit/WebKit/main/Source/WebCore/css/CSSFontFace.cpp ).
 
+## Correction 0 (2026-12-19): F24 is WITHDRAWN as unfulfillable
+
+The `F24` ask in §F24 below is WITHDRAWN as of 2026-12-19: it presupposed a
+reclaimed WINNER immediately before `add()`, and 14.23 now shows no reclaim at
+all (`findings/FW1423_FONTFACE_ENTRY_NOLEAK_2026-12-18.md:14,:17-24`). With no
+WINNER to write into, an exact-tuple run cannot be performed. The eleven-field
+tuple is retained below as a source-derived 14.10 reference only — not as a
+run instruction. No console was run and no grade is promoted by this
+correction; all external 14.23 facts quoted here stay reporter-grade `[R]`.
+
 ## What is actually new
 
 The reporter has a 14.23 console and reaches `CAL_ADD` with `stages=12` and
@@ -63,21 +73,35 @@ pointer is written by `configure_map_face()` and is present in every
 successful calibration. F22 C1 writes a pointer at `+0x08` but the report also
 rewrites `+0x00`, which on our build is a refcount, not a variant index.
 
-## Hypothesis ranking (offline judgment)
+## Hypothesis ranking (offline judgment, revised 2026-12-19)
 
-1. **Head mismatch (most testable).** No valid properties pointer at `+0x08`,
-   no variant tag at `+0x10`, and no refcount at `+0x00`. A single exact-shape
-   variant can settle this; 27 blind shapes did not test it as one tuple.
-2. **Object grew past 192 bytes.** The issue's own hypothesis (c). Plausible,
-   but `stages=12` and engine writes at `+0x58`/`+0x68` argue the reclaim and
-   those two members are still in the 192-byte lane.
-3. **Guard changed on 14.23.** Cannot be excluded offline; needs the
-   differential probes below before claiming a Sony-specific guard.
+1. **No reclaim / backing alias (FIRST).** `face.backing()` may not resolve to
+   the forged carrier at all (ogscriptkid, issue #373 comment
+   2026-12-12T20:01:31Z `[R]`); in that case no byte variant can distinguish
+   the cases, which is the shape of 27 identical failures. Independently,
+   `findings/FW1423_FONTFACE_ENTRY_NOLEAK_2026-12-18.md:14,:17-24` records 21
+   F1-NOLEAK boots plus 11 full-chain boots, all
+   `INCONCLUSIVE_THENABLE_WINNER_MISS` with `stages=0` and `W/T/WT=0` — no
+   WINNER exists to write into.
+2. **Head mismatch (DEMOTED 2026-12-19).** Still source-supported, but not
+   directly testable: the `+0x00` value must first be reconciled — 3 is the
+   engine-written post-trap value, while the chain forges `0x100` at
+   `FACE_REF_OFFSET` (`exploit/webkit/arw.js:27` and `:482`; lubaxe, issue #373
+   comment 2026-12-13T05:02:58Z `[R]`).
+3. **Object grew past 192 bytes** and **guard changed on 14.23** remain lower
+   ranked and unmodified by this correction.
 
-## F24 — one decisive, non-blind probe
+## F24 — one decisive, non-blind probe (RETIRED 2026-12-19: unfulfillable)
 
-Ask the console owner to write the *exact 14.10 proven tuple* into the winner
-immediately before `add()`, rather than another sweep:
+WITHDRAWN 2026-12-19 — do not issue this as a console ask. It presupposed a
+reclaimed WINNER immediately before `add()`. Issue #371 comments through
+2026-12-14T20:46:44Z report runs 9-22, all
+`INCONCLUSIVE_THENABLE_WINNER_MISS` before WINNER/CAL_ADD; the last comment
+proposes only one 256/192 `page-reload-only` run linked to `previousRun=22`,
+then stopping repeated carrier sizes if F13C again reports no changed bytes
+(`[R]`). No WINNER exists to write the tuple into, so the exact-tuple run
+cannot be performed. The tuple below is retained byte-for-byte as a
+source-derived 14.10 reference only:
 
 ```
 +0x00 = 3                         (engine refcount)
@@ -93,9 +117,37 @@ immediately before `add()`, rather than another sweep:
 +0x85 = 0, +0x87 = 0
 ```
 
-Then read back all eleven fields and beacon them before calling `add()`. If it
-still throws, head mismatch is closed and the next probes should target guard
-identity, not bytes.
+Do not reissue the tuple above as a run instruction: with no reclaimed WINNER
+on 14.23 there is no object to write it into, and repeating it as a console ask
+would send the next session down a dead end. One static conflict is worth
+recording for the offline record: F24 prescribes `+0x00 = 3` ("engine
+refcount"), while the live chain's `configure_map_face()` forges `0x100` at
+`FACE_REF_OFFSET` (`exploit/webkit/arw.js:482`; lubaxe, issue #373 comment
+2026-12-13T05:02:58Z `[R]`). 3 is defensible as the engine-written post-trap
+14.10 value, but the two are not the same byte state.
+
+## Correction 3 — downstream evidence that retires F24 (offline, 2026-12-19)
+
+- Issue #371, runs 9-22 (comments through 2026-12-14T20:46:44Z): every run
+  `INCONCLUSIVE_THENABLE_WINNER_MISS` before WINNER/CAL_ADD, `stages=0`,
+  `W/T/WT=0`, no WINNER/CAL_ADD/timeout/OOM/crash/disconnect; final comment
+  proposes one 256/192 `page-reload-only` run then stopping repeated carrier
+  sizes — `[R]`.
+- Issue #373 review-as-issue comments: ogscriptkid 2026-12-12T20:01:31Z
+  (`face.backing()` may not resolve to the forged carrier, so no byte variant
+  distinguishes it) and lubaxe 2026-12-13T05:02:58Z (`+0x00 = 3` vs the
+  chain's `0x100` at `FACE_REF_OFFSET`) — both `[R]`.
+- Local, reporter-grade negative result:
+  `findings/FW1423_FONTFACE_ENTRY_NOLEAK_2026-12-18.md:14` (21× F1-NOLEAK),
+  `:17-24` (11 full-chain boots, `stages=0`,
+  `INCONCLUSIVE_THENABLE_WINNER_MISS`, `W/T/WT=0`), `:26-32` (Sony patched
+  free/reclaim, not the JS surface).
+- Static pins: `exploit/webkit/arw.js:27` (`FACE_REF_OFFSET = 0`) and `:482`
+  (`put32(winner_view, FACE_REF_OFFSET, 0x100)`), against this doc:83
+  (pre-correction line of the `+0x00 = 3` tuple row, now in §F24 above).
+
+Consequence: no `[M]` is claimed here and no grade is promoted; all 14.23
+facts remain `[R]`, and F24 stands retired as unfulfillable.
 
 ## Two cheap discriminators before more heap work
 
@@ -111,6 +163,10 @@ identity, not bytes.
   that directly identifies the variant index and properties pointer without
   guessing a libc++ layout.
 
+Both discriminators are contingent on first reaching a forged carrier; after
+the 2026-12-19 correction they are retained as offline design, not a console
+ask.
+
 ## Scope gates
 
 This note does not claim a 14.23 exploit, does not assert Sony's WebKit version
@@ -118,3 +174,5 @@ or guard implementation, and does not validate any 14.23 byte. All 14.23 facts
 are quoted from the issue and remain `[R]`. The validator
 `tools/validate_issue371_triage.py` pins the `arw.js` offsets/disarm writes
 this note relies on; if the live chain changes, the note must be re-audited.
+
+The 2026-12-19 correction adds no console result and promotes no grade.
