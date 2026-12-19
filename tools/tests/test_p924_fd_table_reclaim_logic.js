@@ -113,7 +113,7 @@ function makeKernel(mode, state) {
   };
 }
 
-function runScenario(mode) {
+function runScenario(mode, opts) {
   const stage_buf = new ArrayBuffer(STAGE_SIZE);
   const stage_view = new DataView(stage_buf);
   const state = { view: stage_view };
@@ -122,6 +122,9 @@ function runScenario(mode) {
   const beacons = [];
   const native_context = { stage: { backing: BACKING }, targets: T };
   const gt = {};
+  // The operator injects a MEASURED 14.10 shm_ops here after the GPU-DMA bootstrap (p926).
+  // Without it, p924 must withhold the round-17 ioctl (a wrong f_ops is a kernel indirect call).
+  if (opts && opts.shmOps !== undefined) gt.P924_SHM_OPS_14_10 = opts.shmOps;
 
   const read_memory = (address, length, label) => {
     const rel = Number(address) - BACKING;
@@ -190,12 +193,27 @@ const check = (tag, ok, detail) => { results.push(!!ok); console.log((ok ? 'PASS
   check('[happy] P924_SCAN beacon with hitFd=3072', s.beacons.some(b => b.includes('P924_SCAN') && b.includes('hitFd=3072')),
     s.beacons.filter(b => b.includes('SCAN')).join('; '));
   check('[happy] hitSlot=0 (slot 0 reads shm_ops)', s.beacons.some(b => b.includes('hitSlot=0')));
-  check('[happy] kernel read happened', s.kernel.kReads > 0, 'kReads=' + (s.kernel.kReads || 0));
+  // Safe-by-default: with no MEASURED 14.10 shm_ops, the round-17 ioctl is withheld (a wrong
+  // f_ops is a kernel indirect call = panic). The reclaim is still confirmed by the scan.
+  check('[happy] ioctl WITHHELD (P924_BLOCKED)', s.beacons.some(b => b.startsWith('P924_BLOCKED ')),
+    s.beacons.filter(b => b.includes('BLOCKED')).join('; '));
+  check('[happy] no kernel read without a measured shm_ops', (s.kernel.kReads || 0) === 0,
+    'kReads=' + (s.kernel.kReads || 0));
   // pm4-count flags because the CMD page (0x600000000) is outside the modelled stage.
   // On the console CMD is a real GPU-readable page; in the dry-run it is unmapped.
   // This is expected: the lint reads the submit's argument and cannot follow the ibd
   // into unmodelled memory. The rule is not broken; the model is incomplete.
   semantic.expectRules(check, '[happy] ', s.lint, ['pm4-count']);
+}
+
+// with a MEASURED 14.10 shm_ops injected -> the ioctl read is allowed to fire
+{
+  const s = runScenario('happy', { shmOps: 0xffffffffdeadbeefn });
+  check('[measured] no death', !s.died, s.died || 'alive');
+  check('[measured] kernel read happened', (s.kernel.kReads || 0) > 0, 'kReads=' + (s.kernel.kReads || 0));
+  check('[measured] ioctl NOT withheld', !s.beacons.some(b => b.startsWith('P924_BLOCKED ')),
+    s.beacons.filter(b => b.includes('BLOCKED')).join('; '));
+  check('[measured] P924_SCAN still reports the landed fd', s.beacons.some(b => b.includes('P924_SCAN') && b.includes('hitFd=3072')));
 }
 
 // gc_refused
