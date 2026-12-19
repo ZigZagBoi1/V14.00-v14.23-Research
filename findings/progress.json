@@ -281,7 +281,7 @@
   ],
   "inventory": {
     "lua_probe_files": 3544,
-    "js_probe_files": 122,
+    "js_probe_files": 123,
     "html_probe_files": 402,
     "text_result_files": 4397,
     "phase_dirs": 62
