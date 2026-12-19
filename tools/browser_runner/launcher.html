@@ -119,6 +119,12 @@ h2 { color: #ff0; font-size: 14px; margin-top: 20px; }
 <button class="probe-btn" style="background:#066;color:#6ff;border-color:#6ff;" onclick="navigate('/f4x')">
   [f4x] LINEDASH OOB GROOM — getLineDash reads past setLineDash([1.1,2.2,3.3]) into adjacent heap (f4w: returned 6 not 3). Groom heap with 300 canvas ctx (768B, vtable+0=eboot, m_canvas+32=heap), read getLineDash raw bits baseline/groom/save20 + pointer scan. Leaks ctx vtable/m_canvas as doubles
 </button>
+<button class="probe-btn" style="background:#066;color:#6ff;border-color:#6ff;" onclick="navigate('/f4y')">
+  [f4y] INLINE OVERFLOW SWEEP — same-type reclaim, sentinels on R, save x1..x10 reading raw lw/ml/ga/sb/sox/soy/ldo each step (if inline cap>=2, state[N] overflows ctx C+768+ into adjacent heap/ctx tail), setLineDash sweep 1-16 + getLineDash raw, innerCtx.canvas. Catches ctx vtable/m_canvas/backing-store ptrs
+</button>
+<button class="probe-btn" style="background:#066;color:#6ff;border-color:#6ff;" onclick="navigate('/f4z')">
+  [f4z] STALE M_SIZE DESYNC — V650 trigger bmr+alpha but getter save x3 (freed ctx m_size=4). Same-type reclaim spray[k] (m_size=1). If innerCtx reads STALE m_size=4 -> state[3] at C+1328 PAST ctx into adjacent heap (groomed ctx vtables). Reads lw/ml/ga/sb/sox/soy/ldo raw + ptr scan. Leaks adjacent heap pointers
+</button>
 <button class="probe-btn" style="background:#630;color:#fa0;border-color:#fa0;" onclick="navigate('/f5')">
   [f5] canvas info-leak strategies A–E (pixel/shadow/gradient/toDataURL/double-UAF) — the path to addrof
 </button>

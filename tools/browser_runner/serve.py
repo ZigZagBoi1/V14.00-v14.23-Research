@@ -111,6 +111,8 @@ STATIC = {
     '/f4v': PROJECT / 'probes' / 'fw1423' / 'f4v-two-stage.html',
     '/f4w': PROJECT / 'probes' / 'fw1423' / 'f4w-state-calib.html',
     '/f4x': PROJECT / 'probes' / 'fw1423' / 'f4x-linedash-oob.html',
+    '/f4y': PROJECT / 'probes' / 'fw1423' / 'f4y-overflow-sweep.html',
+    '/f4z': PROJECT / 'probes' / 'fw1423' / 'f4z-stale-msize.html',
     '/f5-canvas-infoleak': PROJECT / 'probes' / 'fw1423' / 'f5-canvas-infoleak.html',
     '/f5-canvas-infoleak.html': PROJECT / 'probes' / 'fw1423' / 'f5-canvas-infoleak.html',
     '/f5': PROJECT / 'probes' / 'fw1423' / 'f5-canvas-infoleak.html',
