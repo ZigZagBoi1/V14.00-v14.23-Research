@@ -25,7 +25,7 @@
     var msg = 'P570-' + tag;
     if (body !== undefined) msg += '-' + body;
     try {
-      new Image().src = BASE + '/beacon.php?tag=' + encodeURIComponent(msg) +
+      new Image().src = BASE + '/beacon/' + encodeURIComponent(msg) +
         '&t=' + (Date.now() - T0);
     } catch(e) {}
   }

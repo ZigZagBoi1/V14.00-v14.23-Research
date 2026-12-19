@@ -12,7 +12,7 @@
 // If IsoHeap is truly disabled on PlayStation (PSFree claim), this should work.
 
 (function() {
-  var B = location.protocol + '//' + location.host + '/beacon.php?tag=';
+  var B = location.protocol + '//' + location.host + '/beacon/';
   function send(msg) {
     try { navigator.sendBeacon(B + encodeURIComponent(msg)); } catch(e) {
       try { new Image().src = B + encodeURIComponent(msg); } catch(e2) {}

@@ -27,7 +27,7 @@ var _imgs=[];for(var i=0;i<300;i++)_imgs.push(new Image());
 var _ix=0;
 function bk(tag,d){
   var img=_imgs[_ix++%300];
-  img.src='/beacon.php?tag=P682-'+encodeURIComponent(tag)+'&data='+encodeURIComponent(String(d).slice(0,900))+'&t='+Date.now();
+  img.src='/beacon/P682-'+encodeURIComponent(tag)+'&data='+encodeURIComponent(String(d).slice(0,900))+'&t='+Date.now();
 }
 
 var _b8=new ArrayBuffer(8),_f64=new Float64Array(_b8),_u32=new Uint32Array(_b8);

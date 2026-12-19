@@ -2,9 +2,9 @@
 
 Open, reproducible security research. Each document below records a **demonstrated stage** of the
 WebKit → kernel chain: what it does, how it was produced, the exact evidence behind it, and - just
-as importantly - what it does **not** establish. Nothing here claims arbitrary kernel read/write or a
-working jailbreak; those are in active development and are not credited until their evidence gate is
-met (`../findings/PROGRESS_AUDIT.md`).
+as importantly - what it does **not** establish. These older POCs predate the
+[retail 14.00 kernel R/W result](../findings/RETAIL_14_00_KERNEL_RW_2026-12-18.md).
+Their 14.10 claims and evidence grades remain scoped to 14.10.
 
 ## How to read these
 
@@ -40,7 +40,7 @@ are included because mapping the kernel attack surface is real work; they are **
 | [07](07-ipmi-h5-double-free.md) | IPMI H5 double-free | disconnect-vs-connect race frees a `ConnectRequest` while a thread holds a stale pointer (syscall 622). The project's primary kernel-bug candidate; reachability untested, second free not established, dominant modeled outcome is a panic. |
 | [08](08-aio-p9-2-submit-cmd-race.md) | AIO P9-2 error-path race | `aio_submit_cmd(669)` post-copyout teardown. Downgraded in-repo (2026-12-10) to static-only / unverified; the conservative reading is same-object cleanup, not a UAF. |
 | [09](09-sysctl-oid-krw-delivery.md) | sysctl OID kind-flip | A kernel R/W **delivery** mechanism that needs a corruption primitive it does not have. |
-| [10](10-jailbreak-endgame-ucred.md) | Jailbreak endgame | The ucred/rootvnode patch roadmap that begins "we have kernel read/write" - a capability the project has not achieved. |
+| [10](10-jailbreak-endgame-ucred.md) | Jailbreak endgame | Earlier ucred/rootvnode roadmap; it is separate from the demonstrated 14.00 GPU DMA route. |
 | [11](11-namedobj-heap-spray-primitive.md) | namedobj heap-spray primitive | **Confirmed on 14.00 [M]:** namedobj_create/delete (557/558) alloc/free/reclaim on the 32-byte malloc zone - a real heap-grooming primitive (not kernel R/W). The one kernel-touching primitive here that is measured on hardware, not static analysis. |
 
 ## Full-chain candidates, ranked by honest odds

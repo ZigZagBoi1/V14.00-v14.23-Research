@@ -68,7 +68,7 @@ trace the libkernel → kernel address chain. But libkernel uses the syscall
 instruction, which doesn't encode the kernel text address.
 
 ### 6. Stack Canary Leak → __stack_chk_guard
-If we can read `__stack_chk_guard` (at kernel_base + 0x19B4C310 on 14.22), and
+If we can read `__stack_chk_guard` (at the 14.22 load base 0xffffffff80210000 + 0x394C310, corrected 2026-12-12), and
 we can find the canary value from a kernel stack frame via info leak, we can
 confirm the KASLR slide by matching the two.
 

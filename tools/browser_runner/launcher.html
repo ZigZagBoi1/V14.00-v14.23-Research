@@ -31,6 +31,59 @@ h2 { color: #ff0; font-size: 14px; margin-top: 20px; }
 <h1>PS5 14.10 WebKit Probes</h1>
 <div class="info">Select a probe to run. Each probe will load in the browser.</div>
 
+<h2>fw1423 — 14.23 offset derivation (run f1 FIRST)</h2>
+<button class="probe-btn" style="background:#050;color:#0f0;border-color:#0f0;" onclick="navigate('/f1-base-magic.html')">
+  [f1] 14.23 base discovery — ELF magic scan from VP (STEP 1, repeat across boots)
+</button>
+<button class="probe-btn" onclick="runF2()">
+  [f2] 14.23 vtable slots + gadget scan — enter RVA from f1 (STEP 2)
+</button>
+<button class="probe-btn" style="background:#550;color:#ff0;border-color:#ff0;" onclick="navigate('/f1-base-magic.html?k=300&pw=300')">
+  [f1 SWEEP A] k=300 carriers, pw=300ms — 14.23 geometry probe
+</button>
+<button class="probe-btn" style="background:#550;color:#ff0;border-color:#ff0;" onclick="navigate('/f1-base-magic.html?k=1000&pw=500')">
+  [f1 SWEEP B] k=1000 carriers, pw=500ms — max small geometry
+</button>
+<button class="probe-btn" style="background:#505;color:#f0f;border-color:#f0f;" onclick="navigate('/f3-canvas-discriminator.html')">
+  [f3] canvas UAF discriminator — PATCHED vs RW_CONFIRMED verdict (FontFace is dead on 14.23)
+</button>
+<button class="probe-btn" style="background:#505;color:#f0f;border-color:#f0f;" onclick="navigate('/f3-canvas-discriminator.html?spray=300&rounds=5')">
+  [f3 BIG] spray=300, rounds=5 — stronger reclaim attempt
+</button>
+<button class="probe-btn" style="background:#036;color:#0cf;border-color:#0cf;" onclick="navigate('/p635')">
+  [p635] CVE-2026-43720 full escalation — 7 phases incl. getImageData byte channel (RUN ON 14.23 NOW)
+</button>
+<button class="probe-btn" style="background:#036;color:#0cf;border-color:#0cf;" onclick="navigate('/p629')">
+  [p629] Canvas2D field offset map — run AFTER p635 to map the aliased state
+</button>
+<button class="probe-btn" style="background:#600;color:#f66;border-color:#f66;" onclick="navigate('/f4')">
+  [f4] canvas double-free → ArrayBuffer + offset map (CRASH_CLASS HIGH — run cold, one boot per attempt)
+</button>
+<button class="probe-btn" style="background:#630;color:#fa0;border-color:#fa0;" onclick="navigate('/f5')">
+  [f5] canvas info-leak strategies A–E (pixel/shadow/gradient/toDataURL/double-UAF) — the path to addrof
+</button>
+<button class="probe-btn" style="background:#630;color:#fa0;border-color:#fa0;" onclick="navigate('/f6')">
+  [f6] canvas leak round 3 (p635g port): safe adjacent / putImageData / measureText / path / lineDash / resize — after f5 came up clean
+</button>
+<button class="probe-btn" style="background:#630;color:#fa0;border-color:#fa0;" onclick="navigate('/f7')">
+  [f7] canvas BMR context (p635h port v3): re-getContext identity / drawImage / toBlob — D→F→E order, crash channels skipped
+</button>
+<button class="probe-btn" style="background:#600;color:#f66;border-color:#f66;" onclick="navigate('/f7?full=1')">
+  [f7 FULL] + createImageBitmap/transfer crash channels (SEGV-confirmed on 14.23 — run LAST, one boot)
+</button>
+<button class="probe-btn" style="background:#600;color:#f66;border-color:#f66;" onclick="navigate('/f7?canvas=1')">
+  [f7 RISKY] + bmr.canvas access (old-FW crash channel — SEGV here is itself a finding)
+</button>
+<button class="probe-btn" style="background:#600;color:#f66;border-color:#f66;" onclick="navigate('/f8')">
+  [f8] intermediate-object reclaim (AB/strings/gradient/Path2D/FontFace) + pre-spray baseline — CRASH_CLASS HIGH, one boot per run, cold
+</button>
+<button class="probe-btn" style="background:#630;color:#fa0;border-color:#fa0;" onclick="navigate('/f9')">
+  [f9] state-stack desync + underflow read (p635f-A port) — last in-repo leak channel; runs after same-type reclaim (safe getters)
+</button>
+<button class="probe-btn" style="background:#050;color:#0f0;border-color:#0f0;" onclick="navigate('/f10')">
+  [f10] APNG two-arm leak probe (crossref pre-registered): truncation arms + APNG×UAF combo + valid control — the decisive V674 replication experiment
+</button>
+
 <h2>Active Probes (Latest)</h2>
 <button class="probe-btn" style="background:#050;color:#0f0;border-color:#0f0;" onclick="navigate('/p579-combined.html')">
   [p579] All-in-one chain test — cold boot, leak+forge in ONE page
@@ -109,6 +162,18 @@ h2 { color: #ff0; font-size: 14px; margin-top: 20px; }
 </button>
 
 <script>
+function runF2() {
+  var rva = prompt('RVA from f1 (F1-RVA- beacon, hex e.g. 0x724db28):');
+  if (!rva) return;
+  var textlo = prompt('Optional textlo (exec PT_LOAD RVA from f1 PHDR, or blank):') || '';
+  var textlen = prompt('Optional textlen (that segment memsz, or blank):') || '';
+  var wins = prompt('Windows across .text (default 64):') || '64';
+  var url = '/f2-slots-gadgets.html?rva=' + encodeURIComponent(rva.trim());
+  if (textlo.trim()) url += '&textlo=' + encodeURIComponent(textlo.trim());
+  if (textlen.trim()) url += '&textlen=' + encodeURIComponent(textlen.trim());
+  if (wins.trim()) url += '&wins=' + encodeURIComponent(wins.trim());
+  navigate(url);
+}
 function navigate(url) {
   // Show status
   var status = document.createElement('div');

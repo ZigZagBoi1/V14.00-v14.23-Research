@@ -8,7 +8,7 @@
 // Uses BigUint64Array to read raw 64-bit values (bypasses DAZ).
 
 (function() {
-  var B = location.protocol + '//' + location.host + '/beacon.php?tag=';
+  var B = location.protocol + '//' + location.host + '/beacon/';
   function send(msg) {
     try { navigator.sendBeacon(B + encodeURIComponent(msg)); } catch(e) {
       try { new Image().src = B + encodeURIComponent(msg); } catch(e2) {}

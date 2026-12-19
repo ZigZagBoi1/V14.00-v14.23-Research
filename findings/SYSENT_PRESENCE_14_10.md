@@ -750,8 +750,22 @@ unreachable rather than as targets. Five of the 13.60 slots in that tail (695-69
   range-checked to `{0..4}` (set_ctl/set_ctr), no call keeps state (enable answers `0` on four
   consecutive calls) and none writes a buffer. That is the silent-success stub shape, not a
   reachable MSR path.
+  **Corrected 2026-12-16:** that reading is wrong. 94aB (2026-10-19) runs the full cycle —
+  563 enable, 565 ctl=0xC0, 566 zero, workload, 567 read — and counter 0 counts retired
+  instructions with linear scaling (`0x934CA8` per 100 sys-624 calls, `0x104C62` per 10)
+  and holds `0x1D88E1` across 564 disable
+  (`details/phase17_new_vectors/94a_pmu_counter_read_sectionB_20261019_185403.txt`).
+  563-566 are a working per-thread PMU control path, not stubs; the "no state" reading of
+  177d was enable idempotence. See `findings/OPMC_PMU_RECONCILIATION_2026-12-16.md`.
 - **567 `opmc_get_ctr` returns `-1`** for all 12 argument layouts tried, including buffered and
   size-and-version header shapes, and has never written a byte. The block has no read path.
+  **Corrected 2026-12-16:** the 12 layouts never included the real ABI. 94a (2026-10-19)
+  found it: (TID, idx, out_ptr) returns 0 and writes the counter for idx 0-5, with ESRCH for
+  TID 0/PID/bogus and EINVAL for idx 6
+  (`details/phase17_new_vectors/94a_pmu_counter_read_20261019_185318.txt`; reconfirmed
+  `..._20261020_151807.txt`). Statics confirm arg1 is a `thr_lookup` TID and the target must
+  be the caller (`findings/FINDINGS.md:1692-1695`). The 177b-d all-`-1` results are this
+  ESRCH behaviour for non-TID shapes, not absence of a read path.
 - **661 `aio_submit`, 665 `aio_get_data`, 668 `aio_create` are absent.** The rest of the AIO
   block exists but rejects every layout (`findings/AIO_RANGE_14_10_EVIDENCE.md`): the context
   they need can only be made by 661, so the range is unreachable by construction.

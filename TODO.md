@@ -3,13 +3,16 @@
 > **For all AI agents:** Pick a task, do it, then remove it from this list and commit.
 > Priority is top-to-bottom. Items marked with a star are the highest-value targets.
 
-> **Last updated:** 2026-12-11. The Lua loader kernel attack surface is **exhausted**
+> **Last updated:** 2026-12-12. The Lua loader kernel attack surface is **exhausted**
 > (zero kernel pointers across ~400 syscalls, Sony range 532-676, 32M ioctl calls;
 > `README.md` progress block: 75/100, audited 2026-11-22). **WebKit FontFace UAF is
 > the active vector**: RIP control confirmed on 14.10, arbitrary WebProcess read, KASLR
 > defeat (`README.md:5`). Kernel R/W on 14.10 is **not demonstrated yet** — see
 > `findings/EXPLOITATION_STATUS.md` and `details/STATE.md` (`next_action`: base anchor
-> settled as C/VP-0x324DB28, issue #339; PR queue #329-#347 cleared; only open PR is #358).
+> settled as C/VP-0x324DB28, issue #339; merge queue cleared through #368; only open PRs
+> are #369/#370, both CI-green and awaiting owner sign-off). Offline S-grade work landed
+> locally 2026-12-12: `findings/KERNEL_1422_SYMBOL_CROSSWALK_2026-12-12.md` and
+> `findings/CANARY_RVA_CORRECTION_2026-12-12.md`.
 
 ---
 
@@ -159,9 +162,9 @@ primitive is still missing. Kernel read/write remains not demonstrated (`README.
 
 ## ★ PRIORITY 2 — Remaining Lua Loader Opportunities (Long Shots)
 
-- [ ] ★ **sys 567 PMU counter read with correct args** — (TID, counter_index, output_ptr) might work as side channel. Lower priority: perf counters bounded to PMC block, LSTAR/GS_BASE unreachable. Kept open: RDMSR via sys 567 returns -1 for all MSR indices (`findings/DEAD_ENDS.md`, probe 54k; `README.md` RDMSR wall), and the INDEX `54i_sys567_pmc_read` / `94a_pmu_counter_read` rows are grade `?` with no claim, so the correct-args PMU side channel is not proven answered.
+- [x] ★ **sys 567 PMU counter read with correct args** — **correct-args clause closed 2026-12-16.** The working ABI `(TID, counter_index, output_ptr)` was found on-console 2026-10-19 (probe 94a: ret=0 for idx 0-5, ESRCH/EINVAL discrimination) and 94aB confirmed a counting hardware counter with linear scaling plus persistent state; the "stub shape / no read path" bullets in SYSENT_PRESENCE were wrong and are corrected. Closer: `findings/OPMC_PMU_RECONCILIATION_2026-12-16.md`. **Residual (bench-only):** side-channel *value* unassessed — (a) 567 with a foreign live TID (statics say caller-only, never measured), (b) secret-dependent workload separation above the 0.3-1.0% jitter floor, (c) event-select semantics beyond ctl 0xC0, (d) sys 626 cmd6 counter scope (per-core vs per-process) given no auth gate.
 - [x] ~~**MapDirectMemory from child thread (546e)**~~ — **retired: superseded.** `findings/DEAD_ENDS.md` records that 546c stages A/B pass and stage C dies inside the MapDM call, and 552a/552c/552e each reach the call and die in fault bytes; the mmap(477)+dmem0 bypass (545h, INDEX grade-`?` row; full R/W in `README.md`) supersedes the child-thread route anyway, within the GPU pool only. Caveat for the maintainer: DEAD_ENDS says "there is no 546e file," but `probes/phase30_mapdirect_loader/546e_mapdm_writeback.lua` exists and has no INDEX run row — the retirement rests on the supersession, not on the file's absence.
-- [ ] ★ **Monitor new FreeBSD CVEs** — watch security advisories for paths reachable on 14.10's FreeBSD 11-based kernel.
+- [x] ★ **Monitor new FreeBSD CVEs** — **closed 2026-12-16 by full-window sweep.** All 92 advisories in the live fork window (SA-16:01..SA-19:26) triaged offline against 14.10: zero live privilege-escalation hypotheses; the 10 surviving candidates are DoS-class, remote-triggered, Intel-only, or exec-gated. Closer: `findings/FREEBSD_SA16_19_WINDOW_TRIAGE_2026-12-16.md`. Residual: none in-window; new advisories remain watch items as they publish.
 
 ## PRIORITY 3 — Documentation & Infrastructure
 

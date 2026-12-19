@@ -35,7 +35,7 @@
   C so any decoder overread has a distinctive adjacent pattern to leak.
 
   Beacon contract: p682 pattern in this directory — pooled Image beacons
-  to /beacon.php?tag=P832-<TAG>&data=<DATA>&t=<ms>, every observable
+  to /beacon/P832-<TAG>&data=<DATA>&t=<ms>, every observable
   beaconed, beacon-before-each-risky-op (native crash loses later
   beacons, never earlier ones).
 
@@ -56,7 +56,7 @@ var _imgs=[];for(var i=0;i<300;i++)_imgs.push(new Image());
 var _ix=0;
 function bk(tag,d){
   var img=_imgs[_ix++%300];
-  img.src='/beacon.php?tag=P832-'+encodeURIComponent(tag)+'&data='+encodeURIComponent(String(d).slice(0,900))+'&t='+Date.now();
+  img.src='/beacon/P832-'+encodeURIComponent(tag)+'&data='+encodeURIComponent(String(d).slice(0,900))+'&t='+Date.now();
 }
 window.addEventListener('error',function(e){
   try{bk('ERR',String(e.message||'error').slice(0,120));}catch(_){}
