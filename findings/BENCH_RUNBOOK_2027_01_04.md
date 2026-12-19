@@ -38,10 +38,13 @@ python tools/state.py row boot-confirm-20270104 --claim "first boot after break:
 
 | # | Probe | What it answers | On failure |
 |---|---|---|---|
-| **1** | p922 | Does the GPU read the page on 14.10? (`GPU_SEES_GPU_PAGE` or refused) | If `dest_mmap_refused` or `cmd_mmap_refused`: run p923 (the mprotect fallback). If `GU_SUBMIT_REFUSED`: the GPU line may be closed on 14.10 — record and stop. |
+| **1** | p922 | Does the GPU read a GPU-bit page on 14.10? (`GPU_SEES_GPU_PAGE` or refused) | If `dest_mmap_refused` or `cmd_mmap_refused`: run p923 (the mprotect fallback). If `GU_SUBMIT_REFUSED`: the GPU line may be closed on 14.10 — record and stop. |
 | **2** | p925 | Do the 12 credential-gated syscalls return EPERM from WebContent? (section 5 closure) | If any returns something other than -1/EPERM, the group reopens. Record the result. |
-| **3** | p924 | fd-table reclaim: 8,220 dup + COW + ftruncate(0) + GPU DMA + F_GETFL scan + ioctl read | See §3 below. |
-| 4 | (spare) | Re-run p924 with adjusted `SHM_OPS_RVA` if the first read returned garbage | Only if §3 says the RVA is wrong. |
+| **3** | p924 | fd-table reclaim: 8,220 dup + COW + `ftruncate(0)` + GPU DMA + F_GETFL scan. **The round-17 ioctl is WITHHELD by default** (a wrong `f_ops` is a kernel indirect call = panic). Answers two things safely: does the process survive the stale-PTE path, and does a forged fd land (`P924_SCAN hitFd=N`)? | See §3. |
+| **4** | **p926 (TO BUILD)** | GPU-DMA bootstrap kernel read: DMA-copy kernel pages to userland and emit the bytes -- **no forged file, no `f_ops`, no indirect call**. Scan the bytes offline to MEASURE the 14.10 `shm_ops`. First real kernel read; the bootstrap §7.3 prescribes. | See `findings/P926_GPU_DMA_BOOTSTRAP_DESIGN.md`. |
+| **5** | p924 (measured) | Re-run p924 with the measured `shm_ops` injected as `globalThis.P924_SHM_OPS_14_10`. Now `fo_ioctl` is the real `shm_ioctl` and the ioctl is a kernel read, not a blind call. | If it crashes, the measured value is wrong -- **do not brute-force** (each wrong value panics); re-derive from p926. |
+
+**Order rationale:** step 3 confirms the reclaim; the kernel-read bootstrap is p926 (step 4); the forged-file ioctl (step 5) is last, only after `shm_ops` is measured. Never run step 5 with the 14.00 default RVA.
 
 **Between runs:** close and reopen the User's Guide (new WebProcess). Never `location.reload()`.
 
@@ -51,9 +54,10 @@ python tools/state.py row boot-confirm-20270104 --claim "first boot after break:
 |---|---|---|
 | `P924_STOP` with `open_failed` | A setup fd failed. Record the errno and investigate. | — |
 | `P924_DONE` with `hitFd=-1` | No candidate fd returned the planted flags. The fd-table did not land on the freed pages. | Re-run (probabilistic). After 3 misses, record as the result. |
-| `P924_SCAN hitFd=N hitSlot=0` | A candidate fd returned the planted flags. The reclaim worked. | The ioctl read in R17 ran; check `P924_DONE` for the result. |
-| `P924_DONE` with `hitFd>0` and no crash | The ioctl read completed. The beacon carries the read value. | If the value looks like a kernel pointer (`0xffffffff8XXXXXXX` after adding the slide), the RVA was right. If it looks like garbage, adjust `SHM_OPS_RVA` and re-run. |
-| Crash after `P924_SCAN` | The ioctl dereferenced an invalid `f_ops`. The `shm_ops` RVA is wrong for 14.10. | Adjust and re-run. |
+| `P924_SCAN hitFd=N hitSlot=0` | A candidate fd returned the planted flags. The reclaim worked. | Default run: `P924_BLOCKED` follows and the ioctl is withheld (safe). This is the signal to build/run p926. |
+| `P924_BLOCKED` | Reclaim landed but the ioctl was withheld: no measured 14.10 `shm_ops`. | Expected on the default run. Go to p926 (step 4), then step 5. |
+| `P924_DONE` with `hitFd>0` and no crash, **measured run only** | The ioctl read completed. The beacon carries the read value. | If the value looks like a kernel pointer (`0xffffffff8XXXXXXX` after adding the slide), the RVA was right. If it looks like garbage, adjust `SHM_OPS_RVA` and re-run. |
+| Crash after `P924_SCAN` | Only possible on the measured run (step 5): the injected `shm_ops` is wrong, so the ioctl called through a bad `f_ops`. | Do **not** brute-force the RVA -- each wrong value is a panic. Re-derive `shm_ops` from p926's dumped bytes. The default run cannot reach here (ioctl withheld). |
 | Crash in R9 (no `P924_SCAN`) | `ftruncate(0)` or the stale PTE handling killed the process. The GPU line may differ from 14.00. | Record as the result (the stale-PTE question is answered negatively). |
 
 ## 4. After every run
