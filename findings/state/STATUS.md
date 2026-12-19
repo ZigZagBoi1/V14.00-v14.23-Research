@@ -8,7 +8,13 @@
 ---
 
 ## Last updated
-2026-12-07 by Claude (marathon session: PF_ROUTE leak patched, recvfrom MSG_TRUNC ghost flag found, dce_close=8 bytes UAF confirmed, kinfo_proc pointer fields unverified — tonight's payload probes both)
+2026-12-19 — post-MarHEN status reconciliation (14.00 kernel R/W + ELF and MarHEN scope; 14.10 unchanged). See `findings/POST_MARHEN_STATUS_RECONCILIATION_2026-12-19.md`.
+
+Previous: 2026-12-07 by Claude (marathon session: PF_ROUTE leak patched, recvfrom MSG_TRUNC ghost flag found, dce_close=8 bytes UAF confirmed, kinfo_proc pointer fields unverified — tonight's payload probes both)
+
+## Correction 2026-12-19 — 14.00 kernel R/W is no longer unsolved
+
+The "KERNEL R/W = UNSOLVED FOR THE WHOLE SCENE" section below is the 2026-12-01 record and stays for history. For current 14.00 status see `findings/POST_MARHEN_STATUS_RECONCILIATION_2026-12-19.md`: kernel R/W and compiled ELF execution are [M] on two retail 14.00 consoles (`evidence/14.00-local-probe730-pid79.log`, `evidence/14.00-retail-probe730-pid83.log`), and MarHEN's fat-CFI-1000 escalation is [R] from commit `ea5c5fdbf`. No 14.10–14.23 result is claimed; the FSELF/FPKG bypass remains unshipped.
 
 ## SESSION 2026-12-07 — KASLR grind + DCE lifetime bug discovery
 
@@ -822,6 +828,7 @@ From Lapse exploit source analysis:
 ## Session log
 | Date | Session | What changed |
 |------|---------|-------------|
+| 2026-12-19 | Post-MarHEN reconciliation | Scoped 14.00 status against committed evidence; added a dated pointer above; 14.10 unchanged. `findings/POST_MARHEN_STATUS_RECONCILIATION_2026-12-19.md`. |
 | 2026-12-05 | 14.00 menu offsets | Cross-checked SDK-published 14.00/14.10 security/QA flag offsets with 14.22 rcmgr reads; flagged byte-0 versus byte-2 bit-condition mismatch and unsafe dormant whole-word writes. Runtime base, read/write, and menu activation remain unverified. |
 | 2026-12-05 | Debug Settings direct route | Closed 14.22 rcmgr sysctl as a read-only status handler; confirmed debug_init/chicken switches do not establish menu enablement. Kernel write and same-build address remain open. |
 | 2026-12-05 | Geometry/OOM triage | Found mismatched-index `GEOM_SNAP` invariant and that live DIAG v4 still called IPMI despite a “minimal” handoff. Staged an offline-checked IPMI-free control; no live source edit while another agent is working. |

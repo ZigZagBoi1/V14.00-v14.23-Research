@@ -77,23 +77,18 @@ Hit rate: approximately 3 fires after a fresh reboot on fat PS5. The `fdAlign` p
 
 ## Current work: MarHEN (full jailbreak)
 
-We are building **MarHEN**, a custom homebrew enabler for 14.00. probe730 already gives root + debug settings + JIT + ELF execution. The remaining pieces:
+On retail 14.00, `probe730` has demonstrated kernel R/W, Debug Settings, JIT and compiled ELF execution, and a second bench independently reproduced the chain (PID 83). The shipped payload also carries MarHEN's full ucred patch (prison0, full Sony caps, auth ID), the filesystem escape (`fd_rdir`/`fd_cdir` = rootvnode), and the Debug Settings flag writes. The fat PS5 (CFI-1000) escalation is **reported** by the repo owner with readback values in commit `ea5c5fdbf`; no raw capture of that specific run is committed, so it is [R], not [M].
 
-- Full ucred patch (prison0 escape, all Sony capabilities, auth ID)
-- Filesystem escape (rootvnode for fd_rdir/fd_cdir)
-- qa_flags + security_flags + target_id + utoken_flags (from ps5-payload-dev SDK offsets)
-- FSELF/FPKG verification bypass (kernel function hooks, based on kstuff/HyperStuff techniques)
-
-If you want to help or have a 14.00 console to test on, open an issue or reach out.
+Still open: FSELF/FPKG verification bypass (no shipped hook) and reliability work (hit rate, slim/fat coverage). Everything is tethered — reboot clears the patches. See the [post-MarHEN reconciliation](findings/POST_MARHEN_STATUS_RECONCILIATION_2026-12-19.md) for evidence and firmware scope. Offline audits and scrubbed captures are welcome; open an issue or reach out.
 
 ## How you build your own from here
 
 Everything above is yours to clone, read, run offline, and extend.
 
 1. Clone, run `python tools/verify_offline.py`, and read [`findings/state/STATE.md`](findings/state/STATE.md) then [`findings/INDEX.md`](findings/INDEX.md).
-2. Start in the code at [`document/en/ps5/src/webkit/arw.js`](document/en/ps5/src/webkit/arw.js), then `native/call.js`, `rop.js`, and `poc/payload.probe730.js`.
+2. Start in the code at [`exploit/motosquid-14.00/document/en/ps5/src/webkit/arw.js`](exploit/motosquid-14.00/document/en/ps5/src/webkit/arw.js), then `native/call.js`, `rop.js`, and `poc/payload.probe730.js`.
 3. Pick your kernel path from [`findings/kernel/`](findings/kernel/) and the 417 decompilations backing it.
-4. Serve to your console on your LAN with `python host.py --ip <your-lan-ip>` and iterate.
+4. Serve to your console on your LAN with `python exploit/motosquid-14.00/host.py --ip <your-lan-ip>` and iterate.
 
 > [!IMPORTANT]
 > **Tethered only.** Reboot clears all kernel patches. Run the exploit again after each reboot. Secure Boot prevents persistence.

@@ -287,3 +287,15 @@
 | **dmem ioctl (/dev/dmem0) for kernel R/W** | GPU-aperture only + fully privilege-gated. Phys addr clamped to [0x2500000000,0x2558000001) (GPU pool, NOT kernel). Every ioctl checks cr_sceAuthId (ucred+0x58) + caps0_bit62 → WebKit sandbox (uid=1) can't even OPEN the device. Confirmed from 14.00 kernel binary AND public scene scans (0 kernel ptrs in 16GB dmem scan). | 2026-12-01 |
 | **ALL race-based kernel exploits (IPMI H5, AIO 662, worker-hijack)** | WebKit process is THREADLESS (single-threaded) per galberik dev + thr_new returns -1. No second thread to race. Our entire kernel.js race chain is inapplicable to 14.00/14.10. | 2026-12-01 |
 | **Kernel dump / jailbreak on 14.00 (tonight or with known techniques)** | NO public kernel R/W exists above 13.60 for ANYONE. dmem dead, races dead, Prolapse AIO "does not corrupt memory" (odds ~0). Scene frontier = WebKit userland only. The enabling kernel bug is UNDISCOVERED. | 2026-12-01 |
+
+## Correction 2026-12-19 — 14.00 kernel R/W supersedes the 2026-12-01 dead-end row
+
+| Fact | Source | Date |
+|------|--------|------|
+| 14.00 kernel R/W and compiled ELF execution are demonstrated on two retail consoles ([M]) | `evidence/14.00-local-probe730-pid79.log`; `evidence/14.00-retail-probe730-pid83.log` (PR #388, attributed to @JohnThe3rd-naaep); `findings/RETAIL_14_00_KERNEL_RW_2026-12-18.md` | 2026-12-19 |
+| Debug Settings flags written and read back on 14.00 (`P730L`, `P730G2 match=1`) | `evidence/14.00-retail-probe730-pid83.log`; shipped `exploit/motosquid-14.00/document/en/ps5/src/poc/payload.probe730.js` | 2026-12-19 |
+| MarHEN full ucred + filesystem escape on fat CFI-1000 14.00 is author-reported ([R]); no raw capture of that escalation run is committed | commit `ea5c5fdbf`; `document/en/ps5/src/poc/payload.probe730.js` | 2026-12-19 |
+| FSELF/FPKG verification bypass is not shipped; 14.10–14.23 kernel R/W remains unproven | shipped payloads; `findings/POST_MARHEN_STATUS_RECONCILIATION_2026-12-19.md` | 2026-12-19 |
+
+The 2026-12-01 row above is retained as the record of what was known then; it must not be
+read as the current 14.00 status. Full scope and grades: `findings/POST_MARHEN_STATUS_RECONCILIATION_2026-12-19.md`.
