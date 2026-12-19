@@ -104,6 +104,13 @@ def main():
     ip_bytes = socket.inet_aton(args.ip)
 
     sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    # Windows: if another local service (e.g. SharedAccess/ICS) already holds
+    # the UDP port, SO_REUSEADDR lets this socket bind and receive datagrams.
+    # On other platforms this is a no-op for unicast UDP.
+    try:
+        sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    except OSError:
+        pass
     sock.bind(("0.0.0.0", args.port))
     print(f"DNS hijack running on :{args.port}")
     print(f"Hijacking: {', '.join(d.decode() for d in HIJACK_DOMAINS)} -> {args.ip}")

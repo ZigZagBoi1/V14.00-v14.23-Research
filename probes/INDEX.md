@@ -14,6 +14,7 @@ reasoning lives under `findings/`. Dated captures use `<probe>_<YYYYMMDD>_<HHMMS
 | [`phase13_52batch`](./phase13_52batch/) | 2 |  |
 | [`phase13_53batch`](./phase13_53batch/) | 31 |  |
 | [`phase13_webkit`](./phase13_webkit/) | 480 |  |
+| [`fw1423`](./fw1423/) | 10 | 2026-12 (14.23: canvas UAF bidi R/W CONFIRMED f3; leak search f4–f9 exhausted/crash-mapped; f10 = pre-registered APNG two-arm V674 experiment — see findings/FW1423_CANVAS_RW_CONFIRMED_2026-12-18.md) |
 | [`phase14_cclosure_redirect`](./phase14_cclosure_redirect/) | 13 |  |
 | [`phase14_final_push`](./phase14_final_push/) | 61 |  |
 | [`phase14_kernel_read`](./phase14_kernel_read/) | 27 |  |
