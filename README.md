@@ -145,6 +145,25 @@ Audited 2026-12-10. [Evidence and counting rules](findings/PROGRESS_AUDIT.md) ·
 **Honesty note:** This is a self-assessed research milestone, not a probability of success. Kernel read/write is not yet verified end to end on a retail 14.10 console. 13.60 artifacts do not by themselves establish 14.10 exploitability.
 <!-- RESEARCH_PROGRESS:END -->
 
+### 14.23 browser track (separate endpoint)
+
+**51/100 on the 14.23 browser-track rubric.** Different endpoint from the kernel rubric above (browser-side memory primitive + documented-CVE status map, kernel/hypervisor excluded) — **the two scores are not comparable or additive.**
+
+| Milestone | Points earned / weight |
+|---|---:|
+| 14.23 research environment and tooling | 10/10 |
+| Dangling-pair trigger families on 14.23 | 10/10 |
+| Bidi read/write channel via same-type reclaim | 10/10 |
+| Reclaim and guard facts | 8/10 |
+| Mapped-address oracle machinery | 4/10 |
+| Documented-CVE detection suite and platform map | 9/10 |
+| Pointer/leak primitive from the canvas UAF | 0/20 |
+| 14.23 offsets and calibration for native chain | 0/20 |
+
+**Status (audited 2026-12-19):** both dangling-pair trigger families confirmed on retail 14.23 (f3/f14 alpha-getter, f11 desync-getter 55/55); bidi read/write channel confirmed five times (f3) and 53/53 (f11); **AB(768) reclaim of the freed canvas-ctx slot confirmed** by interference test (f15); forged-Vector mapped-address scan machinery built and run (f16/f17 — bands unmapped, oracle witness gap documented); eight-arm documented-CVE detection suite run three passes (f18): **CVE-2026-84635 PRESENT** (documented TypedArray `[[Set]]` receiver bug alive on 14.23), CVE-2026-43705 patched, and the platform map shows **no WebAssembly, no SharedArrayBuffer, no clipboard.write, no messageHandlers** in the 14.23 browser. The leak gate still holds (six-source negative); offsets remain DO-NOT-RUN-NATIVE pending a pointer leak.
+
+[Machine-readable rubric](findings/progress_1423.json) · [Trigger evidence](findings/F11_DESYNC_TRIGGER_2026-12-19.md) · [Reclaim/oracle evidence](findings/F12_F13_AB_RECLAIM_ORACLE_2026-12-19.md) · [CVE detection verdicts](findings/F18_CVE_DETECTION_14_23_2026-12-19.md)
+
 ## Contributing
 
 Independent replication is the most valuable contribution. Please:

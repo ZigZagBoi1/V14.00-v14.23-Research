@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-19",
+  "firmware": "14.23",
+  "evidence_revision": "4c2c589d",
+  "label": "14.23 browser-track evidence rubric",
+  "endpoint": "Reproducible browser-side memory primitive on retail 14.23 plus a documented-CVE status map; kernel and hypervisor excluded",
+  "interpretation": "A subjective milestone rubric owned by the researcher, not an objective fraction of unknown work, time remaining, probability of success, or vulnerability coverage. Different endpoint from the 14.10 kernel rubric; the two scores are not comparable or additive.",
+  "milestones": [
+    {
+      "id": "env1423",
+      "title": "14.23 research environment and tooling",
+      "weight": 10,
+      "earned": 10,
+      "note": "DNS-hijack loop with authoritative beacon capture, launcher, crash-resilient cursor scans, per-run jsonl captures; self-hosted 14.23-only extract repo.",
+      "evidence": [
+        "tools/browser_runner/serve.py",
+        "tools/browser_runner/launcher.html"
+      ],
+      "checks": [
+        { "label": "Console loop serves probes with captured beacons", "weight": 5, "earned": 5 },
+        { "label": "Crash-resilient multi-load scans (cursor persistence)", "weight": 5, "earned": 5 }
+      ]
+    },
+    {
+      "id": "triggers1423",
+      "title": "Dangling-pair trigger families on 14.23",
+      "weight": 10,
+      "earned": 10,
+      "note": "Alpha-getter + bitmaprenderer family (f3/f14) and desync-getter + 2d same-canvas family (f11): 55/55 pair formation, both families measured on retail 14.23.",
+      "evidence": [
+        "findings/F11_DESYNC_TRIGGER_2026-12-19.md",
+        "probes/fw1423/f11-desync-trigger.html"
+      ],
+      "checks": [
+        { "label": "Alpha-getter family forms dangling pair", "weight": 5, "earned": 5 },
+        { "label": "Desync-getter family forms dangling pair (55/55)", "weight": 5, "earned": 5 }
+      ]
+    },
+    {
+      "id": "bidi1423",
+      "title": "Bidi read/write channel via same-type reclaim",
+      "weight": 10,
+      "earned": 10,
+      "note": "f3 canvas UAF constrained bidi R/W confirmed five times; f11 alias read + correct-index write propagation 53/53 on 14.23.",
+      "evidence": [
+        "findings/F11_DESYNC_TRIGGER_2026-12-19.md",
+        "findings/EXT_CROSSCHECK_2026-12-19.md"
+      ],
+      "checks": [
+        { "label": "Alias read confirmed", "weight": 5, "earned": 5 },
+        { "label": "Write propagation to correct index confirmed", "weight": 5, "earned": 5 }
+      ]
+    },
+    {
+      "id": "reclaim1423",
+      "title": "Reclaim and guard facts",
+      "weight": 10,
+      "earned": 8,
+      "note": "f12/f13: without reclaim every dangling read SEGVs in both families (guards untrustworthy). f15: AB(768) reclaim of the freed ctx slot CONFIRMED by interference test (K 7/7 SEGV, L 20/20 clean). Deduction: oracle offset ambiguity (f17 design flaw) leaves layout offset unresolved.",
+      "evidence": [
+        "findings/F12_F13_AB_RECLAIM_ORACLE_2026-12-19.md",
+        "probes/fw1423/f15-ab-interference.html"
+      ],
+      "checks": [
+        { "label": "No-reclaim baseline crash measured (both families)", "weight": 4, "earned": 4 },
+        { "label": "AB(768) reclaim confirmed (interference test)", "weight": 4, "earned": 4 },
+        { "label": "State-stack / lineDash layout offsets resolved", "weight": 2, "earned": 0 }
+      ]
+    },
+    {
+      "id": "oracle1423",
+      "title": "Mapped-address oracle machinery",
+      "weight": 10,
+      "earned": 4,
+      "note": "f16 forged-lineDash scan + f17 offset variants built, wired, run; bands 1-2 unmapped on 14.23; oracle lacks a known-mapped witness so offset-correct vs degenerate stays open (documented design-flaw disclosure).",
+      "evidence": [
+        "probes/fw1423/f16-mapped-oracle-scan.html",
+        "probes/fw1423/f17-offset-variants.html",
+        "findings/F12_F13_AB_RECLAIM_ORACLE_2026-12-19.md"
+      ],
+      "checks": [
+        { "label": "Scan machinery crash-resilient and cursor-persisted", "weight": 4, "earned": 4 },
+        { "label": "At least one mapped region discovered", "weight": 3, "earned": 0 },
+        { "label": "Oracle self-validated against a witness address", "weight": 3, "earned": 0 }
+      ]
+    },
+    {
+      "id": "cvesuite1423",
+      "title": "Documented-CVE detection suite and platform map",
+      "weight": 10,
+      "earned": 9,
+      "note": "f18 eight-arm suite, three passes: CVE-2026-84635 PRESENT x3 (documented vuln alive on 14.23); 43705 PATCHED; 20608 weak negative; platform facts: no WebAssembly, no SharedArrayBuffer, no clipboard.write, no messageHandlers. Deduction: arm F oracle inherently weak in browser context.",
+      "evidence": [
+        "findings/F18_CVE_DETECTION_14_23_2026-12-19.md",
+        "probes/fw1423/f18-cve-detection.html"
+      ],
+      "checks": [
+        { "label": "Suite runs crash-free with per-arm verdicts", "weight": 4, "earned": 4 },
+        { "label": "Status map for documented 14.00-era CVEs produced", "weight": 4, "earned": 4 },
+        { "label": "All arms carry strong oracles", "weight": 2, "earned": 1 }
+      ]
+    },
+    {
+      "id": "primitive1423",
+      "title": "Pointer/leak primitive from the canvas UAF",
+      "weight": 20,
+      "earned": 0,
+      "note": "Leak gate holds: six-source negative (P172 + five external benches + this hunt). Dangling pair, bidi channel and AB reclaim are measured, but no address leak yet; offsets DO-NOT-RUN-NATIVE pending it.",
+      "evidence": [
+        "findings/F12_F13_AB_RECLAIM_ORACLE_2026-12-19.md"
+      ],
+      "checks": [
+        { "label": "Address leak of any heap pointer", "weight": 10, "earned": 0 },
+        { "label": "addrof/fakeobj pair demonstrated at detection level", "weight": 10, "earned": 0 }
+      ]
+    },
+    {
+      "id": "calib1423",
+      "title": "14.23 offsets and calibration for native chain",
+      "weight": 20,
+      "earned": 0,
+      "note": "Blocked behind the leak primitive by design; 14.20-derived offsets unverified on 14.23 (f16/f17 could not resolve them).",
+      "evidence": [],
+      "checks": [
+        { "label": "State-stack / lineDash offsets verified on 14.23", "weight": 10, "earned": 0 },
+        { "label": "Calibrated primitive survives reboot (repeatable)", "weight": 10, "earned": 0 }
+      ]
+    }
+  ]
+}

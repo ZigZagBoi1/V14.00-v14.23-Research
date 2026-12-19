@@ -1,0 +1,40 @@
+[2026-12-19 18:03:35.215] BEACON 192.168.2.197: BOOT: fw=14.23 ua=Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+[2026-12-19 18:03:35.233] BEACON 192.168.2.197: PHASE: scan cursor=0 hit=-
+[2026-12-19 18:03:35.257] BEACON 192.168.2.197: S2: probe 0/699 0x0000001000000000 heap-observed-1410
+[2026-12-19 18:03:37.361] BEACON 192.168.2.197: BOOT: fw=14.23 ua=Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+[2026-12-19 18:03:37.400] BEACON 192.168.2.197: PHASE: scan cursor=1 hit=-
+[2026-12-19 18:03:37.440] BEACON 192.168.2.197: S2: probe 1/699 0x0000001001000000 heap-observed-1410
+[2026-12-19 18:03:39.075] BEACON 192.168.2.197: BOOT: fw=14.23 ua=Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+[2026-12-19 18:03:39.102] BEACON 192.168.2.197: PHASE: scan cursor=2 hit=-
+[2026-12-19 18:03:39.130] BEACON 192.168.2.197: S2: probe 2/699 0x0000001002000000 heap-observed-1410
+[2026-12-19 18:03:40.804] BEACON 192.168.2.197: BOOT: fw=14.23 ua=Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+[2026-12-19 18:03:40.826] BEACON 192.168.2.197: PHASE: scan cursor=3 hit=-
+[2026-12-19 18:03:40.855] BEACON 192.168.2.197: S2: probe 3/699 0x0000001003000000 heap-observed-1410
+[2026-12-19 18:03:42.372] BEACON 192.168.2.197: BOOT: fw=14.23 ua=Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+[2026-12-19 18:03:42.385] BEACON 192.168.2.197: PHASE: scan cursor=4 hit=-
+[2026-12-19 18:03:42.433] BEACON 192.168.2.197: S2: probe 4/699 0x0000001004000000 heap-observed-1410
+[2026-12-19 18:03:44.504] BEACON 192.168.2.197: BOOT: fw=14.23 ua=Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+[2026-12-19 18:03:44.526] BEACON 192.168.2.197: PHASE: scan cursor=5 hit=-
+[2026-12-19 18:03:44.556] BEACON 192.168.2.197: S2: probe 5/699 0x0000001005000000 heap-observed-1410
+[2026-12-19 18:03:46.107] BEACON 192.168.2.197: BOOT: fw=14.23 ua=Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+[2026-12-19 18:03:46.119] BEACON 192.168.2.197: PHASE: scan cursor=6 hit=-
+[2026-12-19 18:03:46.151] BEACON 192.168.2.197: S2: probe 6/699 0x0000001006000000 heap-observed-1410
+[2026-12-19 18:03:47.479] BEACON 192.168.2.197: BOOT: fw=14.23 ua=Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+[2026-12-19 18:03:47.497] BEACON 192.168.2.197: PHASE: scan cursor=7 hit=-
+[2026-12-19 18:03:47.522] BEACON 192.168.2.197: S2: probe 7/699 0x0000001007000000 heap-observed-1410
+[2026-12-19 18:03:48.750] BEACON 192.168.2.197: BOOT: fw=14.23 ua=Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+[2026-12-19 18:03:48.764] BEACON 192.168.2.197: PHASE: scan cursor=8 hit=-
+[2026-12-19 18:03:48.793] BEACON 192.168.2.197: S2: probe 8/699 0x0000001008000000 heap-observed-1410
+[2026-12-19 18:03:50.872] BEACON 192.168.2.197: BOOT: fw=14.23 ua=Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+[2026-12-19 18:03:50.898] BEACON 192.168.2.197: PHASE: scan cursor=9 hit=-
+[2026-12-19 18:03:50.923] BEACON 192.168.2.197: S2: probe 9/699 0x0000001009000000 heap-observed-1410
+[2026-12-19 18:03:55.290] BEACON 192.168.2.197: BOOT: fw=14.23 ua=Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+[2026-12-19 18:03:55.312] BEACON 192.168.2.197: PHASE: arb cursor=10 hit=0x1000000000
+[2026-12-19 18:03:57.206] BEACON 192.168.2.197: BOOT: fw=14.23 ua=Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+[2026-12-19 18:03:57.224] BEACON 192.168.2.197: PHASE: arb cursor=10 hit=0x1000000000
+[2026-12-19 18:03:58.975] BEACON 192.168.2.197: BOOT: fw=14.23 ua=Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+[2026-12-19 18:03:58.991] BEACON 192.168.2.197: PHASE: arb cursor=10 hit=0x1000000000
+[2026-12-19 18:04:00.659] BEACON 192.168.2.197: BOOT: fw=14.23 ua=Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+[2026-12-19 18:04:00.674] BEACON 192.168.2.197: PHASE: arb cursor=10 hit=0x1000000000
+[2026-12-19 18:04:02.483] BEACON 192.168.2.197: BOOT: fw=14.23 ua=Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+[2026-12-19 18:04:02.502] BEACON 192.168.2.197: PHASE: arb cursor=10 hit=0x1000000000

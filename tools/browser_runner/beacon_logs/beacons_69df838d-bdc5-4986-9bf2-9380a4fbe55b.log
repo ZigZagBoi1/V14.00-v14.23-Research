@@ -1,0 +1,722 @@
+[2026-12-19 17:47:57.863] BEACON 192.168.2.197: x1423: {"probe":"same-type","event":"boot","data":{"href":"https://manuals.playstation.net/ext1423/09-same-type-reclaim.html","fw":"14.23"},"t":1797720513901}
+[2026-12-19 17:47:58.331] BEACON 192.168.2.197: x1423: {"probe":"same-type","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720514309}
+[2026-12-19 17:47:58.362] BEACON 192.168.2.197: x1423: {"probe":"same-type","event":"spray","data":{"n":200},"t":1797720514311}
+[2026-12-19 17:47:58.375] BEACON 192.168.2.197: x1423: {"probe":"same-type","event":"stale-read","data":{"ok":true,"lineWidth":2.52,"globalAlpha":0.25,"alias":true},"t":1797720514311}
+[2026-12-19 17:47:58.389] BEACON 192.168.2.197: x1423: {"probe":"same-type","event":"stale-write","data":{"after":9.75,"spray0":2.5},"t":1797720514312}
+[2026-12-19 17:47:58.406] BEACON 192.168.2.197: x1423: {"probe":"same-type","event":"done","data":{"fw":"14.23"},"t":1797720514312}
+[2026-12-19 17:48:16.855] BEACON 192.168.2.197: x1423: {"probe":"same-type","event":"boot","data":{"href":"https://manuals.playstation.net/ext1423/09-same-type-reclaim.html","fw":"14.23"},"t":1797720532904}
+[2026-12-19 17:48:17.260] BEACON 192.168.2.197: x1423: {"probe":"same-type","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720533305}
+[2026-12-19 17:48:17.275] BEACON 192.168.2.197: x1423: {"probe":"same-type","event":"spray","data":{"n":200},"t":1797720533307}
+[2026-12-19 17:48:19.068] BEACON 192.168.2.197: x1423: {"probe":"same-type","event":"boot","data":{"href":"https://manuals.playstation.net/ext1423/09-same-type-reclaim.html","fw":"14.23"},"t":1797720535112}
+[2026-12-19 17:48:19.539] BEACON 192.168.2.197: x1423: {"probe":"same-type","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720535513}
+[2026-12-19 17:48:19.558] BEACON 192.168.2.197: x1423: {"probe":"same-type","event":"spray","data":{"n":200},"t":1797720535515}
+[2026-12-19 17:48:19.573] BEACON 192.168.2.197: x1423: {"probe":"same-type","event":"stale-read","data":{"ok":true,"lineWidth":2.58,"globalAlpha":0.25,"alias":true},"t":1797720535516}
+[2026-12-19 17:48:19.595] BEACON 192.168.2.197: x1423: {"probe":"same-type","event":"stale-write","data":{"after":9.75,"spray0":2.5},"t":1797720535516}
+[2026-12-19 17:48:19.614] BEACON 192.168.2.197: x1423: {"probe":"same-type","event":"done","data":{"fw":"14.23"},"t":1797720535516}
+[2026-12-19 17:48:21.146] BEACON 192.168.2.197: x1423: {"probe":"same-type","event":"boot","data":{"href":"https://manuals.playstation.net/ext1423/09-same-type-reclaim.html","fw":"14.23"},"t":1797720537192}
+[2026-12-19 17:48:21.603] BEACON 192.168.2.197: x1423: {"probe":"same-type","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720537593}
+[2026-12-19 17:48:21.618] BEACON 192.168.2.197: x1423: {"probe":"same-type","event":"spray","data":{"n":200},"t":1797720537594}
+[2026-12-19 17:48:21.632] BEACON 192.168.2.197: x1423: {"probe":"same-type","event":"stale-read","data":{"ok":true,"lineWidth":2.64,"globalAlpha":0.25,"alias":true},"t":1797720537595}
+[2026-12-19 17:48:21.644] BEACON 192.168.2.197: x1423: {"probe":"same-type","event":"stale-write","data":{"after":9.75,"spray0":2.5},"t":1797720537595}
+[2026-12-19 17:48:21.655] BEACON 192.168.2.197: x1423: {"probe":"same-type","event":"done","data":{"fw":"14.23"},"t":1797720537595}
+[2026-12-19 17:48:33.025] BEACON 192.168.2.197: x1423: {"probe":"same-type","event":"boot","data":{"href":"https://manuals.playstation.net/ext1423/09-same-type-reclaim.html","fw":"14.23"},"t":1797720549079}
+[2026-12-19 17:48:33.510] BEACON 192.168.2.197: x1423: {"probe":"same-type","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720549481}
+[2026-12-19 17:48:33.528] BEACON 192.168.2.197: x1423: {"probe":"same-type","event":"spray","data":{"n":200},"t":1797720549483}
+[2026-12-19 17:48:33.538] BEACON 192.168.2.197: x1423: {"probe":"same-type","event":"stale-read","data":{"ok":true,"lineWidth":2.58,"globalAlpha":0.25,"alias":true},"t":1797720549483}
+[2026-12-19 17:48:33.552] BEACON 192.168.2.197: x1423: {"probe":"same-type","event":"stale-write","data":{"after":9.75,"spray0":2.5},"t":1797720549484}
+[2026-12-19 17:48:33.564] BEACON 192.168.2.197: x1423: {"probe":"same-type","event":"done","data":{"fw":"14.23"},"t":1797720549484}
+[2026-12-19 17:48:54.664] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"boot","data":{"href":"https://manuals.playstation.net/ext1423/12-alias-leak.html","fw":"14.23"},"t":1797720570713}
+[2026-12-19 17:48:55.150] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720571116}
+[2026-12-19 17:48:55.182] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"spray","data":{"n":200},"t":1797720571118}
+[2026-12-19 17:48:55.210] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-dash","data":{"len":2,"vals":[1.25,2.25],"ptrs":[]},"t":1797720571119}
+[2026-12-19 17:48:55.233] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-live-to-stale","data":{"len":6,"vals":[9.5,8.5,7.5,9.5,8.5,7.5],"ptrs":[]},"t":1797720571122}
+[2026-12-19 17:48:55.246] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"done","data":{"fw":"14.23","idx":8,"alias":true},"t":1797720571122}
+[2026-12-19 17:48:55.273] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-xform","data":{"vals":[1,0,0,1,0,0],"ptrs":[]},"t":1797720571121}
+[2026-12-19 17:48:55.289] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-stale-to-live","data":{"len":2,"vals":[3.25,4.25],"ptrs":[]},"t":1797720571122}
+[2026-12-19 17:48:55.308] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-scalar","data":{"lineWidth":2.58,"globalAlpha":0.25,"idx":8,"alias":true},"t":1797720571119}
+[2026-12-19 17:49:04.594] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720580581}
+[2026-12-19 17:49:04.624] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"spray","data":{"n":200},"t":1797720580583}
+[2026-12-19 17:49:04.746] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-dash","data":{"len":2,"vals":[1.25,2.25],"ptrs":[]},"t":1797720580583}
+[2026-12-19 17:49:04.769] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-live-to-stale","data":{"len":6,"vals":[9.5,8.5,7.5,9.5,8.5,7.5],"ptrs":[]},"t":1797720580584}
+[2026-12-19 17:49:04.782] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"done","data":{"fw":"14.23","idx":19,"alias":true},"t":1797720580585}
+[2026-12-19 17:49:04.801] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-xform","data":{"vals":[1,0,0,1,0,0],"ptrs":[]},"t":1797720580584}
+[2026-12-19 17:49:04.811] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-stale-to-live","data":{"len":2,"vals":[3.25,4.25],"ptrs":[]},"t":1797720580584}
+[2026-12-19 17:49:04.823] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-scalar","data":{"lineWidth":2.69,"globalAlpha":0.25,"idx":19,"alias":true},"t":1797720580583}
+[2026-12-19 17:49:06.257] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720582232}
+[2026-12-19 17:49:06.285] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"spray","data":{"n":200},"t":1797720582234}
+[2026-12-19 17:49:06.318] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-dash","data":{"len":2,"vals":[1.25,2.25],"ptrs":[]},"t":1797720582235}
+[2026-12-19 17:49:06.352] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-live-to-stale","data":{"len":6,"vals":[9.5,8.5,7.5,9.5,8.5,7.5],"ptrs":[]},"t":1797720582236}
+[2026-12-19 17:49:06.373] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"done","data":{"fw":"14.23","idx":9,"alias":true},"t":1797720582236}
+[2026-12-19 17:49:06.398] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-xform","data":{"vals":[1,0,0,1,0,0],"ptrs":[]},"t":1797720582235}
+[2026-12-19 17:49:06.416] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-stale-to-live","data":{"len":2,"vals":[3.25,4.25],"ptrs":[]},"t":1797720582236}
+[2026-12-19 17:49:06.434] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-scalar","data":{"lineWidth":2.59,"globalAlpha":0.25,"idx":9,"alias":true},"t":1797720582235}
+[2026-12-19 17:49:07.231] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720583183}
+[2026-12-19 17:49:07.255] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"spray","data":{"n":200},"t":1797720583185}
+[2026-12-19 17:49:07.283] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-dash","data":{"len":2,"vals":[1.25,2.25],"ptrs":[]},"t":1797720583186}
+[2026-12-19 17:49:07.310] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-live-to-stale","data":{"len":6,"vals":[9.5,8.5,7.5,9.5,8.5,7.5],"ptrs":[]},"t":1797720583187}
+[2026-12-19 17:49:07.325] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"done","data":{"fw":"14.23","idx":18,"alias":true},"t":1797720583187}
+[2026-12-19 17:49:07.348] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-xform","data":{"vals":[1,0,0,1,0,0],"ptrs":[]},"t":1797720583186}
+[2026-12-19 17:49:07.364] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-stale-to-live","data":{"len":2,"vals":[3.25,4.25],"ptrs":[]},"t":1797720583187}
+[2026-12-19 17:49:07.379] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-scalar","data":{"lineWidth":2.68,"globalAlpha":0.25,"idx":18,"alias":true},"t":1797720583185}
+[2026-12-19 17:49:08.544] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720584501}
+[2026-12-19 17:49:08.563] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"spray","data":{"n":200},"t":1797720584503}
+[2026-12-19 17:49:08.588] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-dash","data":{"len":2,"vals":[1.25,2.25],"ptrs":[]},"t":1797720584504}
+[2026-12-19 17:49:08.617] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-live-to-stale","data":{"len":6,"vals":[9.5,8.5,7.5,9.5,8.5,7.5],"ptrs":[]},"t":1797720584505}
+[2026-12-19 17:49:08.634] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"done","data":{"fw":"14.23","idx":8,"alias":true},"t":1797720584505}
+[2026-12-19 17:49:08.712] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-xform","data":{"vals":[1,0,0,1,0,0],"ptrs":[]},"t":1797720584504}
+[2026-12-19 17:49:08.733] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-stale-to-live","data":{"len":2,"vals":[3.25,4.25],"ptrs":[]},"t":1797720584505}
+[2026-12-19 17:49:08.747] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-scalar","data":{"lineWidth":2.58,"globalAlpha":0.25,"idx":8,"alias":true},"t":1797720584504}
+[2026-12-19 17:49:09.704] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720585689}
+[2026-12-19 17:49:09.729] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"spray","data":{"n":200},"t":1797720585691}
+[2026-12-19 17:49:09.752] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-dash","data":{"len":2,"vals":[1.25,2.25],"ptrs":[]},"t":1797720585692}
+[2026-12-19 17:49:09.777] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-live-to-stale","data":{"len":6,"vals":[9.5,8.5,7.5,9.5,8.5,7.5],"ptrs":[]},"t":1797720585692}
+[2026-12-19 17:49:09.790] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"done","data":{"fw":"14.23","idx":17,"alias":true},"t":1797720585693}
+[2026-12-19 17:49:09.821] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-xform","data":{"vals":[1,0,0,1,0,0],"ptrs":[]},"t":1797720585692}
+[2026-12-19 17:49:09.834] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-stale-to-live","data":{"len":2,"vals":[3.25,4.25],"ptrs":[]},"t":1797720585693}
+[2026-12-19 17:49:09.848] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-scalar","data":{"lineWidth":2.67,"globalAlpha":0.25,"idx":17,"alias":true},"t":1797720585691}
+[2026-12-19 17:49:10.702] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720586653}
+[2026-12-19 17:49:10.724] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"spray","data":{"n":200},"t":1797720586655}
+[2026-12-19 17:49:10.745] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-dash","data":{"len":2,"vals":[1.25,2.25],"ptrs":[]},"t":1797720586656}
+[2026-12-19 17:49:10.768] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-live-to-stale","data":{"len":6,"vals":[9.5,8.5,7.5,9.5,8.5,7.5],"ptrs":[]},"t":1797720586657}
+[2026-12-19 17:49:10.785] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"done","data":{"fw":"14.23","idx":19,"alias":true},"t":1797720586657}
+[2026-12-19 17:49:10.807] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-xform","data":{"vals":[1,0,0,1,0,0],"ptrs":[]},"t":1797720586656}
+[2026-12-19 17:49:10.824] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-stale-to-live","data":{"len":2,"vals":[3.25,4.25],"ptrs":[]},"t":1797720586657}
+[2026-12-19 17:49:10.836] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-scalar","data":{"lineWidth":2.69,"globalAlpha":0.25,"idx":19,"alias":true},"t":1797720586656}
+[2026-12-19 17:49:11.460] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720587421}
+[2026-12-19 17:49:11.486] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"spray","data":{"n":200},"t":1797720587422}
+[2026-12-19 17:49:11.509] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-dash","data":{"len":2,"vals":[1.25,2.25],"ptrs":[]},"t":1797720587423}
+[2026-12-19 17:49:11.532] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-live-to-stale","data":{"len":6,"vals":[9.5,8.5,7.5,9.5,8.5,7.5],"ptrs":[]},"t":1797720587424}
+[2026-12-19 17:49:11.547] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"done","data":{"fw":"14.23","idx":16,"alias":true},"t":1797720587424}
+[2026-12-19 17:49:11.574] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-xform","data":{"vals":[1,0,0,1,0,0],"ptrs":[]},"t":1797720587424}
+[2026-12-19 17:49:11.588] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-stale-to-live","data":{"len":2,"vals":[3.25,4.25],"ptrs":[]},"t":1797720587424}
+[2026-12-19 17:49:11.603] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-scalar","data":{"lineWidth":2.66,"globalAlpha":0.25,"idx":16,"alias":true},"t":1797720587423}
+[2026-12-19 17:49:12.110] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720588073}
+[2026-12-19 17:49:12.134] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"spray","data":{"n":200},"t":1797720588075}
+[2026-12-19 17:49:12.158] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-dash","data":{"len":2,"vals":[1.25,2.25],"ptrs":[]},"t":1797720588076}
+[2026-12-19 17:49:12.183] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-live-to-stale","data":{"len":6,"vals":[9.5,8.5,7.5,9.5,8.5,7.5],"ptrs":[]},"t":1797720588076}
+[2026-12-19 17:49:12.196] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"done","data":{"fw":"14.23","idx":19,"alias":true},"t":1797720588077}
+[2026-12-19 17:49:12.223] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-xform","data":{"vals":[1,0,0,1,0,0],"ptrs":[]},"t":1797720588076}
+[2026-12-19 17:49:12.239] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-stale-to-live","data":{"len":2,"vals":[3.25,4.25],"ptrs":[]},"t":1797720588076}
+[2026-12-19 17:49:12.259] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-scalar","data":{"lineWidth":2.69,"globalAlpha":0.25,"idx":19,"alias":true},"t":1797720588075}
+[2026-12-19 17:49:12.832] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720588722}
+[2026-12-19 17:49:12.859] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"spray","data":{"n":200},"t":1797720588724}
+[2026-12-19 17:49:12.893] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-dash","data":{"len":2,"vals":[1.25,2.25],"ptrs":[]},"t":1797720588725}
+[2026-12-19 17:49:12.922] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-live-to-stale","data":{"len":6,"vals":[9.5,8.5,7.5,9.5,8.5,7.5],"ptrs":[]},"t":1797720588726}
+[2026-12-19 17:49:12.936] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"done","data":{"fw":"14.23","idx":15,"alias":true},"t":1797720588726}
+[2026-12-19 17:49:12.965] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-stale-to-live","data":{"len":2,"vals":[3.25,4.25],"ptrs":[]},"t":1797720588726}
+[2026-12-19 17:49:12.978] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-scalar","data":{"lineWidth":2.65,"globalAlpha":0.25,"idx":15,"alias":true},"t":1797720588724}
+[2026-12-19 17:49:13.444] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720589423}
+[2026-12-19 17:49:13.458] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"spray","data":{"n":200},"t":1797720589425}
+[2026-12-19 17:49:13.475] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-scalar","data":{"lineWidth":2.69,"globalAlpha":0.25,"idx":19,"alias":true},"t":1797720589425}
+[2026-12-19 17:49:13.488] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-dash","data":{"len":2,"vals":[1.25,2.25],"ptrs":[]},"t":1797720589426}
+[2026-12-19 17:49:13.500] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-xform","data":{"vals":[1,0,0,1,0,0],"ptrs":[]},"t":1797720589426}
+[2026-12-19 17:49:13.525] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-live-to-stale","data":{"len":6,"vals":[9.5,8.5,7.5,9.5,8.5,7.5],"ptrs":[]},"t":1797720589426}
+[2026-12-19 17:49:13.541] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"done","data":{"fw":"14.23","idx":19,"alias":true},"t":1797720589427}
+[2026-12-19 17:49:13.565] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-stale-to-live","data":{"len":2,"vals":[3.25,4.25],"ptrs":[]},"t":1797720589427}
+[2026-12-19 17:49:13.934] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-xform","data":{"vals":[1,0,0,1,0,0],"ptrs":[]},"t":1797720588725}
+[2026-12-19 17:49:13.974] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"spray","data":{"n":200},"t":1797720589942}
+[2026-12-19 17:49:13.990] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-scalar","data":{"lineWidth":2.63,"globalAlpha":0.25,"idx":13,"alias":true},"t":1797720589942}
+[2026-12-19 17:49:14.013] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-xform","data":{"vals":[1,0,0,1,0,0],"ptrs":[]},"t":1797720589943}
+[2026-12-19 17:49:14.026] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-dash","data":{"len":2,"vals":[1.25,2.25],"ptrs":[]},"t":1797720589943}
+[2026-12-19 17:49:14.050] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"done","data":{"fw":"14.23","idx":13,"alias":true},"t":1797720589944}
+[2026-12-19 17:49:14.067] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-live-to-stale","data":{"len":6,"vals":[9.5,8.5,7.5,9.5,8.5,7.5],"ptrs":[]},"t":1797720589943}
+[2026-12-19 17:49:14.080] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-stale-to-live","data":{"len":2,"vals":[3.25,4.25],"ptrs":[]},"t":1797720589944}
+[2026-12-19 17:49:14.490] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720590477}
+[2026-12-19 17:49:14.509] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-scalar","data":{"lineWidth":2.69,"globalAlpha":0.25,"idx":19,"alias":true},"t":1797720590479}
+[2026-12-19 17:49:14.528] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-dash","data":{"len":2,"vals":[1.25,2.25],"ptrs":[]},"t":1797720590480}
+[2026-12-19 17:49:14.541] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-xform","data":{"vals":[1,0,0,1,0,0],"ptrs":[]},"t":1797720590480}
+[2026-12-19 17:49:14.564] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"spray","data":{"n":200},"t":1797720590479}
+[2026-12-19 17:49:14.580] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"done","data":{"fw":"14.23","idx":19,"alias":true},"t":1797720590481}
+[2026-12-19 17:49:14.594] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-stale-to-live","data":{"len":2,"vals":[3.25,4.25],"ptrs":[]},"t":1797720590481}
+[2026-12-19 17:49:14.613] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-live-to-stale","data":{"len":6,"vals":[9.5,8.5,7.5,9.5,8.5,7.5],"ptrs":[]},"t":1797720590481}
+[2026-12-19 17:49:14.930] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720589940}
+[2026-12-19 17:49:15.063] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720591024}
+[2026-12-19 17:49:15.079] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"spray","data":{"n":200},"t":1797720591026}
+[2026-12-19 17:49:15.090] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-scalar","data":{"lineWidth":2.62,"globalAlpha":0.25,"idx":12,"alias":true},"t":1797720591027}
+[2026-12-19 17:49:15.109] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-dash","data":{"len":2,"vals":[1.25,2.25],"ptrs":[]},"t":1797720591027}
+[2026-12-19 17:49:15.123] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-xform","data":{"vals":[1,0,0,1,0,0],"ptrs":[]},"t":1797720591027}
+[2026-12-19 17:49:15.138] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-stale-to-live","data":{"len":2,"vals":[3.25,4.25],"ptrs":[]},"t":1797720591028}
+[2026-12-19 17:49:15.153] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-live-to-stale","data":{"len":6,"vals":[9.5,8.5,7.5,9.5,8.5,7.5],"ptrs":[]},"t":1797720591028}
+[2026-12-19 17:49:15.698] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720591675}
+[2026-12-19 17:49:15.714] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"spray","data":{"n":200},"t":1797720591677}
+[2026-12-19 17:49:15.726] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-scalar","data":{"lineWidth":2.68,"globalAlpha":0.25,"idx":18,"alias":true},"t":1797720591677}
+[2026-12-19 17:49:15.736] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-dash","data":{"len":2,"vals":[1.25,2.25],"ptrs":[]},"t":1797720591677}
+[2026-12-19 17:49:15.755] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-xform","data":{"vals":[1,0,0,1,0,0],"ptrs":[]},"t":1797720591678}
+[2026-12-19 17:49:15.782] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-live-to-stale","data":{"len":6,"vals":[9.5,8.5,7.5,9.5,8.5,7.5],"ptrs":[]},"t":1797720591678}
+[2026-12-19 17:49:15.799] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"done","data":{"fw":"14.23","idx":18,"alias":true},"t":1797720591679}
+[2026-12-19 17:49:15.811] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-stale-to-live","data":{"len":2,"vals":[3.25,4.25],"ptrs":[]},"t":1797720591678}
+[2026-12-19 17:49:16.030] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"done","data":{"fw":"14.23","idx":12,"alias":true},"t":1797720591028}
+[2026-12-19 17:49:16.254] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720592242}
+[2026-12-19 17:49:16.274] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"spray","data":{"n":200},"t":1797720592244}
+[2026-12-19 17:49:16.295] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-dash","data":{"len":2,"vals":[1.25,2.25],"ptrs":[]},"t":1797720592245}
+[2026-12-19 17:49:16.316] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-live-to-stale","data":{"len":6,"vals":[9.5,8.5,7.5,9.5,8.5,7.5],"ptrs":[]},"t":1797720592246}
+[2026-12-19 17:49:16.329] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"done","data":{"fw":"14.23","idx":11,"alias":true},"t":1797720592246}
+[2026-12-19 17:49:16.352] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-xform","data":{"vals":[1,0,0,1,0,0],"ptrs":[]},"t":1797720592245}
+[2026-12-19 17:49:16.370] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-stale-to-live","data":{"len":2,"vals":[3.25,4.25],"ptrs":[]},"t":1797720592246}
+[2026-12-19 17:49:16.382] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-scalar","data":{"lineWidth":2.61,"globalAlpha":0.25,"idx":11,"alias":true},"t":1797720592244}
+[2026-12-19 17:49:17.010] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720592963}
+[2026-12-19 17:49:17.034] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"spray","data":{"n":200},"t":1797720592965}
+[2026-12-19 17:49:17.061] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-dash","data":{"len":2,"vals":[1.25,2.25],"ptrs":[]},"t":1797720592965}
+[2026-12-19 17:49:17.368] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-live-to-stale","data":{"len":6,"vals":[9.5,8.5,7.5,9.5,8.5,7.5],"ptrs":[]},"t":1797720592966}
+[2026-12-19 17:49:17.384] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"done","data":{"fw":"14.23","idx":19,"alias":true},"t":1797720592967}
+[2026-12-19 17:49:17.406] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-xform","data":{"vals":[1,0,0,1,0,0],"ptrs":[]},"t":1797720592966}
+[2026-12-19 17:49:17.430] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-stale-to-live","data":{"len":2,"vals":[3.25,4.25],"ptrs":[]},"t":1797720592966}
+[2026-12-19 17:49:17.442] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-scalar","data":{"lineWidth":2.69,"globalAlpha":0.25,"idx":19,"alias":true},"t":1797720592965}
+[2026-12-19 17:49:17.779] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720593744}
+[2026-12-19 17:49:17.798] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"spray","data":{"n":200},"t":1797720593746}
+[2026-12-19 17:49:17.831] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-dash","data":{"len":2,"vals":[1.25,2.25],"ptrs":[]},"t":1797720593747}
+[2026-12-19 17:49:17.858] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-live-to-stale","data":{"len":6,"vals":[9.5,8.5,7.5,9.5,8.5,7.5],"ptrs":[]},"t":1797720593747}
+[2026-12-19 17:49:17.872] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"done","data":{"fw":"14.23","idx":11,"alias":true},"t":1797720593748}
+[2026-12-19 17:49:17.897] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-xform","data":{"vals":[1,0,0,1,0,0],"ptrs":[]},"t":1797720593747}
+[2026-12-19 17:49:17.915] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-stale-to-live","data":{"len":2,"vals":[3.25,4.25],"ptrs":[]},"t":1797720593748}
+[2026-12-19 17:49:17.928] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-scalar","data":{"lineWidth":2.61,"globalAlpha":0.25,"idx":11,"alias":true},"t":1797720593746}
+[2026-12-19 17:49:18.328] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720594311}
+[2026-12-19 17:49:18.351] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"spray","data":{"n":200},"t":1797720594313}
+[2026-12-19 17:49:18.376] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-dash","data":{"len":2,"vals":[1.25,2.25],"ptrs":[]},"t":1797720594314}
+[2026-12-19 17:49:18.405] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-live-to-stale","data":{"len":6,"vals":[9.5,8.5,7.5,9.5,8.5,7.5],"ptrs":[]},"t":1797720594314}
+[2026-12-19 17:49:18.416] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"done","data":{"fw":"14.23","idx":19,"alias":true},"t":1797720594315}
+[2026-12-19 17:49:18.438] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-xform","data":{"vals":[1,0,0,1,0,0],"ptrs":[]},"t":1797720594314}
+[2026-12-19 17:49:18.457] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-stale-to-live","data":{"len":2,"vals":[3.25,4.25],"ptrs":[]},"t":1797720594315}
+[2026-12-19 17:49:18.473] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-scalar","data":{"lineWidth":2.69,"globalAlpha":0.25,"idx":19,"alias":true},"t":1797720594313}
+[2026-12-19 17:49:18.917] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720594878}
+[2026-12-19 17:49:18.942] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"spray","data":{"n":200},"t":1797720594880}
+[2026-12-19 17:49:18.967] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-dash","data":{"len":2,"vals":[1.25,2.25],"ptrs":[]},"t":1797720594881}
+[2026-12-19 17:49:19.001] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-live-to-stale","data":{"len":6,"vals":[9.5,8.5,7.5,9.5,8.5,7.5],"ptrs":[]},"t":1797720594882}
+[2026-12-19 17:49:19.020] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"done","data":{"fw":"14.23","idx":10,"alias":true},"t":1797720594882}
+[2026-12-19 17:49:19.050] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-xform","data":{"vals":[1,0,0,1,0,0],"ptrs":[]},"t":1797720594881}
+[2026-12-19 17:49:19.065] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-stale-to-live","data":{"len":2,"vals":[3.25,4.25],"ptrs":[]},"t":1797720594882}
+[2026-12-19 17:49:19.081] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-scalar","data":{"lineWidth":2.6,"globalAlpha":0.25,"idx":10,"alias":true},"t":1797720594881}
+[2026-12-19 17:49:19.416] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720595379}
+[2026-12-19 17:49:19.440] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"spray","data":{"n":200},"t":1797720595381}
+[2026-12-19 17:49:19.466] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-dash","data":{"len":2,"vals":[1.25,2.25],"ptrs":[]},"t":1797720595381}
+[2026-12-19 17:49:19.493] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-live-to-stale","data":{"len":6,"vals":[9.5,8.5,7.5,9.5,8.5,7.5],"ptrs":[]},"t":1797720595382}
+[2026-12-19 17:49:19.516] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"done","data":{"fw":"14.23","idx":19,"alias":true},"t":1797720595383}
+[2026-12-19 17:49:19.537] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-xform","data":{"vals":[1,0,0,1,0,0],"ptrs":[]},"t":1797720595382}
+[2026-12-19 17:49:19.563] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-stale-to-live","data":{"len":2,"vals":[3.25,4.25],"ptrs":[]},"t":1797720595382}
+[2026-12-19 17:49:19.577] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-scalar","data":{"lineWidth":2.69,"globalAlpha":0.25,"idx":19,"alias":true},"t":1797720595381}
+[2026-12-19 17:49:19.845] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720595796}
+[2026-12-19 17:49:19.873] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"spray","data":{"n":200},"t":1797720595798}
+[2026-12-19 17:49:19.904] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-dash","data":{"len":2,"vals":[1.25,2.25],"ptrs":[]},"t":1797720595799}
+[2026-12-19 17:49:19.928] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-live-to-stale","data":{"len":6,"vals":[9.5,8.5,7.5,9.5,8.5,7.5],"ptrs":[]},"t":1797720595799}
+[2026-12-19 17:49:19.943] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"done","data":{"fw":"14.23","idx":9,"alias":true},"t":1797720595800}
+[2026-12-19 17:49:19.964] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-xform","data":{"vals":[1,0,0,1,0,0],"ptrs":[]},"t":1797720595799}
+[2026-12-19 17:49:19.982] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-stale-to-live","data":{"len":2,"vals":[3.25,4.25],"ptrs":[]},"t":1797720595799}
+[2026-12-19 17:49:19.993] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-scalar","data":{"lineWidth":2.59,"globalAlpha":0.25,"idx":9,"alias":true},"t":1797720595798}
+[2026-12-19 17:49:20.198] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720596146}
+[2026-12-19 17:49:20.226] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"spray","data":{"n":200},"t":1797720596148}
+[2026-12-19 17:49:20.261] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-dash","data":{"len":2,"vals":[1.25,2.25],"ptrs":[]},"t":1797720596149}
+[2026-12-19 17:49:20.292] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-live-to-stale","data":{"len":6,"vals":[9.5,8.5,7.5,9.5,8.5,7.5],"ptrs":[]},"t":1797720596149}
+[2026-12-19 17:49:20.308] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"done","data":{"fw":"14.23","idx":19,"alias":true},"t":1797720596150}
+[2026-12-19 17:49:20.339] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-xform","data":{"vals":[1,0,0,1,0,0],"ptrs":[]},"t":1797720596149}
+[2026-12-19 17:49:20.368] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-stale-to-live","data":{"len":2,"vals":[3.25,4.25],"ptrs":[]},"t":1797720596150}
+[2026-12-19 17:49:20.383] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-scalar","data":{"lineWidth":2.69,"globalAlpha":0.25,"idx":19,"alias":true},"t":1797720596148}
+[2026-12-19 17:49:20.564] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720596497}
+[2026-12-19 17:49:20.597] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"spray","data":{"n":200},"t":1797720596498}
+[2026-12-19 17:49:20.633] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-dash","data":{"len":2,"vals":[1.25,2.25],"ptrs":[]},"t":1797720596499}
+[2026-12-19 17:49:20.657] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-live-to-stale","data":{"len":6,"vals":[9.5,8.5,7.5,9.5,8.5,7.5],"ptrs":[]},"t":1797720596500}
+[2026-12-19 17:49:20.681] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"done","data":{"fw":"14.23","idx":9,"alias":true},"t":1797720596500}
+[2026-12-19 17:49:20.814] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-xform","data":{"vals":[1,0,0,1,0,0],"ptrs":[]},"t":1797720596499}
+[2026-12-19 17:49:20.829] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-stale-to-live","data":{"len":2,"vals":[3.25,4.25],"ptrs":[]},"t":1797720596500}
+[2026-12-19 17:49:20.924] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720596780}
+[2026-12-19 17:49:20.941] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"spray","data":{"n":200},"t":1797720596782}
+[2026-12-19 17:49:20.954] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-scalar","data":{"lineWidth":2.62,"globalAlpha":0.25,"idx":12,"alias":true},"t":1797720596782}
+[2026-12-19 17:49:20.976] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-stale-to-live","data":{"len":2,"vals":[3.25,4.25],"ptrs":[]},"t":1797720596784}
+[2026-12-19 17:49:20.992] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-xform","data":{"vals":[1,0,0,1,0,0],"ptrs":[]},"t":1797720596783}
+[2026-12-19 17:49:21.009] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-scalar","data":{"lineWidth":2.59,"globalAlpha":0.25,"idx":9,"alias":true},"t":1797720596499}
+[2026-12-19 17:49:21.027] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-dash","data":{"len":2,"vals":[1.25,2.25],"ptrs":[]},"t":1797720596783}
+[2026-12-19 17:49:21.040] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"done","data":{"fw":"14.23","idx":12,"alias":true},"t":1797720596784}
+[2026-12-19 17:49:21.140] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720597080}
+[2026-12-19 17:49:21.161] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-scalar","data":{"lineWidth":2.67,"globalAlpha":0.25,"idx":17,"alias":true},"t":1797720597083}
+[2026-12-19 17:49:21.173] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-stale-to-live","data":{"len":2,"vals":[3.25,4.25],"ptrs":[]},"t":1797720597084}
+[2026-12-19 17:49:21.192] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-xform","data":{"vals":[1,0,0,1,0,0],"ptrs":[]},"t":1797720597083}
+[2026-12-19 17:49:21.204] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-dash","data":{"len":2,"vals":[1.25,2.25],"ptrs":[]},"t":1797720597083}
+[2026-12-19 17:49:21.223] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-live-to-stale","data":{"len":6,"vals":[9.5,8.5,7.5,9.5,8.5,7.5],"ptrs":[]},"t":1797720597084}
+[2026-12-19 17:49:21.240] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"done","data":{"fw":"14.23","idx":17,"alias":true},"t":1797720597084}
+[2026-12-19 17:49:21.262] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"spray","data":{"n":200},"t":1797720597082}
+[2026-12-19 17:49:21.401] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720597364}
+[2026-12-19 17:49:21.417] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"spray","data":{"n":200},"t":1797720597366}
+[2026-12-19 17:49:21.432] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-scalar","data":{"lineWidth":2.6,"globalAlpha":0.25,"idx":10,"alias":true},"t":1797720597366}
+[2026-12-19 17:49:21.447] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-dash","data":{"len":2,"vals":[1.25,2.25],"ptrs":[]},"t":1797720597367}
+[2026-12-19 17:49:21.462] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-xform","data":{"vals":[1,0,0,1,0,0],"ptrs":[]},"t":1797720597367}
+[2026-12-19 17:49:21.489] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-live-to-stale","data":{"len":6,"vals":[9.5,8.5,7.5,9.5,8.5,7.5],"ptrs":[]},"t":1797720597367}
+[2026-12-19 17:49:21.503] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"done","data":{"fw":"14.23","idx":10,"alias":true},"t":1797720597368}
+[2026-12-19 17:49:21.515] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-stale-to-live","data":{"len":2,"vals":[3.25,4.25],"ptrs":[]},"t":1797720597368}
+[2026-12-19 17:49:21.680] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720597667}
+[2026-12-19 17:49:21.699] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"spray","data":{"n":200},"t":1797720597669}
+[2026-12-19 17:49:21.713] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-scalar","data":{"lineWidth":2.69,"globalAlpha":0.25,"idx":19,"alias":true},"t":1797720597670}
+[2026-12-19 17:49:21.732] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-dash","data":{"len":2,"vals":[1.25,2.25],"ptrs":[]},"t":1797720597670}
+[2026-12-19 17:49:21.747] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-xform","data":{"vals":[1,0,0,1,0,0],"ptrs":[]},"t":1797720597671}
+[2026-12-19 17:49:21.771] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-live-to-stale","data":{"len":6,"vals":[9.5,8.5,7.5,9.5,8.5,7.5],"ptrs":[]},"t":1797720597671}
+[2026-12-19 17:49:21.786] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"done","data":{"fw":"14.23","idx":19,"alias":true},"t":1797720597671}
+[2026-12-19 17:49:21.806] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-stale-to-live","data":{"len":2,"vals":[3.25,4.25],"ptrs":[]},"t":1797720597671}
+[2026-12-19 17:49:21.820] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-live-to-stale","data":{"len":6,"vals":[9.5,8.5,7.5,9.5,8.5,7.5],"ptrs":[]},"t":1797720596783}
+[2026-12-19 17:49:21.971] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720597948}
+[2026-12-19 17:49:21.996] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"spray","data":{"n":200},"t":1797720597952}
+[2026-12-19 17:49:22.018] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-dash","data":{"len":2,"vals":[1.25,2.25],"ptrs":[]},"t":1797720597953}
+[2026-12-19 17:49:22.053] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-live-to-stale","data":{"len":6,"vals":[9.5,8.5,7.5,9.5,8.5,7.5],"ptrs":[]},"t":1797720597953}
+[2026-12-19 17:49:22.066] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"done","data":{"fw":"14.23","idx":15,"alias":true},"t":1797720597954}
+[2026-12-19 17:49:22.117] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-stale-to-live","data":{"len":2,"vals":[3.25,4.25],"ptrs":[]},"t":1797720597954}
+[2026-12-19 17:49:22.134] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-scalar","data":{"lineWidth":2.65,"globalAlpha":0.25,"idx":15,"alias":true},"t":1797720597952}
+[2026-12-19 17:49:22.224] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720598182}
+[2026-12-19 17:49:22.237] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"spray","data":{"n":200},"t":1797720598183}
+[2026-12-19 17:49:22.251] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-scalar","data":{"lineWidth":2.69,"globalAlpha":0.25,"idx":19,"alias":true},"t":1797720598184}
+[2026-12-19 17:49:22.264] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-xform","data":{"vals":[1,0,0,1,0,0],"ptrs":[]},"t":1797720598184}
+[2026-12-19 17:49:22.277] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-dash","data":{"len":2,"vals":[1.25,2.25],"ptrs":[]},"t":1797720598184}
+[2026-12-19 17:49:22.298] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-live-to-stale","data":{"len":6,"vals":[9.5,8.5,7.5,9.5,8.5,7.5],"ptrs":[]},"t":1797720598185}
+[2026-12-19 17:49:22.315] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-stale-to-live","data":{"len":2,"vals":[3.25,4.25],"ptrs":[]},"t":1797720598185}
+[2026-12-19 17:49:22.328] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"done","data":{"fw":"14.23","idx":19,"alias":true},"t":1797720598185}
+[2026-12-19 17:49:22.467] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"uaf","data":{"inner":true,"outer":true,"same":false},"t":1797720598448}
+[2026-12-19 17:49:22.481] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"spray","data":{"n":200},"t":1797720598450}
+[2026-12-19 17:49:22.495] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-scalar","data":{"lineWidth":2.62,"globalAlpha":0.25,"idx":12,"alias":true},"t":1797720598451}
+[2026-12-19 17:49:22.507] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-dash","data":{"len":2,"vals":[1.25,2.25],"ptrs":[]},"t":1797720598451}
+[2026-12-19 17:49:22.522] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-xform","data":{"vals":[1,0,0,1,0,0],"ptrs":[]},"t":1797720598451}
+[2026-12-19 17:49:22.550] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"done","data":{"fw":"14.23","idx":12,"alias":true},"t":1797720598452}
+[2026-12-19 17:49:22.566] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-stale-to-live","data":{"len":2,"vals":[3.25,4.25],"ptrs":[]},"t":1797720598452}
+[2026-12-19 17:49:22.582] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"cross-live-to-stale","data":{"len":6,"vals":[9.5,8.5,7.5,9.5,8.5,7.5],"ptrs":[]},"t":1797720598452}
+[2026-12-19 17:49:23.022] BEACON 192.168.2.197: x1423: {"probe":"alias-leak","event":"stale-xform","data":{"vals":[1,0,0,1,0,0],"ptrs":[]},"t":1797720597953}
+[2026-12-19 17:49:29.643] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"boot","data":{"href":"https://manuals.playstation.net/ext1423/24-canvas-readback.html","fw":"14.23"},"t":1797720605706}
+[2026-12-19 17:49:32.948] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"setup","data":{"w":1,"h":1},"t":1797720608811}
+[2026-12-19 17:49:32.966] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"oob-20x20","size":400,"nonzero":1,"first":210,"vals":["px210=255,0,0,255"]},"t":1797720608813}
+[2026-12-19 17:49:32.982] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"oob-64x64","size":4096,"nonzero":1,"first":2080,"vals":["px2080=255,0,0,255"]},"t":1797720608814}
+[2026-12-19 17:49:32.994] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"negative-offset","size":100,"nonzero":1,"first":55,"vals":["px55=255,0,0,255"]},"t":1797720608814}
+[2026-12-19 17:49:33.006] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"huge","err":"InvalidStateError: The object is in an invalid state."},"t":1797720608816}
+[2026-12-19 17:49:33.028] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"intmin","err":"InvalidStateError: The object is in an invalid state."},"t":1797720608816}
+[2026-12-19 17:49:33.042] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"done","data":{"fw":"14.23","results":[{"name":"oob-20x20","size":400,"nonzero":1,"first":210,"vals":["px210=255,0,0,255"]},{"name":"oob-64x64","size":4096,"nonzero":1,"first":2080,"vals":["px2080=255,0,0,255"]},{"name":"negative-offset","size":100,"nonzero":1,"first":55,"vals":["px55=255,0,0,255"]},{"name":"huge","err":"InvalidStateError: The object is in an invalid state."},{"name":"intmin","err":"InvalidStateError: The object is in an invalid state."}]},"t":1797720608816}
+[2026-12-19 17:49:37.376] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"setup","data":{"w":1,"h":1},"t":1797720613297}
+[2026-12-19 17:49:37.399] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"oob-20x20","size":400,"nonzero":1,"first":210,"vals":["px210=255,0,0,255"]},"t":1797720613297}
+[2026-12-19 17:49:37.410] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"oob-64x64","size":4096,"nonzero":1,"first":2080,"vals":["px2080=255,0,0,255"]},"t":1797720613298}
+[2026-12-19 17:49:37.422] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"negative-offset","size":100,"nonzero":1,"first":55,"vals":["px55=255,0,0,255"]},"t":1797720613299}
+[2026-12-19 17:49:37.435] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"huge","err":"InvalidStateError: The object is in an invalid state."},"t":1797720613299}
+[2026-12-19 17:49:37.449] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"intmin","err":"InvalidStateError: The object is in an invalid state."},"t":1797720613299}
+[2026-12-19 17:49:37.466] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"done","data":{"fw":"14.23","results":[{"name":"oob-20x20","size":400,"nonzero":1,"first":210,"vals":["px210=255,0,0,255"]},{"name":"oob-64x64","size":4096,"nonzero":1,"first":2080,"vals":["px2080=255,0,0,255"]},{"name":"negative-offset","size":100,"nonzero":1,"first":55,"vals":["px55=255,0,0,255"]},{"name":"huge","err":"InvalidStateError: The object is in an invalid state."},{"name":"intmin","err":"InvalidStateError: The object is in an invalid state."}]},"t":1797720613300}
+[2026-12-19 17:49:38.899] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"setup","data":{"w":1,"h":1},"t":1797720614848}
+[2026-12-19 17:49:38.914] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"oob-20x20","size":400,"nonzero":1,"first":210,"vals":["px210=255,0,0,255"]},"t":1797720614849}
+[2026-12-19 17:49:38.928] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"oob-64x64","size":4096,"nonzero":1,"first":2080,"vals":["px2080=255,0,0,255"]},"t":1797720614850}
+[2026-12-19 17:49:38.941] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"negative-offset","size":100,"nonzero":1,"first":55,"vals":["px55=255,0,0,255"]},"t":1797720614850}
+[2026-12-19 17:49:38.954] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"huge","err":"InvalidStateError: The object is in an invalid state."},"t":1797720614851}
+[2026-12-19 17:49:38.969] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"intmin","err":"InvalidStateError: The object is in an invalid state."},"t":1797720614851}
+[2026-12-19 17:49:38.987] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"done","data":{"fw":"14.23","results":[{"name":"oob-20x20","size":400,"nonzero":1,"first":210,"vals":["px210=255,0,0,255"]},{"name":"oob-64x64","size":4096,"nonzero":1,"first":2080,"vals":["px2080=255,0,0,255"]},{"name":"negative-offset","size":100,"nonzero":1,"first":55,"vals":["px55=255,0,0,255"]},{"name":"huge","err":"InvalidStateError: The object is in an invalid state."},{"name":"intmin","err":"InvalidStateError: The object is in an invalid state."}]},"t":1797720614851}
+[2026-12-19 17:49:39.988] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"setup","data":{"w":1,"h":1},"t":1797720615949}
+[2026-12-19 17:49:40.002] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"oob-20x20","size":400,"nonzero":1,"first":210,"vals":["px210=255,0,0,255"]},"t":1797720615950}
+[2026-12-19 17:49:40.013] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"oob-64x64","size":4096,"nonzero":1,"first":2080,"vals":["px2080=255,0,0,255"]},"t":1797720615951}
+[2026-12-19 17:49:40.023] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"negative-offset","size":100,"nonzero":1,"first":55,"vals":["px55=255,0,0,255"]},"t":1797720615952}
+[2026-12-19 17:49:40.038] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"huge","err":"InvalidStateError: The object is in an invalid state."},"t":1797720615952}
+[2026-12-19 17:49:40.054] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"intmin","err":"InvalidStateError: The object is in an invalid state."},"t":1797720615952}
+[2026-12-19 17:49:40.070] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"done","data":{"fw":"14.23","results":[{"name":"oob-20x20","size":400,"nonzero":1,"first":210,"vals":["px210=255,0,0,255"]},{"name":"oob-64x64","size":4096,"nonzero":1,"first":2080,"vals":["px2080=255,0,0,255"]},{"name":"negative-offset","size":100,"nonzero":1,"first":55,"vals":["px55=255,0,0,255"]},{"name":"huge","err":"InvalidStateError: The object is in an invalid state."},{"name":"intmin","err":"InvalidStateError: The object is in an invalid state."}]},"t":1797720615952}
+[2026-12-19 17:49:40.540] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"setup","data":{"w":1,"h":1},"t":1797720616483}
+[2026-12-19 17:49:40.555] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"oob-20x20","size":400,"nonzero":1,"first":210,"vals":["px210=255,0,0,255"]},"t":1797720616484}
+[2026-12-19 17:49:40.567] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"oob-64x64","size":4096,"nonzero":1,"first":2080,"vals":["px2080=255,0,0,255"]},"t":1797720616485}
+[2026-12-19 17:49:40.578] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"negative-offset","size":100,"nonzero":1,"first":55,"vals":["px55=255,0,0,255"]},"t":1797720616485}
+[2026-12-19 17:49:40.591] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"huge","err":"InvalidStateError: The object is in an invalid state."},"t":1797720616486}
+[2026-12-19 17:49:40.603] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"intmin","err":"InvalidStateError: The object is in an invalid state."},"t":1797720616486}
+[2026-12-19 17:49:40.614] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"done","data":{"fw":"14.23","results":[{"name":"oob-20x20","size":400,"nonzero":1,"first":210,"vals":["px210=255,0,0,255"]},{"name":"oob-64x64","size":4096,"nonzero":1,"first":2080,"vals":["px2080=255,0,0,255"]},{"name":"negative-offset","size":100,"nonzero":1,"first":55,"vals":["px55=255,0,0,255"]},{"name":"huge","err":"InvalidStateError: The object is in an invalid state."},{"name":"intmin","err":"InvalidStateError: The object is in an invalid state."}]},"t":1797720616486}
+[2026-12-19 17:49:41.296] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"setup","data":{"w":1,"h":1},"t":1797720617234}
+[2026-12-19 17:49:41.315] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"oob-20x20","size":400,"nonzero":1,"first":210,"vals":["px210=255,0,0,255"]},"t":1797720617234}
+[2026-12-19 17:49:41.326] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"oob-64x64","size":4096,"nonzero":1,"first":2080,"vals":["px2080=255,0,0,255"]},"t":1797720617236}
+[2026-12-19 17:49:41.343] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"negative-offset","size":100,"nonzero":1,"first":55,"vals":["px55=255,0,0,255"]},"t":1797720617236}
+[2026-12-19 17:49:41.359] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"huge","err":"InvalidStateError: The object is in an invalid state."},"t":1797720617236}
+[2026-12-19 17:49:41.375] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"intmin","err":"InvalidStateError: The object is in an invalid state."},"t":1797720617237}
+[2026-12-19 17:49:41.392] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"done","data":{"fw":"14.23","results":[{"name":"oob-20x20","size":400,"nonzero":1,"first":210,"vals":["px210=255,0,0,255"]},{"name":"oob-64x64","size":4096,"nonzero":1,"first":2080,"vals":["px2080=255,0,0,255"]},{"name":"negative-offset","size":100,"nonzero":1,"first":55,"vals":["px55=255,0,0,255"]},{"name":"huge","err":"InvalidStateError: The object is in an invalid state."},{"name":"intmin","err":"InvalidStateError: The object is in an invalid state."}]},"t":1797720617237}
+[2026-12-19 17:49:41.989] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"setup","data":{"w":1,"h":1},"t":1797720617918}
+[2026-12-19 17:49:42.007] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"oob-20x20","size":400,"nonzero":1,"first":210,"vals":["px210=255,0,0,255"]},"t":1797720617918}
+[2026-12-19 17:49:42.021] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"oob-64x64","size":4096,"nonzero":1,"first":2080,"vals":["px2080=255,0,0,255"]},"t":1797720617920}
+[2026-12-19 17:49:42.034] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"negative-offset","size":100,"nonzero":1,"first":55,"vals":["px55=255,0,0,255"]},"t":1797720617920}
+[2026-12-19 17:49:42.046] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"huge","err":"InvalidStateError: The object is in an invalid state."},"t":1797720617920}
+[2026-12-19 17:49:42.063] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"intmin","err":"InvalidStateError: The object is in an invalid state."},"t":1797720617921}
+[2026-12-19 17:49:42.079] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"done","data":{"fw":"14.23","results":[{"name":"oob-20x20","size":400,"nonzero":1,"first":210,"vals":["px210=255,0,0,255"]},{"name":"oob-64x64","size":4096,"nonzero":1,"first":2080,"vals":["px2080=255,0,0,255"]},{"name":"negative-offset","size":100,"nonzero":1,"first":55,"vals":["px55=255,0,0,255"]},{"name":"huge","err":"InvalidStateError: The object is in an invalid state."},{"name":"intmin","err":"InvalidStateError: The object is in an invalid state."}]},"t":1797720617921}
+[2026-12-19 17:49:42.407] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"setup","data":{"w":1,"h":1},"t":1797720618353}
+[2026-12-19 17:49:42.423] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"oob-20x20","size":400,"nonzero":1,"first":210,"vals":["px210=255,0,0,255"]},"t":1797720618353}
+[2026-12-19 17:49:42.436] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"oob-64x64","size":4096,"nonzero":1,"first":2080,"vals":["px2080=255,0,0,255"]},"t":1797720618355}
+[2026-12-19 17:49:42.452] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"negative-offset","size":100,"nonzero":1,"first":55,"vals":["px55=255,0,0,255"]},"t":1797720618355}
+[2026-12-19 17:49:42.469] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"huge","err":"InvalidStateError: The object is in an invalid state."},"t":1797720618355}
+[2026-12-19 17:49:42.483] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"intmin","err":"InvalidStateError: The object is in an invalid state."},"t":1797720618355}
+[2026-12-19 17:49:42.495] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"done","data":{"fw":"14.23","results":[{"name":"oob-20x20","size":400,"nonzero":1,"first":210,"vals":["px210=255,0,0,255"]},{"name":"oob-64x64","size":4096,"nonzero":1,"first":2080,"vals":["px2080=255,0,0,255"]},{"name":"negative-offset","size":100,"nonzero":1,"first":55,"vals":["px55=255,0,0,255"]},{"name":"huge","err":"InvalidStateError: The object is in an invalid state."},{"name":"intmin","err":"InvalidStateError: The object is in an invalid state."}]},"t":1797720618356}
+[2026-12-19 17:49:42.774] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"setup","data":{"w":1,"h":1},"t":1797720618719}
+[2026-12-19 17:49:42.790] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"oob-20x20","size":400,"nonzero":1,"first":210,"vals":["px210=255,0,0,255"]},"t":1797720618719}
+[2026-12-19 17:49:42.801] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"oob-64x64","size":4096,"nonzero":1,"first":2080,"vals":["px2080=255,0,0,255"]},"t":1797720618721}
+[2026-12-19 17:49:42.810] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"negative-offset","size":100,"nonzero":1,"first":55,"vals":["px55=255,0,0,255"]},"t":1797720618721}
+[2026-12-19 17:49:42.827] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"huge","err":"InvalidStateError: The object is in an invalid state."},"t":1797720618721}
+[2026-12-19 17:49:42.844] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"intmin","err":"InvalidStateError: The object is in an invalid state."},"t":1797720618722}
+[2026-12-19 17:49:42.861] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"done","data":{"fw":"14.23","results":[{"name":"oob-20x20","size":400,"nonzero":1,"first":210,"vals":["px210=255,0,0,255"]},{"name":"oob-64x64","size":4096,"nonzero":1,"first":2080,"vals":["px2080=255,0,0,255"]},{"name":"negative-offset","size":100,"nonzero":1,"first":55,"vals":["px55=255,0,0,255"]},{"name":"huge","err":"InvalidStateError: The object is in an invalid state."},{"name":"intmin","err":"InvalidStateError: The object is in an invalid state."}]},"t":1797720618722}
+[2026-12-19 17:49:43.164] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"setup","data":{"w":1,"h":1},"t":1797720619086}
+[2026-12-19 17:49:43.177] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"oob-20x20","size":400,"nonzero":1,"first":210,"vals":["px210=255,0,0,255"]},"t":1797720619086}
+[2026-12-19 17:49:43.194] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"oob-64x64","size":4096,"nonzero":1,"first":2080,"vals":["px2080=255,0,0,255"]},"t":1797720619088}
+[2026-12-19 17:49:43.205] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"negative-offset","size":100,"nonzero":1,"first":55,"vals":["px55=255,0,0,255"]},"t":1797720619088}
+[2026-12-19 17:49:43.215] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"huge","err":"InvalidStateError: The object is in an invalid state."},"t":1797720619088}
+[2026-12-19 17:49:43.232] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"intmin","err":"InvalidStateError: The object is in an invalid state."},"t":1797720619089}
+[2026-12-19 17:49:43.245] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"done","data":{"fw":"14.23","results":[{"name":"oob-20x20","size":400,"nonzero":1,"first":210,"vals":["px210=255,0,0,255"]},{"name":"oob-64x64","size":4096,"nonzero":1,"first":2080,"vals":["px2080=255,0,0,255"]},{"name":"negative-offset","size":100,"nonzero":1,"first":55,"vals":["px55=255,0,0,255"]},{"name":"huge","err":"InvalidStateError: The object is in an invalid state."},{"name":"intmin","err":"InvalidStateError: The object is in an invalid state."}]},"t":1797720619089}
+[2026-12-19 17:49:44.183] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"boot","data":{"href":"https://manuals.playstation.net/ext1423/24-canvas-readback.html","fw":"14.23"},"t":1797720620238}
+[2026-12-19 17:49:45.964] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"boot","data":{"href":"https://manuals.playstation.net/ext1423/24-canvas-readback.html","fw":"14.23"},"t":1797720622016}
+[2026-12-19 17:49:48.056] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"boot","data":{"href":"https://manuals.playstation.net/ext1423/24-canvas-readback.html","fw":"14.23"},"t":1797720624119}
+[2026-12-19 17:49:49.759] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"boot","data":{"href":"https://manuals.playstation.net/ext1423/24-canvas-readback.html","fw":"14.23"},"t":1797720625819}
+[2026-12-19 17:49:50.705] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"boot","data":{"href":"https://manuals.playstation.net/ext1423/24-canvas-readback.html","fw":"14.23"},"t":1797720626756}
+[2026-12-19 17:49:51.609] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"boot","data":{"href":"https://manuals.playstation.net/ext1423/24-canvas-readback.html","fw":"14.23"},"t":1797720627666}
+[2026-12-19 17:49:53.327] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"setup","data":{"w":1,"h":1},"t":1797720629246}
+[2026-12-19 17:49:53.346] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"oob-20x20","size":400,"nonzero":1,"first":210,"vals":["px210=255,0,0,255"]},"t":1797720629247}
+[2026-12-19 17:49:53.355] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"oob-64x64","size":4096,"nonzero":1,"first":2080,"vals":["px2080=255,0,0,255"]},"t":1797720629249}
+[2026-12-19 17:49:53.367] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"negative-offset","size":100,"nonzero":1,"first":55,"vals":["px55=255,0,0,255"]},"t":1797720629249}
+[2026-12-19 17:49:53.383] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"huge","err":"InvalidStateError: The object is in an invalid state."},"t":1797720629249}
+[2026-12-19 17:49:53.396] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"intmin","err":"InvalidStateError: The object is in an invalid state."},"t":1797720629250}
+[2026-12-19 17:49:53.407] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"done","data":{"fw":"14.23","results":[{"name":"oob-20x20","size":400,"nonzero":1,"first":210,"vals":["px210=255,0,0,255"]},{"name":"oob-64x64","size":4096,"nonzero":1,"first":2080,"vals":["px2080=255,0,0,255"]},{"name":"negative-offset","size":100,"nonzero":1,"first":55,"vals":["px55=255,0,0,255"]},{"name":"huge","err":"InvalidStateError: The object is in an invalid state."},{"name":"intmin","err":"InvalidStateError: The object is in an invalid state."}]},"t":1797720629250}
+[2026-12-19 17:49:56.173] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"setup","data":{"w":1,"h":1},"t":1797720632132}
+[2026-12-19 17:49:56.189] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"oob-20x20","size":400,"nonzero":1,"first":210,"vals":["px210=255,0,0,255"]},"t":1797720632133}
+[2026-12-19 17:49:56.205] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"oob-64x64","size":4096,"nonzero":1,"first":2080,"vals":["px2080=255,0,0,255"]},"t":1797720632134}
+[2026-12-19 17:49:56.215] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"negative-offset","size":100,"nonzero":1,"first":55,"vals":["px55=255,0,0,255"]},"t":1797720632135}
+[2026-12-19 17:49:56.228] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"huge","err":"InvalidStateError: The object is in an invalid state."},"t":1797720632135}
+[2026-12-19 17:49:56.244] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"test","data":{"name":"intmin","err":"InvalidStateError: The object is in an invalid state."},"t":1797720632135}
+[2026-12-19 17:49:56.256] BEACON 192.168.2.197: x1423: {"probe":"canvas-readback","event":"done","data":{"fw":"14.23","results":[{"name":"oob-20x20","size":400,"nonzero":1,"first":210,"vals":["px210=255,0,0,255"]},{"name":"oob-64x64","size":4096,"nonzero":1,"first":2080,"vals":["px2080=255,0,0,255"]},{"name":"negative-offset","size":100,"nonzero":1,"first":55,"vals":["px55=255,0,0,255"]},{"name":"huge","err":"InvalidStateError: The object is in an invalid state."},{"name":"intmin","err":"InvalidStateError: The object is in an invalid state."}]},"t":1797720632136}
+[2026-12-19 17:50:05.685] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"boot","data":{"href":"https://manuals.playstation.net/ext1423/22-fontface-leak.html","fw":"14.23"},"t":1797720641736}
+[2026-12-19 17:50:08.224] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"start","data":{"family":"Leak44261","size":192,"count":512},"t":1797720644264}
+[2026-12-19 17:50:08.296] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"reentry","data":{"fired":true,"sprayed":512,"size":192},"t":1797720644354}
+[2026-12-19 17:50:08.673] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"state","data":{"thenHits":1,"fired":true,"sprayed":512,"resolved":true},"t":1797720644670}
+[2026-12-19 17:50:08.697] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"scan","data":{"scanned":512,"hits":[]},"t":1797720644674}
+[2026-12-19 17:50:08.713] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"done","data":{"fw":"14.23","hits":0},"t":1797720644674}
+[2026-12-19 17:50:12.742] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"start","data":{"family":"Leak48765","size":192,"count":512},"t":1797720648765}
+[2026-12-19 17:50:12.848] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"reentry","data":{"fired":true,"sprayed":512,"size":192},"t":1797720648894}
+[2026-12-19 17:50:13.141] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"state","data":{"thenHits":1,"fired":true,"sprayed":512,"resolved":false},"t":1797720649166}
+[2026-12-19 17:50:13.157] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"scan","data":{"scanned":512,"hits":[]},"t":1797720649171}
+[2026-12-19 17:50:13.173] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"done","data":{"fw":"14.23","hits":0},"t":1797720649171}
+[2026-12-19 17:50:13.928] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"start","data":{"family":"Leak49967","size":192,"count":512},"t":1797720649968}
+[2026-12-19 17:50:14.004] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"reentry","data":{"fired":true,"sprayed":512,"size":192},"t":1797720650069}
+[2026-12-19 17:50:14.346] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"state","data":{"thenHits":1,"fired":true,"sprayed":512,"resolved":false},"t":1797720650369}
+[2026-12-19 17:50:14.373] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"scan","data":{"scanned":512,"hits":[]},"t":1797720650372}
+[2026-12-19 17:50:14.386] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"done","data":{"fw":"14.23","hits":0},"t":1797720650372}
+[2026-12-19 17:50:14.623] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"start","data":{"family":"Leak50667","size":192,"count":512},"t":1797720650667}
+[2026-12-19 17:50:14.689] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"reentry","data":{"fired":true,"sprayed":512,"size":192},"t":1797720650753}
+[2026-12-19 17:50:14.848] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"start","data":{"family":"Leak50884","size":192,"count":512},"t":1797720650884}
+[2026-12-19 17:50:14.926] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"reentry","data":{"fired":true,"sprayed":512,"size":192},"t":1797720650982}
+[2026-12-19 17:50:15.057] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"state","data":{"thenHits":1,"fired":true,"sprayed":512,"resolved":true},"t":1797720651068}
+[2026-12-19 17:50:15.074] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"scan","data":{"scanned":512,"hits":[]},"t":1797720651072}
+[2026-12-19 17:50:15.087] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"done","data":{"fw":"14.23","hits":0},"t":1797720651072}
+[2026-12-19 17:50:15.270] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"state","data":{"thenHits":1,"fired":true,"sprayed":512,"resolved":true},"t":1797720651286}
+[2026-12-19 17:50:15.284] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"scan","data":{"scanned":512,"hits":[]},"t":1797720651290}
+[2026-12-19 17:50:15.297] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"done","data":{"fw":"14.23","hits":0},"t":1797720651290}
+[2026-12-19 17:50:15.954] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"start","data":{"family":"Leak52002","size":192,"count":512},"t":1797720652002}
+[2026-12-19 17:50:16.024] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"reentry","data":{"fired":true,"sprayed":512,"size":192},"t":1797720652087}
+[2026-12-19 17:50:16.384] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"state","data":{"thenHits":1,"fired":true,"sprayed":512,"resolved":true},"t":1797720652403}
+[2026-12-19 17:50:16.405] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"scan","data":{"scanned":512,"hits":[]},"t":1797720652406}
+[2026-12-19 17:50:16.418] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"done","data":{"fw":"14.23","hits":0},"t":1797720652407}
+[2026-12-19 17:50:17.229] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"start","data":{"family":"Leak53270","size":192,"count":512},"t":1797720653270}
+[2026-12-19 17:50:17.302] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"reentry","data":{"fired":true,"sprayed":512,"size":192},"t":1797720653365}
+[2026-12-19 17:50:17.644] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"state","data":{"thenHits":1,"fired":true,"sprayed":512,"resolved":false},"t":1797720653671}
+[2026-12-19 17:50:17.658] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"scan","data":{"scanned":512,"hits":[]},"t":1797720653674}
+[2026-12-19 17:50:17.670] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"done","data":{"fw":"14.23","hits":0},"t":1797720653675}
+[2026-12-19 17:50:19.638] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"start","data":{"family":"Leak55690","size":192,"count":512},"t":1797720655690}
+[2026-12-19 17:50:19.711] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"reentry","data":{"fired":true,"sprayed":512,"size":192},"t":1797720655777}
+[2026-12-19 17:50:19.841] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"start","data":{"family":"Leak55872","size":192,"count":512},"t":1797720655873}
+[2026-12-19 17:50:19.918] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"reentry","data":{"fired":true,"sprayed":512,"size":192},"t":1797720655979}
+[2026-12-19 17:50:20.077] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"state","data":{"thenHits":1,"fired":true,"sprayed":512,"resolved":true},"t":1797720656091}
+[2026-12-19 17:50:20.092] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"scan","data":{"scanned":512,"hits":[]},"t":1797720656094}
+[2026-12-19 17:50:20.106] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"done","data":{"fw":"14.23","hits":0},"t":1797720656095}
+[2026-12-19 17:50:20.275] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"state","data":{"thenHits":1,"fired":true,"sprayed":512,"resolved":false},"t":1797720656274}
+[2026-12-19 17:50:20.293] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"scan","data":{"scanned":512,"hits":[]},"t":1797720656277}
+[2026-12-19 17:50:20.312] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"done","data":{"fw":"14.23","hits":0},"t":1797720656277}
+[2026-12-19 17:50:21.100] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"start","data":{"family":"Leak57090","size":192,"count":512},"t":1797720657090}
+[2026-12-19 17:50:21.276] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"reentry","data":{"fired":true,"sprayed":512,"size":192},"t":1797720657275}
+[2026-12-19 17:50:21.287] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"start","data":{"family":"Leak57278","size":192,"count":512},"t":1797720657278}
+[2026-12-19 17:50:21.408] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"start","data":{"family":"Leak57424","size":192,"count":512},"t":1797720657424}
+[2026-12-19 17:50:21.503] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"state","data":{"thenHits":1,"fired":true,"sprayed":512,"resolved":true},"t":1797720657491}
+[2026-12-19 17:50:21.523] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"scan","data":{"scanned":512,"hits":[]},"t":1797720657495}
+[2026-12-19 17:50:21.551] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"done","data":{"fw":"14.23","hits":0},"t":1797720657495}
+[2026-12-19 17:50:21.565] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"start","data":{"family":"Leak57574","size":192,"count":512},"t":1797720657574}
+[2026-12-19 17:50:21.646] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"state","data":{"thenHits":0,"fired":false,"sprayed":0,"resolved":true},"t":1797720657679}
+[2026-12-19 17:50:21.670] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"scan","data":{"scanned":0,"hits":[]},"t":1797720657680}
+[2026-12-19 17:50:21.684] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"done","data":{"fw":"14.23","hits":0},"t":1797720657680}
+[2026-12-19 17:50:21.698] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"reentry","data":{"fired":true,"sprayed":512,"size":192},"t":1797720657718}
+[2026-12-19 17:50:21.813] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"state","data":{"thenHits":1,"fired":false,"sprayed":0,"resolved":true},"t":1797720657825}
+[2026-12-19 17:50:21.834] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"scan","data":{"scanned":0,"hits":[]},"t":1797720657826}
+[2026-12-19 17:50:21.850] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"done","data":{"fw":"14.23","hits":0},"t":1797720657826}
+[2026-12-19 17:50:21.976] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"state","data":{"thenHits":2,"fired":true,"sprayed":512,"resolved":false},"t":1797720657975}
+[2026-12-19 17:50:21.997] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"scan","data":{"scanned":512,"hits":[]},"t":1797720657978}
+[2026-12-19 17:50:22.009] BEACON 192.168.2.197: x1423: {"probe":"fontface-leak","event":"done","data":{"fw":"14.23","hits":0},"t":1797720657979}
+[2026-12-19 17:50:27.424] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"boot","data":{"href":"https://manuals.playstation.net/ext1423/25-apng-leak.html","fw":"14.23"},"t":1797720663486}
+[2026-12-19 17:50:29.165] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-valid.png","ok":true,"pat":4096,"transparent":0,"other":0,"samples":[]},"t":1797720665211}
+[2026-12-19 17:50:29.255] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-trunc1-25.png","ok":true,"pat":1024,"transparent":3072,"other":0,"samples":[]},"t":1797720665285}
+[2026-12-19 17:50:29.338] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-trunc2-50.png","ok":true,"pat":2048,"transparent":2048,"other":0,"samples":[]},"t":1797720665376}
+[2026-12-19 17:50:29.435] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-trunc3-75.png","ok":true,"pat":3072,"transparent":1024,"other":0,"samples":[]},"t":1797720665468}
+[2026-12-19 17:50:29.531] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-trunc4-90.png","ok":true,"pat":3648,"transparent":448,"other":0,"samples":[]},"t":1797720665563}
+[2026-12-19 17:50:29.619] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-trunc5-99.png","ok":true,"pat":4032,"transparent":64,"other":0,"samples":[]},"t":1797720665652}
+[2026-12-19 17:50:29.713] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-cut1-25.png","ok":true,"pat":0,"transparent":4096,"other":0,"samples":[]},"t":1797720665747}
+[2026-12-19 17:50:29.805] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-cut2-50.png","ok":true,"pat":0,"transparent":4096,"other":0,"samples":[]},"t":1797720665842}
+[2026-12-19 17:50:29.906] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-cut3-75.png","ok":true,"pat":0,"transparent":4096,"other":0,"samples":[]},"t":1797720665937}
+[2026-12-19 17:50:29.998] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-cut4-90.png","ok":true,"pat":0,"transparent":4096,"other":0,"samples":[]},"t":1797720666035}
+[2026-12-19 17:50:30.086] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-cut5-99.png","ok":true,"pat":0,"transparent":4096,"other":0,"samples":[]},"t":1797720666121}
+[2026-12-19 17:50:30.104] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"done","data":{"fw":"14.23"},"t":1797720666121}
+[2026-12-19 17:50:32.073] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-valid.png","ok":true,"pat":4096,"transparent":0,"other":0,"samples":[]},"t":1797720668007}
+[2026-12-19 17:50:32.105] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-cut5-99.png","ok":true,"pat":0,"transparent":4096,"other":0,"samples":[]},"t":1797720668025}
+[2026-12-19 17:50:32.136] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"done","data":{"fw":"14.23"},"t":1797720668025}
+[2026-12-19 17:50:32.183] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-trunc4-90.png","ok":true,"pat":3648,"transparent":448,"other":0,"samples":[]},"t":1797720668015}
+[2026-12-19 17:50:32.200] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-cut1-25.png","ok":true,"pat":0,"transparent":4096,"other":0,"samples":[]},"t":1797720668018}
+[2026-12-19 17:50:32.213] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-trunc1-25.png","ok":true,"pat":1024,"transparent":3072,"other":0,"samples":[]},"t":1797720668009}
+[2026-12-19 17:50:32.225] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-cut3-75.png","ok":true,"pat":0,"transparent":4096,"other":0,"samples":[]},"t":1797720668021}
+[2026-12-19 17:50:32.273] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-cut4-90.png","ok":true,"pat":0,"transparent":4096,"other":0,"samples":[]},"t":1797720668023}
+[2026-12-19 17:50:32.290] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-trunc2-50.png","ok":true,"pat":2048,"transparent":2048,"other":0,"samples":[]},"t":1797720668011}
+[2026-12-19 17:50:32.304] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-trunc3-75.png","ok":true,"pat":3072,"transparent":1024,"other":0,"samples":[]},"t":1797720668013}
+[2026-12-19 17:50:32.322] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-cut2-50.png","ok":true,"pat":0,"transparent":4096,"other":0,"samples":[]},"t":1797720668020}
+[2026-12-19 17:50:32.334] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-trunc5-99.png","ok":true,"pat":4032,"transparent":64,"other":0,"samples":[]},"t":1797720668016}
+[2026-12-19 17:50:33.294] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-valid.png","ok":true,"pat":4096,"transparent":0,"other":0,"samples":[]},"t":1797720669204}
+[2026-12-19 17:50:33.316] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-trunc1-25.png","ok":true,"pat":1024,"transparent":3072,"other":0,"samples":[]},"t":1797720669206}
+[2026-12-19 17:50:33.344] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-trunc3-75.png","ok":true,"pat":3072,"transparent":1024,"other":0,"samples":[]},"t":1797720669209}
+[2026-12-19 17:50:33.381] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-trunc5-99.png","ok":true,"pat":4032,"transparent":64,"other":0,"samples":[]},"t":1797720669212}
+[2026-12-19 17:50:33.400] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-cut2-50.png","ok":true,"pat":0,"transparent":4096,"other":0,"samples":[]},"t":1797720669215}
+[2026-12-19 17:50:33.414] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"done","data":{"fw":"14.23"},"t":1797720669221}
+[2026-12-19 17:50:33.434] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-cut4-90.png","ok":true,"pat":0,"transparent":4096,"other":0,"samples":[]},"t":1797720669218}
+[2026-12-19 17:50:33.476] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-cut5-99.png","ok":true,"pat":0,"transparent":4096,"other":0,"samples":[]},"t":1797720669220}
+[2026-12-19 17:50:33.493] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-trunc2-50.png","ok":true,"pat":2048,"transparent":2048,"other":0,"samples":[]},"t":1797720669207}
+[2026-12-19 17:50:33.505] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-trunc4-90.png","ok":true,"pat":3648,"transparent":448,"other":0,"samples":[]},"t":1797720669211}
+[2026-12-19 17:50:33.518] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-cut3-75.png","ok":true,"pat":0,"transparent":4096,"other":0,"samples":[]},"t":1797720669217}
+[2026-12-19 17:50:33.531] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-cut1-25.png","ok":true,"pat":0,"transparent":4096,"other":0,"samples":[]},"t":1797720669213}
+[2026-12-19 17:50:34.485] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-valid.png","ok":true,"pat":4096,"transparent":0,"other":0,"samples":[]},"t":1797720670438}
+[2026-12-19 17:50:34.505] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-trunc1-25.png","ok":true,"pat":1024,"transparent":3072,"other":0,"samples":[]},"t":1797720670440}
+[2026-12-19 17:50:34.528] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-trunc3-75.png","ok":true,"pat":3072,"transparent":1024,"other":0,"samples":[]},"t":1797720670443}
+[2026-12-19 17:50:34.573] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-trunc5-99.png","ok":true,"pat":4032,"transparent":64,"other":0,"samples":[]},"t":1797720670446}
+[2026-12-19 17:50:34.591] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-cut2-50.png","ok":true,"pat":0,"transparent":4096,"other":0,"samples":[]},"t":1797720670450}
+[2026-12-19 17:50:34.603] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-cut5-99.png","ok":true,"pat":0,"transparent":4096,"other":0,"samples":[]},"t":1797720670456}
+[2026-12-19 17:50:34.616] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-cut4-90.png","ok":true,"pat":0,"transparent":4096,"other":0,"samples":[]},"t":1797720670453}
+[2026-12-19 17:50:34.668] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-trunc2-50.png","ok":true,"pat":2048,"transparent":2048,"other":0,"samples":[]},"t":1797720670442}
+[2026-12-19 17:50:34.683] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"done","data":{"fw":"14.23"},"t":1797720670457}
+[2026-12-19 17:50:34.699] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-trunc4-90.png","ok":true,"pat":3648,"transparent":448,"other":0,"samples":[]},"t":1797720670445}
+[2026-12-19 17:50:34.714] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-cut3-75.png","ok":true,"pat":0,"transparent":4096,"other":0,"samples":[]},"t":1797720670451}
+[2026-12-19 17:50:34.728] BEACON 192.168.2.197: x1423: {"probe":"apng-leak","event":"img","data":{"src":"apng-cut1-25.png","ok":true,"pat":0,"transparent":4096,"other":0,"samples":[]},"t":1797720670448}
+[2026-12-19 17:50:45.862] BEACON 192.168.2.197: unix: {"msg":"=== S6 ==="}
+[2026-12-19 17:50:48.722] BEACON 192.168.2.197: unix: {"msg":"=== S6 ==="}
+[2026-12-19 17:50:50.752] BEACON 192.168.2.197: unix: {"msg":"=== S6 ==="}
+[2026-12-19 17:50:52.403] BEACON 192.168.2.197: unix: {"msg":"=== S6 ==="}
+[2026-12-19 17:50:54.267] BEACON 192.168.2.197: unix: {"msg":"=== S6 ==="}
+[2026-12-19 17:50:56.164] BEACON 192.168.2.197: unix: {"msg":"=== S6 ==="}
+[2026-12-19 17:50:57.878] BEACON 192.168.2.197: unix: {"msg":"=== S6 ==="}
+[2026-12-19 17:51:04.439] BEACON 192.168.2.197: unix: {"msg":"=== S6 ==="}
+[2026-12-19 17:51:22.095] BEACON 192.168.2.197: BOOT: fw=14.23 ua=Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+[2026-12-19 17:51:22.106] BEACON 192.168.2.197: BOOT: not a 14.20 user agent; append ?force=1 to run on a bench anyway
+[2026-12-19 17:51:34.614] BEACON 192.168.2.197: BOOT: fw=14.23 ua=Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+[2026-12-19 17:51:34.631] BEACON 192.168.2.197: BOOT: not a 14.20 user agent; append ?force=1 to run on a bench anyway
+[2026-12-19 17:51:38.292] BEACON 192.168.2.197: BOOT: fw=14.23 ua=Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+[2026-12-19 17:51:38.311] BEACON 192.168.2.197: BOOT: not a 14.20 user agent; append ?force=1 to run on a bench anyway
+[2026-12-19 17:51:41.317] BEACON 192.168.2.197: BOOT: fw=14.23 ua=Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+[2026-12-19 17:51:41.338] BEACON 192.168.2.197: BOOT: not a 14.20 user agent; append ?force=1 to run on a bench anyway
+[2026-12-19 17:51:43.249] BEACON 192.168.2.197: BOOT: fw=14.23 ua=Mozilla/5.0 (PlayStation; PlayStation 5/14.23) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+[2026-12-19 17:51:43.267] BEACON 192.168.2.197: BOOT: not a 14.20 user agent; append ?force=1 to run on a bench anyway
+[2026-12-19 17:51:47.851] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-measure","event":"boot","data":{"href":"https://manuals.playstation.net/ext1423/20-fontproxy-measure.html","fw":"14.23"},"t":1797720743910}
+[2026-12-19 17:51:50.403] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-measure","event":"warm","data":{"family":"Fam1x46446"},"t":1797720746448}
+[2026-12-19 17:51:50.584] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-measure","event":"then-enter","data":{"armed":false,"hits":1},"t":1797720746545}
+[2026-12-19 17:51:50.603] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-measure","event":"fire-result","data":{"family":"Fam1x46446","thenHits":0,"measureHits":1,"saves":0,"widths":"5,5,5,5","ms":3,"faceStatus":"loading"},"t":1797720746549}
+[2026-12-19 17:51:50.638] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-measure","event":"post-read","data":{"width":5},"t":1797720746550}
+[2026-12-19 17:51:50.649] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-measure","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720746550}
+[2026-12-19 17:51:50.685] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-measure","event":"then-enter","data":{"armed":false,"hits":2},"t":1797720746742}
+[2026-12-19 17:51:54.462] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-measure","event":"fire-result","data":{"family":"Fam1x46446","thenHits":0,"measureHits":2,"saves":0,"widths":"5,5,5,5","ms":1,"faceStatus":"loading"},"t":1797720750449}
+[2026-12-19 17:51:54.499] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-measure","event":"post-read","data":{"width":5},"t":1797720750450}
+[2026-12-19 17:51:54.516] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-measure","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720750451}
+[2026-12-19 17:51:54.563] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-measure","event":"then-enter","data":{"armed":false,"hits":3},"t":1797720750600}
+[2026-12-19 17:52:05.022] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-measure","event":"warm","data":{"family":"Fam2x61061"},"t":1797720761062}
+[2026-12-19 17:52:05.193] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-measure","event":"then-enter","data":{"armed":false,"hits":1},"t":1797720761164}
+[2026-12-19 17:52:05.224] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-measure","event":"fire-result","data":{"family":"Fam2x61061","thenHits":0,"measureHits":1,"saves":0,"widths":"5,5,5,5","ms":0,"faceStatus":"loading"},"t":1797720761165}
+[2026-12-19 17:52:05.256] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-measure","event":"post-read","data":{"width":5},"t":1797720761165}
+[2026-12-19 17:52:05.314] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-measure","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720761166}
+[2026-12-19 17:52:05.393] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-measure","event":"then-enter","data":{"armed":false,"hits":2},"t":1797720761373}
+[2026-12-19 17:52:09.053] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-measure","event":"fire-result","data":{"family":"Fam2x61061","thenHits":0,"measureHits":2,"saves":0,"widths":"5,5,5,5","ms":1,"faceStatus":"loading"},"t":1797720765063}
+[2026-12-19 17:52:09.078] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-measure","event":"post-read","data":{"width":5},"t":1797720765064}
+[2026-12-19 17:52:09.095] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-measure","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720765064}
+[2026-12-19 17:52:09.133] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-measure","event":"then-enter","data":{"armed":false,"hits":3},"t":1797720765183}
+[2026-12-19 17:52:10.631] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-measure","event":"warm","data":{"family":"Fam3x66666"},"t":1797720766667}
+[2026-12-19 17:52:10.823] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-measure","event":"then-enter","data":{"armed":false,"hits":1},"t":1797720766780}
+[2026-12-19 17:52:10.844] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-measure","event":"fire-result","data":{"family":"Fam3x66666","thenHits":0,"measureHits":1,"saves":0,"widths":"5,5,5,5","ms":1,"faceStatus":"loading"},"t":1797720766781}
+[2026-12-19 17:52:10.874] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-measure","event":"post-read","data":{"width":5},"t":1797720766782}
+[2026-12-19 17:52:10.890] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-measure","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720766782}
+[2026-12-19 17:52:10.928] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-measure","event":"then-enter","data":{"armed":false,"hits":2},"t":1797720766977}
+[2026-12-19 17:52:14.664] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-measure","event":"fire-result","data":{"family":"Fam3x66666","thenHits":0,"measureHits":2,"saves":0,"widths":"5,5,5,5","ms":1,"faceStatus":"loading"},"t":1797720770670}
+[2026-12-19 17:52:14.698] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-measure","event":"post-read","data":{"width":5},"t":1797720770671}
+[2026-12-19 17:52:14.719] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-measure","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720770671}
+[2026-12-19 17:52:14.757] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-measure","event":"then-enter","data":{"armed":false,"hits":3},"t":1797720770803}
+[2026-12-19 17:52:22.459] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"boot","data":{"href":"https://manuals.playstation.net/ext1423/21-fontproxy-reclaim.html","fw":"14.23"},"t":1797720778521}
+[2026-12-19 17:52:24.584] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"warm","data":{"family":"Rec80631","size":4608,"count":200,"mark":2.75},"t":1797720780632}
+[2026-12-19 17:52:24.723] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":1},"t":1797720780716}
+[2026-12-19 17:52:24.752] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"measure-returned","data":{"width":5,"thenHits":0},"t":1797720780718}
+[2026-12-19 17:52:24.827] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"fire-done","data":{"thenHits":0,"saves":0,"sprayed":0,"ms":0},"t":1797720780718}
+[2026-12-19 17:52:24.850] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"post-reads","data":{"reads":{"lineWidth":0.5,"globalAlpha":1,"miterLimit":10,"font":"10px Rec80631"},"mark":2.75},"t":1797720780719}
+[2026-12-19 17:52:24.874] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720780719}
+[2026-12-19 17:52:24.911] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":2},"t":1797720780950}
+[2026-12-19 17:52:27.073] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"warm","data":{"family":"Rec83116","size":4608,"count":200,"mark":2.75},"t":1797720783117}
+[2026-12-19 17:52:27.177] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":1},"t":1797720783203}
+[2026-12-19 17:52:27.205] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"measure-returned","data":{"width":5,"thenHits":0},"t":1797720783204}
+[2026-12-19 17:52:27.271] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"fire-done","data":{"thenHits":0,"saves":0,"sprayed":0,"ms":0},"t":1797720783204}
+[2026-12-19 17:52:27.287] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"post-reads","data":{"reads":{"lineWidth":0.5,"globalAlpha":1,"miterLimit":10,"font":"10px Rec83116"},"mark":2.75},"t":1797720783205}
+[2026-12-19 17:52:27.302] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720783205}
+[2026-12-19 17:52:27.332] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":2},"t":1797720783377}
+[2026-12-19 17:52:27.899] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"warm","data":{"family":"Rec83950","size":4608,"count":200,"mark":2.75},"t":1797720783951}
+[2026-12-19 17:52:28.023] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":1},"t":1797720784033}
+[2026-12-19 17:52:28.054] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"measure-returned","data":{"width":5,"thenHits":0},"t":1797720784034}
+[2026-12-19 17:52:28.115] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"fire-done","data":{"thenHits":0,"saves":0,"sprayed":0,"ms":1},"t":1797720784035}
+[2026-12-19 17:52:28.135] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"post-reads","data":{"reads":{"lineWidth":0.5,"globalAlpha":1,"miterLimit":10,"font":"10px Rec83950"},"mark":2.75},"t":1797720784035}
+[2026-12-19 17:52:28.148] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720784036}
+[2026-12-19 17:52:28.175] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":2},"t":1797720784216}
+[2026-12-19 17:52:28.214] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"warm","data":{"family":"Rec84268","size":4608,"count":200,"mark":2.75},"t":1797720784268}
+[2026-12-19 17:52:28.351] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":1},"t":1797720784356}
+[2026-12-19 17:52:28.383] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"measure-returned","data":{"width":5,"thenHits":0},"t":1797720784358}
+[2026-12-19 17:52:28.444] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"fire-done","data":{"thenHits":0,"saves":0,"sprayed":0,"ms":1},"t":1797720784358}
+[2026-12-19 17:52:28.465] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"post-reads","data":{"reads":{"lineWidth":0.5,"globalAlpha":1,"miterLimit":10,"font":"10px Rec84268"},"mark":2.75},"t":1797720784358}
+[2026-12-19 17:52:28.479] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720784359}
+[2026-12-19 17:52:28.517] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":2},"t":1797720784550}
+[2026-12-19 17:52:28.642] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"warm","data":{"family":"Rec84602","size":4608,"count":200,"mark":2.75},"t":1797720784603}
+[2026-12-19 17:52:28.682] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"measure-returned","data":{"width":5,"thenHits":0},"t":1797720784633}
+[2026-12-19 17:52:28.693] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"fire-done","data":{"thenHits":0,"saves":0,"sprayed":0,"ms":1},"t":1797720784634}
+[2026-12-19 17:52:28.717] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720784635}
+[2026-12-19 17:52:28.841] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":1},"t":1797720784793}
+[2026-12-19 17:52:28.854] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"measure-returned","data":{"width":5,"thenHits":0},"t":1797720784794}
+[2026-12-19 17:52:28.867] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"fire-done","data":{"thenHits":0,"saves":0,"sprayed":0,"ms":1},"t":1797720784794}
+[2026-12-19 17:52:28.885] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"post-reads","data":{"reads":{"lineWidth":0.5,"globalAlpha":1,"miterLimit":10,"font":"10px Rec84602"},"mark":2.75},"t":1797720784795}
+[2026-12-19 17:52:28.897] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720784795}
+[2026-12-19 17:52:28.911] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"warm","data":{"family":"Rec84851","size":4608,"count":200,"mark":2.75},"t":1797720784852}
+[2026-12-19 17:52:28.972] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":1},"t":1797720784870}
+[2026-12-19 17:52:29.086] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":2},"t":1797720785055}
+[2026-12-19 17:52:29.124] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":3},"t":1797720785091}
+[2026-12-19 17:52:29.139] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"measure-returned","data":{"width":5,"thenHits":0},"t":1797720785092}
+[2026-12-19 17:52:29.163] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"fire-done","data":{"thenHits":0,"saves":0,"sprayed":0,"ms":1},"t":1797720785092}
+[2026-12-19 17:52:29.197] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"post-reads","data":{"reads":{"lineWidth":0.5,"globalAlpha":1,"miterLimit":10,"font":"10px Rec84851"},"mark":2.75},"t":1797720785092}
+[2026-12-19 17:52:29.221] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720785093}
+[2026-12-19 17:52:29.266] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"warm","data":{"family":"Rec85138","size":4608,"count":200,"mark":2.75},"t":1797720785139}
+[2026-12-19 17:52:29.439] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":1},"t":1797720785365}
+[2026-12-19 17:52:29.452] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":2},"t":1797720785376}
+[2026-12-19 17:52:29.465] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"measure-returned","data":{"width":5,"thenHits":0},"t":1797720785377}
+[2026-12-19 17:52:29.477] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"fire-done","data":{"thenHits":0,"saves":0,"sprayed":0,"ms":0},"t":1797720785377}
+[2026-12-19 17:52:29.489] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"post-reads","data":{"reads":{"lineWidth":0.5,"globalAlpha":1,"miterLimit":10,"font":"10px Rec85138"},"mark":2.75},"t":1797720785378}
+[2026-12-19 17:52:29.516] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720785378}
+[2026-12-19 17:52:29.567] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":3},"t":1797720785630}
+[2026-12-19 17:52:29.643] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"post-reads","data":{"reads":{"lineWidth":0.5,"globalAlpha":1,"miterLimit":10,"font":"10px Rec80631"},"mark":2.75},"t":1797720784635}
+[2026-12-19 17:52:30.101] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"warm","data":{"family":"Rec86136","size":4608,"count":200,"mark":2.75},"t":1797720786137}
+[2026-12-19 17:52:30.220] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":1},"t":1797720786238}
+[2026-12-19 17:52:30.250] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"measure-returned","data":{"width":5,"thenHits":0},"t":1797720786239}
+[2026-12-19 17:52:30.310] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"fire-done","data":{"thenHits":0,"saves":0,"sprayed":0,"ms":0},"t":1797720786239}
+[2026-12-19 17:52:30.323] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"post-reads","data":{"reads":{"lineWidth":0.5,"globalAlpha":1,"miterLimit":10,"font":"10px Rec86136"},"mark":2.75},"t":1797720786240}
+[2026-12-19 17:52:30.338] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720786240}
+[2026-12-19 17:52:30.370] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":2},"t":1797720786411}
+[2026-12-19 17:52:30.807] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"warm","data":{"family":"Rec86853","size":4608,"count":200,"mark":2.75},"t":1797720786854}
+[2026-12-19 17:52:30.943] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":1},"t":1797720786946}
+[2026-12-19 17:52:30.975] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"measure-returned","data":{"width":5,"thenHits":0},"t":1797720786947}
+[2026-12-19 17:52:31.079] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"fire-done","data":{"thenHits":0,"saves":0,"sprayed":0,"ms":1},"t":1797720786948}
+[2026-12-19 17:52:31.095] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"post-reads","data":{"reads":{"lineWidth":0.5,"globalAlpha":1,"miterLimit":10,"font":"10px Rec86853"},"mark":2.75},"t":1797720786948}
+[2026-12-19 17:52:31.108] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720786948}
+[2026-12-19 17:52:31.163] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"warm","data":{"family":"Rec87053","size":4608,"count":200,"mark":2.75},"t":1797720787054}
+[2026-12-19 17:52:31.204] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"measure-returned","data":{"width":5,"thenHits":0},"t":1797720787119}
+[2026-12-19 17:52:31.232] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"post-reads","data":{"reads":{"lineWidth":0.5,"globalAlpha":1,"miterLimit":10,"font":"10px Rec83116"},"mark":2.75},"t":1797720787119}
+[2026-12-19 17:52:31.251] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"fire-done","data":{"thenHits":0,"saves":0,"sprayed":0,"ms":1},"t":1797720787119}
+[2026-12-19 17:52:31.268] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720787120}
+[2026-12-19 17:52:31.361] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":2},"t":1797720787310}
+[2026-12-19 17:52:31.381] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"post-reads","data":{"reads":{"lineWidth":0.5,"globalAlpha":1,"miterLimit":10,"font":"10px Rec87053"},"mark":2.75},"t":1797720787311}
+[2026-12-19 17:52:31.395] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720787312}
+[2026-12-19 17:52:31.408] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"fire-done","data":{"thenHits":0,"saves":0,"sprayed":0,"ms":1},"t":1797720787311}
+[2026-12-19 17:52:31.438] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"measure-returned","data":{"width":5,"thenHits":0},"t":1797720787311}
+[2026-12-19 17:52:31.452] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":3},"t":1797720787340}
+[2026-12-19 17:52:31.486] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":4},"t":1797720787546}
+[2026-12-19 17:52:31.938] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"measure-returned","data":{"width":5,"thenHits":0},"t":1797720787953}
+[2026-12-19 17:52:31.954] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"fire-done","data":{"thenHits":0,"saves":0,"sprayed":0,"ms":1},"t":1797720787953}
+[2026-12-19 17:52:31.966] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"post-reads","data":{"reads":{"lineWidth":0.5,"globalAlpha":1,"miterLimit":10,"font":"10px Rec83950"},"mark":2.75},"t":1797720787954}
+[2026-12-19 17:52:31.977] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720787954}
+[2026-12-19 17:52:32.053] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":5},"t":1797720788113}
+[2026-12-19 17:52:32.166] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":1},"t":1797720787156}
+[2026-12-19 17:52:32.293] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"measure-returned","data":{"width":5,"thenHits":0},"t":1797720788270}
+[2026-12-19 17:52:32.306] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"fire-done","data":{"thenHits":0,"saves":0,"sprayed":0,"ms":1},"t":1797720788270}
+[2026-12-19 17:52:32.320] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"post-reads","data":{"reads":{"lineWidth":0.5,"globalAlpha":1,"miterLimit":10,"font":"10px Rec84268"},"mark":2.75},"t":1797720788270}
+[2026-12-19 17:52:32.335] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720788271}
+[2026-12-19 17:52:32.375] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"warm","data":{"family":"Rec88288","size":4608,"count":200,"mark":2.75},"t":1797720788289}
+[2026-12-19 17:52:32.465] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":1},"t":1797720788480}
+[2026-12-19 17:52:32.547] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":2},"t":1797720788515}
+[2026-12-19 17:52:32.564] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"measure-returned","data":{"width":5,"thenHits":0},"t":1797720788517}
+[2026-12-19 17:52:32.578] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"fire-done","data":{"thenHits":0,"saves":0,"sprayed":0,"ms":1},"t":1797720788517}
+[2026-12-19 17:52:32.623] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"post-reads","data":{"reads":{"lineWidth":0.5,"globalAlpha":1,"miterLimit":10,"font":"10px Rec88288"},"mark":2.75},"t":1797720788517}
+[2026-12-19 17:52:32.690] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720788518}
+[2026-12-19 17:52:32.727] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"measure-returned","data":{"width":5,"thenHits":0},"t":1797720788604}
+[2026-12-19 17:52:32.743] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"fire-done","data":{"thenHits":0,"saves":0,"sprayed":0,"ms":1},"t":1797720788605}
+[2026-12-19 17:52:32.757] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"post-reads","data":{"reads":{"lineWidth":0.5,"globalAlpha":1,"miterLimit":10,"font":"10px Rec84602"},"mark":2.75},"t":1797720788605}
+[2026-12-19 17:52:32.780] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720788606}
+[2026-12-19 17:52:32.875] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":3},"t":1797720788782}
+[2026-12-19 17:52:32.893] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":4},"t":1797720788832}
+[2026-12-19 17:52:32.907] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"measure-returned","data":{"width":5,"thenHits":0},"t":1797720788854}
+[2026-12-19 17:52:32.924] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"fire-done","data":{"thenHits":0,"saves":0,"sprayed":0,"ms":1},"t":1797720788854}
+[2026-12-19 17:52:32.959] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720788855}
+[2026-12-19 17:52:33.002] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":5},"t":1797720789063}
+[2026-12-19 17:52:33.135] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"measure-returned","data":{"width":5,"thenHits":0},"t":1797720789141}
+[2026-12-19 17:52:33.151] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"fire-done","data":{"thenHits":0,"saves":0,"sprayed":0,"ms":1},"t":1797720789141}
+[2026-12-19 17:52:33.165] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"post-reads","data":{"reads":{"lineWidth":0.5,"globalAlpha":1,"miterLimit":10,"font":"10px Rec85138"},"mark":2.75},"t":1797720789141}
+[2026-12-19 17:52:33.181] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720789142}
+[2026-12-19 17:52:33.261] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":6},"t":1797720789321}
+[2026-12-19 17:52:33.858] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"post-reads","data":{"reads":{"lineWidth":0.5,"globalAlpha":1,"miterLimit":10,"font":"10px Rec84851"},"mark":2.75},"t":1797720788855}
+[2026-12-19 17:52:34.150] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"measure-returned","data":{"width":5,"thenHits":0},"t":1797720790138}
+[2026-12-19 17:52:34.165] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"fire-done","data":{"thenHits":0,"saves":0,"sprayed":0,"ms":2},"t":1797720790139}
+[2026-12-19 17:52:34.178] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"post-reads","data":{"reads":{"lineWidth":0.5,"globalAlpha":1,"miterLimit":10,"font":"10px Rec86136"},"mark":2.75},"t":1797720790139}
+[2026-12-19 17:52:34.190] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720790139}
+[2026-12-19 17:52:34.262] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":7},"t":1797720790321}
+[2026-12-19 17:52:34.876] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"measure-returned","data":{"width":5,"thenHits":0},"t":1797720790856}
+[2026-12-19 17:52:34.892] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"fire-done","data":{"thenHits":0,"saves":0,"sprayed":0,"ms":1},"t":1797720790856}
+[2026-12-19 17:52:34.904] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"post-reads","data":{"reads":{"lineWidth":0.5,"globalAlpha":1,"miterLimit":10,"font":"10px Rec86853"},"mark":2.75},"t":1797720790856}
+[2026-12-19 17:52:34.924] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720790857}
+[2026-12-19 17:52:35.062] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"measure-returned","data":{"width":5,"thenHits":0},"t":1797720791056}
+[2026-12-19 17:52:35.078] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"fire-done","data":{"thenHits":0,"saves":0,"sprayed":0,"ms":1},"t":1797720791056}
+[2026-12-19 17:52:35.094] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"post-reads","data":{"reads":{"lineWidth":0.5,"globalAlpha":1,"miterLimit":10,"font":"10px Rec87053"},"mark":2.75},"t":1797720791057}
+[2026-12-19 17:52:35.107] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720791057}
+[2026-12-19 17:52:35.139] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":8},"t":1797720791105}
+[2026-12-19 17:52:35.196] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":9},"t":1797720791244}
+[2026-12-19 17:52:36.318] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"measure-returned","data":{"width":5,"thenHits":0},"t":1797720792291}
+[2026-12-19 17:52:36.334] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"fire-done","data":{"thenHits":0,"saves":0,"sprayed":0,"ms":1},"t":1797720792291}
+[2026-12-19 17:52:36.349] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"post-reads","data":{"reads":{"lineWidth":0.5,"globalAlpha":1,"miterLimit":10,"font":"10px Rec88288"},"mark":2.75},"t":1797720792291}
+[2026-12-19 17:52:36.367] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720792292}
+[2026-12-19 17:52:36.442] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":10},"t":1797720792505}
+[2026-12-19 17:52:43.654] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"warm","data":{"family":"Rec99683","size":4608,"count":200,"mark":2.75},"t":1797720799685}
+[2026-12-19 17:52:43.772] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":1},"t":1797720799784}
+[2026-12-19 17:52:43.806] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"measure-returned","data":{"width":5,"thenHits":0},"t":1797720799785}
+[2026-12-19 17:52:43.870] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"fire-done","data":{"thenHits":0,"saves":0,"sprayed":0,"ms":1},"t":1797720799785}
+[2026-12-19 17:52:43.884] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"post-reads","data":{"reads":{"lineWidth":0.5,"globalAlpha":1,"miterLimit":10,"font":"10px Rec99683"},"mark":2.75},"t":1797720799786}
+[2026-12-19 17:52:43.901] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720799786}
+[2026-12-19 17:52:43.943] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":2},"t":1797720799975}
+[2026-12-19 17:52:47.710] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"measure-returned","data":{"width":5,"thenHits":0},"t":1797720803687}
+[2026-12-19 17:52:47.727] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"fire-done","data":{"thenHits":0,"saves":0,"sprayed":0,"ms":1},"t":1797720803687}
+[2026-12-19 17:52:47.740] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"post-reads","data":{"reads":{"lineWidth":0.5,"globalAlpha":1,"miterLimit":10,"font":"10px Rec99683"},"mark":2.75},"t":1797720803688}
+[2026-12-19 17:52:47.762] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720803688}
+[2026-12-19 17:52:47.848] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":3},"t":1797720803904}
+[2026-12-19 17:52:56.053] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"warm","data":{"family":"Rec12095","size":4608,"count":200,"mark":2.75},"t":1797720812096}
+[2026-12-19 17:52:56.164] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":1},"t":1797720812187}
+[2026-12-19 17:52:56.208] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"measure-returned","data":{"width":5,"thenHits":0},"t":1797720812188}
+[2026-12-19 17:52:56.281] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"fire-done","data":{"thenHits":0,"saves":0,"sprayed":0,"ms":1},"t":1797720812189}
+[2026-12-19 17:52:56.295] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"post-reads","data":{"reads":{"lineWidth":0.5,"globalAlpha":1,"miterLimit":10,"font":"10px Rec12095"},"mark":2.75},"t":1797720812189}
+[2026-12-19 17:52:56.309] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720812189}
+[2026-12-19 17:52:56.337] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":2},"t":1797720812388}
+[2026-12-19 17:53:00.124] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"measure-returned","data":{"width":5,"thenHits":0},"t":1797720816098}
+[2026-12-19 17:53:00.154] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"fire-done","data":{"thenHits":0,"saves":0,"sprayed":0,"ms":1},"t":1797720816098}
+[2026-12-19 17:53:00.167] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"post-reads","data":{"reads":{"lineWidth":0.5,"globalAlpha":1,"miterLimit":10,"font":"10px Rec12095"},"mark":2.75},"t":1797720816099}
+[2026-12-19 17:53:00.180] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720816099}
+[2026-12-19 17:53:00.266] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":3},"t":1797720816313}
+[2026-12-19 17:53:08.466] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"warm","data":{"family":"Rec24508","size":4608,"count":200,"mark":2.75},"t":1797720824509}
+[2026-12-19 17:53:08.584] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":1},"t":1797720824601}
+[2026-12-19 17:53:08.614] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"measure-returned","data":{"width":5,"thenHits":0},"t":1797720824602}
+[2026-12-19 17:53:08.696] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"fire-done","data":{"thenHits":0,"saves":0,"sprayed":0,"ms":1},"t":1797720824602}
+[2026-12-19 17:53:08.713] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"post-reads","data":{"reads":{"lineWidth":0.5,"globalAlpha":1,"miterLimit":10,"font":"10px Rec24508"},"mark":2.75},"t":1797720824602}
+[2026-12-19 17:53:08.749] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720824603}
+[2026-12-19 17:53:08.779] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"warm","data":{"family":"Rec24741","size":4608,"count":200,"mark":2.75},"t":1797720824742}
+[2026-12-19 17:53:08.817] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":1},"t":1797720824808}
+[2026-12-19 17:53:08.976] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":2},"t":1797720824932}
+[2026-12-19 17:53:09.000] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"measure-returned","data":{"width":5,"thenHits":0},"t":1797720824934}
+[2026-12-19 17:53:09.027] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"post-reads","data":{"reads":{"lineWidth":0.5,"globalAlpha":1,"miterLimit":10,"font":"10px Rec24741"},"mark":2.75},"t":1797720824934}
+[2026-12-19 17:53:09.104] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720824934}
+[2026-12-19 17:53:09.141] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"warm","data":{"family":"Rec24958","size":4608,"count":200,"mark":2.75},"t":1797720824959}
+[2026-12-19 17:53:09.175] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"fire-done","data":{"thenHits":0,"saves":0,"sprayed":0,"ms":1},"t":1797720824934}
+[2026-12-19 17:53:09.238] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":1},"t":1797720825171}
+[2026-12-19 17:53:09.262] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":2},"t":1797720825205}
+[2026-12-19 17:53:09.276] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"measure-returned","data":{"width":5,"thenHits":0},"t":1797720825206}
+[2026-12-19 17:53:09.290] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"fire-done","data":{"thenHits":0,"saves":0,"sprayed":0,"ms":1},"t":1797720825207}
+[2026-12-19 17:53:09.305] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"post-reads","data":{"reads":{"lineWidth":0.5,"globalAlpha":1,"miterLimit":10,"font":"10px Rec24958"},"mark":2.75},"t":1797720825207}
+[2026-12-19 17:53:09.318] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720825207}
+[2026-12-19 17:53:09.395] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":3},"t":1797720825452}
+[2026-12-19 17:53:12.517] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"measure-returned","data":{"width":5,"thenHits":0},"t":1797720828510}
+[2026-12-19 17:53:12.532] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"fire-done","data":{"thenHits":0,"saves":0,"sprayed":0,"ms":1},"t":1797720828510}
+[2026-12-19 17:53:12.546] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"post-reads","data":{"reads":{"lineWidth":0.5,"globalAlpha":1,"miterLimit":10,"font":"10px Rec24508"},"mark":2.75},"t":1797720828511}
+[2026-12-19 17:53:12.568] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720828511}
+[2026-12-19 17:53:12.663] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":4},"t":1797720828706}
+[2026-12-19 17:53:12.755] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"measure-returned","data":{"width":5,"thenHits":0},"t":1797720828744}
+[2026-12-19 17:53:12.765] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"fire-done","data":{"thenHits":0,"saves":0,"sprayed":0,"ms":1},"t":1797720828744}
+[2026-12-19 17:53:12.779] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"post-reads","data":{"reads":{"lineWidth":0.5,"globalAlpha":1,"miterLimit":10,"font":"10px Rec24741"},"mark":2.75},"t":1797720828744}
+[2026-12-19 17:53:12.793] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720828745}
+[2026-12-19 17:53:12.877] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":5},"t":1797720828922}
+[2026-12-19 17:53:12.968] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"measure-returned","data":{"width":5,"thenHits":0},"t":1797720828961}
+[2026-12-19 17:53:12.984] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"fire-done","data":{"thenHits":0,"saves":0,"sprayed":0,"ms":1},"t":1797720828961}
+[2026-12-19 17:53:13.005] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"post-reads","data":{"reads":{"lineWidth":0.5,"globalAlpha":1,"miterLimit":10,"font":"10px Rec24958"},"mark":2.75},"t":1797720828962}
+[2026-12-19 17:53:13.023] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"done","data":{"fw":"14.23","thenHits":0},"t":1797720828962}
+[2026-12-19 17:53:13.128] BEACON 192.168.2.197: x1423: {"probe":"fontproxy-reclaim","event":"then-enter","data":{"armed":false,"hits":6},"t":1797720829160}

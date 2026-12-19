@@ -83,7 +83,75 @@ h2 { color: #ff0; font-size: 14px; margin-top: 20px; }
 <button class="probe-btn" style="background:#050;color:#0f0;border-color:#0f0;" onclick="navigate('/f10')">
   [f10] APNG two-arm leak probe (crossref pre-registered): truncation arms + APNG×UAF combo + valid control — the decisive V674 replication experiment
 </button>
-
+<button class="probe-btn" style="background:#400;color:#f88;border-color:#f88;" onclick="navigate('/f16')">
+  [f16-SCAN] forged-lineDash mapped-address scan (resume from cursor; ~1 candidate/load, SEGV auto-resumes) — CRASH-BY-DESIGN, unattended OK
+</button>
+<button class="probe-btn" style="background:#400;color:#f88;border-color:#f88;" onclick="navigate('/f18')">
+  [f18-RUN] 14.00-era CVE detection suite on 14.23 (arms A–H; crash-resilient cursor; arm C needs its own click) — detection only, safe-ish
+</button>
+<button class="probe-btn" style="background:#400;color:#f88;border-color:#f88;" onclick="navigate('/f18?arm=A')">
+  [f18-A] WasmGC br_on_cast_fail (CVE-2026-86922) — detection only
+</button>
+<button class="probe-btn" style="background:#400;color:#f88;border-color:#f88;" onclick="navigate('/f18?arm=B')">
+  [f18-B] TransformStream poisoned iterator (CVE-2026-43705) — crash-signal arm
+</button>
+<button class="probe-btn" style="background:#400;color:#f88;border-color:#f88;" onclick="navigate('/f18?arm=C')">
+  [f18-C] Clipboard double-write (CVE-2026-43727) — click arm
+</button>
+<button class="probe-btn" style="background:#400;color:#f88;border-color:#f88;" onclick="navigate('/f18?reset=1')">
+  [f18-RESET] clear arm cursor (one-shot) — safe
+</button>
+<button class="probe-btn" style="background:#400;color:#f88;border-color:#f88;" onclick="navigate('/f17?off=112')">
+  [f17-112] offset-variant scan: stateStack-as-dash 112/120/124 (resume per variant) — CRASH-BY-DESIGN, unattended OK
+</button>
+<button class="probe-btn" style="background:#400;color:#f88;border-color:#f88;" onclick="navigate('/f17?off=160')">
+  [f17-160] offset-variant scan: 160/168/172 — CRASH-BY-DESIGN, unattended OK
+</button>
+<button class="probe-btn" style="background:#400;color:#f88;border-color:#f88;" onclick="navigate('/f17?off=176')">
+  [f17-176] offset-variant scan: 176/184/188 — CRASH-BY-DESIGN, unattended OK
+</button>
+<button class="probe-btn" style="background:#400;color:#f88;border-color:#f88;" onclick="navigate('/f17?off=168')">
+  [f17-168] offset-variant scan: gl0ry current 168/176/180 — CRASH-BY-DESIGN, unattended OK
+</button>
+<button class="probe-btn" style="background:#024;color:#8cf;border-color:#8cf;" onclick="navigate('/f17?reset=all')">
+  [f17-RESET-ALL] clear all variant cursors (one-shot) — safe
+</button>
+<button class="probe-btn" style="background:#024;color:#8cf;border-color:#8cf;" onclick="navigate('/f16?reset=1')">
+  [f16-RESET] clear scan cursor (one-shot) — safe
+</button>
+<button class="probe-btn" style="background:#024;color:#8cf;border-color:#8cf;" onclick="navigate('/f15?arm=L')">
+  [f15-L] control: UAF → same-type 100 → read — safe floats expected (f11 sanity) — safe
+</button>
+<button class="probe-btn" style="background:#400;color:#f88;border-color:#f88;" onclick="navigate('/f15?arm=K')">
+  [f15-K] UAF → AB(768) forge → same-type 100 → read — SEGV = AB reclaim occupied slot; safe = inert — CRASH-POSSIBLE
+</button>
+<button class="probe-btn" style="background:#024;color:#8cf;border-color:#8cf;" onclick="navigate('/f14?arm=N')">
+  [f14-N] alpha-family baseline: stale lineDash read, no spray — expect safe floats — safe
+</button>
+<button class="probe-btn" style="background:#400;color:#f88;border-color:#f88;" onclick="navigate('/f14?arm=M')">
+  [f14-M] alpha-family + AB(768) forge @+168 — SEGV iff AB reclaim lands our bytes — CRASH-BY-DESIGN
+</button>
+<button class="probe-btn" style="background:#024;color:#8cf;border-color:#8cf;" onclick="navigate('/f13?arm=H')">
+  [f13-H] baseline: stale lineDash read, no spray — expect safe floats — safe
+</button>
+<button class="probe-btn" style="background:#400;color:#f88;border-color:#f88;" onclick="navigate('/f13?arm=I')">
+  [f13-I] AB(768) reclaim + forged lineDash ptr (garbage, cap=1) — SEGV iff reclaim+our-bytes — CRASH-BY-DESIGN
+</button>
+<button class="probe-btn" style="background:#024;color:#8cf;border-color:#8cf;" onclick="navigate('/f13?arm=J')">
+  [f13-J] same forge, cap=0/size=0 — no crash iff reclaim+empty-stack guard — safe-ish
+</button>
+<button class="probe-btn" style="background:#400;color:#f88;border-color:#f88;" onclick="navigate('/f12?arm=A')">
+  [f12-A] AB(768) reclaim + forged stateStack ptr (garbage) — SEGV expected IFF reclaim+deref works — CRASH-BY-DESIGN
+</button>
+<button class="probe-btn" style="background:#024;color:#8cf;border-color:#8cf;" onclick="navigate('/f12?arm=B')">
+  [f12-B] baseline: no reclaim spray — stale read, no crash — safe
+</button>
+<button class="probe-btn" style="background:#024;color:#8cf;border-color:#8cf;" onclick="navigate('/f12?arm=C')">
+  [f12-C] forged ptr but cap=0/size=0 — empty-stack guard consults our bytes? — safe
+</button>
+<button class="probe-btn" style="background:#024;color:#8cf;border-color:#8cf;" onclick="navigate('/f11')">
+  [f11] desync-getter reentrant trigger (Kerlapse 14.22 spelling, 2d+2d same canvas) — alias scan + correct-index write propagation — safe; press RUN
+</button>
 <h2>Active Probes (Latest)</h2>
 <button class="probe-btn" style="background:#050;color:#0f0;border-color:#0f0;" onclick="navigate('/p579-combined.html')">
   [p579] All-in-one chain test — cold boot, leak+forge in ONE page
