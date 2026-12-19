@@ -68,6 +68,14 @@ function makeKernel(mode, state) {
         return 0n;
       }
       if (id === 41) { this.dups++; return BigInt(11 + this.dups); } // dup
+      if (id === 92) {                                               // fcntl (F_GETFL = 3)
+        const fd = Number(typeof a[0] === 'bigint' ? a[0] : a[0]);
+        const FAKE_FLAGS = 0x1234567b;
+        const fge = (f) => (((f - 1) >>> 0) + ((f >>> 18) & 1)) >>> 0;
+        // Simulate: fd 3072 hits slot 0's planted flags in happy mode
+        if (fd === 3072 && mode === 'happy') return BigInt(fge((FAKE_FLAGS & ~0xff00) | (0 << 8)));
+        return BigInt(0x7b);                                         // normal fd flags
+      }
       if (id === 477) return typeof a[0] === 'bigint' ? a[0] : BigInt(a[0] || 0x600000000); // mmap: return the requested address (MAP_FIXED)
       if (id === 74) return 0n;                                      // mprotect
       if (id === 203) return 0n;                                     // mlock
@@ -82,9 +90,21 @@ function makeKernel(mode, state) {
       if (id === 4) return BigInt(Number(typeof a[2] === 'bigint' ? a[2] : a[2]) || 0); // write
       if (id === 478) return 0n;                                     // lseek
       if (id === 54) {                                               // ioctl
-        this.submits++;
-        if (mode === 'submit_kills') { this.dead = true; throw new Error('PROCESS-KILLED-BY-SUBMIT'); }
-        return 0n;
+        const cmd = Number(typeof a[1] === 'bigint' ? a[1] : a[1]);
+        if (cmd === 0xc0108102) {                                    // GPU submit
+          this.submits++;
+          if (mode === 'submit_kills') { this.dead = true; throw new Error('PROCESS-KILLED-BY-SUBMIT'); }
+          return 0n;
+        }
+        if (cmd === 0x4004a101) {                                    // shm_mmap_ioctl (kernel read)
+          this.kReads = (this.kReads || 0) + 1;
+          // Write a fake u32 result to the output buffer (the probe passes out as arg2)
+          const outAddr = Number(BigInt.asUintN(64, typeof a[2] === 'bigint' ? a[2] : BigInt(a[2] || 0)));
+          const rel = outAddr - BACKING;
+          if (rel >= 0 && rel + 4 <= STAGE_SIZE) state.view.setUint32(rel, 0xCAFE1400, true);
+          return 0n;
+        }
+        return 0n;                                                   // unknown ioctl
       }
       if (id === 240) return 0n;                                     // nanosleep
       if (id === 6) return 0n;                                       // close
@@ -164,9 +184,13 @@ const check = (tag, ok, detail) => { results.push(!!ok); console.log((ok ? 'PASS
   check('[happy] dups >= 8000', s.kernel.dups >= 8000, 'dups=' + s.kernel.dups);
   check('[happy] ftruncate(0) executed', s.kernel.ftruncZero);
   check('[happy] GPU submits > 0', s.kernel.submits > 0, 'submits=' + s.kernel.submits);
-  check('[happy] ran 16 rounds', s.rounds.length === 16, 'rounds=' + s.rounds.length);
+  check('[happy] ran 18 rounds', s.rounds.length === 18, 'rounds=' + s.rounds.length);
   check('[happy] P924_R0 beacon', s.beacons.some(b => b.startsWith('P924_R0 ')));
   check('[happy] P924_DONE beacon', s.beacons.some(b => b.startsWith('P924_DONE ')));
+  check('[happy] P924_SCAN beacon with hitFd=3072', s.beacons.some(b => b.includes('P924_SCAN') && b.includes('hitFd=3072')),
+    s.beacons.filter(b => b.includes('SCAN')).join('; '));
+  check('[happy] hitSlot=0 (slot 0 reads shm_ops)', s.beacons.some(b => b.includes('hitSlot=0')));
+  check('[happy] kernel read happened', s.kernel.kReads > 0, 'kReads=' + (s.kernel.kReads || 0));
   // pm4-count flags because the CMD page (0x600000000) is outside the modelled stage.
   // On the console CMD is a real GPU-readable page; in the dry-run it is unmapped.
   // This is expected: the lint reads the submit's argument and cannot follow the ibd
