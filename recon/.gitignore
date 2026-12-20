@@ -1,0 +1,8 @@
+# Local-only campaign artifacts.
+#
+# state/ holds the self-signed TLS key used to impersonate the guide host;
+# captures/ and reports/ are per-console session data. None of it belongs in
+# git. The campaign itself is agent/ and host/ plus the two docs.
+state/
+captures/
+reports/
