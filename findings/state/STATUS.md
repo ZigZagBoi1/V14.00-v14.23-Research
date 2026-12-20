@@ -112,6 +112,8 @@ Payload swap: `python scripts/deploy_payload.py <name>` (forge, full_forge, mega
 Key fix: use malloc(8) for SGDT bytes (not stg+offset — arena bounds error)
 Memory mode script: `python scripts/set_memory_mode.py [half|full]`
 
+**UPDATE (2026-12-21):** this "NEXT SESSION: SGDT TEST" plan is retired; the historical plan is retained as a record. `findings/SIDT_HYPERVISOR_TRAP_14_10.md` (probe 144a, 2026-10-22) shows the hypervisor traps SIDT/SGDT and kills the process — "SIDT/SGDT-based KASLR defeat is impossible on PS5 14.10" (loc. cit. line 37) — and loader-side KASLR defeat is already DONE per `findings/ATTACK_PRIORITY_REFERENCE.md` NEXT STEPS item 1 (probes 1199a-1199c, 2026-11-04). Do not re-run this session.
+
 ### THREE WINNING PATHS
 **A (fastest):** mmap(RWX) PROVEN → forge SGDT → GDT base → kbase → write qa_flag (1 fire)
 **B (reliable):** shm_open PROVEN + any kernel ptr leak → lseek arithmetic → compute kbase
@@ -520,6 +522,8 @@ at the upgrade step, making the jailbreak phase UNREACHABLE via this path.
 - logs/history/ directory doesn't exist — the durable JSONL logging hasn't been set up
 - history.py and events.jsonl need to be created before the next console test run
 
+**UPDATE (2026-12-21):** this section is retired; it is a 2026-12-01-era snapshot kept for the record. Durable JSONL logging exists at `details/console-logs/events.jsonl` (39,886 rows, tail `2026-12-07T21:04:09Z`, `VERDICT`/`MIX_DONE` beacons from run 1786). No `logs/history/` directory or new logger needs to be created.
+
 ## 🌙 NIGHT SESSION 2026-11-30/12-01 (batch model + diff-scan tests + AF_ROUTE)
 1. **KILLED the live interactive channel.** It popped commands fine (queue 1→2→3,
    console drained fd) but CRASH-RELOADED the WebProcess on EVERY command execution
@@ -765,6 +769,8 @@ PS5 jailbreak targeting firmware 14.00/14.10. WebKit FontFace UAF → code execu
 ## Remaining gaps
 1. **H5 → pipe corruption bridge**: H5 output dump + heap leaks give addresses, but the actual unlink targeting needs the leaked values to compute pipe+0x10 target. First boot beacons provide the data.
 2. **Console testing** — nothing tested on real hardware
+
+3. **UPDATE (2026-12-21):** gap 2 is retired, not open; the line above is a historical 2026-12-01 snapshot. Real-hardware testing is on record in this file's "LIVE CONSOLE RESULTS (2026-12-07 evening)" section ("PROVEN ON PS5 14.00 (from actual UDP data)"), in `findings/state/DISCOVERIES.md:119-121` (live UDP PID 85/157: mmap PROT_RWX, shm_open, mmap PROT_RW), in `findings/state/KRECON-14.10-RESULTS.md` (retail 14.10 live-console recon), and in `details/console-logs/events.jsonl`.
 
 ## Key insight from kernel diff (2026-12-01)
 - **ZERO IPMI fixes** in the entire 13.60→14.22 diff (25,913 functions analyzed)

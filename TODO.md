@@ -14,6 +14,8 @@
 > locally 2026-12-12: `findings/KERNEL_1422_SYMBOL_CROSSWALK_2026-12-12.md` and
 > `findings/CANARY_RVA_CORRECTION_2026-12-12.md`.
 
+> **Correction (2026-12-21):** the header above is a 2026-12-12 snapshot, retained for the record. Current master `README.md:126-144` reads **90/100, audited 2026-12-10** (per `findings/PROGRESS_AUDIT.md`), not "75/100, audited 2026-11-22". The open-PR queue is now **#406** (gate restore) and **#407** (phase13 early-capture grading), both by jsrkamal2002 — not "#369/#370". The base-anchor settlement cited above (`VP - 0x324DB28`, hypothesis C) is confirmed by `findings/ISSUE_339_BASE_ANCHOR_SETTLED_2026-12-09.md`.
+
 ---
 
 ## ★★★ PRIORITY 0 — Module Write Aiming, Image-Base Discriminator & Kernel Read
@@ -186,3 +188,5 @@ primitive is still missing. Kernel read/write remains not demonstrated (`README.
 ---
 
 *Last updated: 2026-12-05 — Lua surface exhausted; WebKit read primitive + RIP control confirmed (FontFace UAF, #284/#305); remaining blockers are module-write aiming, the image-base A/B discriminator, and a kernel read primitive. Kernel R/W not demonstrated.*
+
+*Correction (2026-12-21): the date and blocker list above are a 2026-12-05 snapshot, retained as history. The master rubric is 90/100 (audited 2026-12-10, `README.md`), and the image-base A/B discriminator is settled offline as hypothesis C by `findings/ISSUE_339_BASE_ANCHOR_SETTLED_2026-12-09.md`; current open work is tracked in `findings/EXPLOITATION_STATUS.md` (module-write aim, kernel read, absolute per-boot text base).*

@@ -196,6 +196,8 @@
 | ⚠ DISPUTED — thr_new on 14.00: L95 (STATE.md, 11-29) claimed WORKS; the newer row below (threadless, thr_new=-1, 12-01) contradicts it. UNCONFIRMED this session. The LEAN GATE probe (payload.js `thr_new(NULL,0)` → r3) is the arbiter. Do NOT build any 2-thread race until a live boot confirms thr_new works. | gate pending | 2026-12-01 |
 | ⚠ DISPUTED — "multi-threaded race viable on 14.00" depends entirely on the thr_new question above. Treat as UNCONFIRMED. | gate pending | 2026-12-01 |
 
+**CORRECTION (2026-12-21):** the DISPUTED / "gate pending" framing above is retired; the 2026-12-01 rows are kept as history. The thr_new question has live-boot evidence on current master: `findings/DEAD_ENDS.md:17` (1341a2, 2026-11-09) and `:45` (383a) show `thr_new(455)` returns 0 with real TIDs (`0x18F0B`, `0x18F0D`) when given a real `struct thr_param` (`param_size=0x38`; `0x100` returns -1), and row 76 of this file shows `thr_create(430)` running child ROP chains on WebKit (live UDP, 2026-12-05). The LEAN GATE arbiter is therefore no longer pending. Row 49 of this file is a conflicting 2026-12-05 ROP-chain negative ("BLOCKED even with valid params") and is disclosed here rather than silently resolved; it does not restore the 2026-12-01 "UNCONFIRMED / do not build any 2-thread race" status.
+
 ## Kernel offsets (14.22, stable across 14.xx unless noted)
 
 | Fact | Source | Date |
