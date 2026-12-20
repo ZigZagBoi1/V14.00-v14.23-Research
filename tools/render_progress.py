@@ -137,10 +137,8 @@ Audited {data['audit_date']}. [Evidence and counting rules](findings/PROGRESS_AU
         before, tail = readme.split(START, 1)
         _, after = tail.split(END, 1)
         readme = before + block + after
-    else:
-        marker = '## Exploit Chain Overview'
-        assert marker in readme
-        readme = readme.replace(marker, block + '\n\n' + marker, 1)
+    # Without the markers the README deliberately omits the rubric block;
+    # do not reinsert an obsolete block under a guessed fallback heading.
     return {ROOT / 'findings/images/research_progress.svg': svg, ROOT / 'README.md': readme}
 
 
