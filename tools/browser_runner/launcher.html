@@ -59,6 +59,72 @@ h2 { color: #ff0; font-size: 14px; margin-top: 20px; }
 <button class="probe-btn" style="background:#600;color:#f66;border-color:#f66;" onclick="navigate('/f4')">
   [f4] canvas double-free → ArrayBuffer + offset map (CRASH_CLASS HIGH — run cold, one boot per attempt)
 </button>
+<button class="probe-btn" style="background:#600;color:#f66;border-color:#f66;" onclick="navigate('/f4e')">
+  [f4e] double-free ArrayBuffer SIZE SWEEP (18 classes 64–2048, raw spray + cross-write overlap test — CRASH_CLASS HIGH, run cold)
+</button>
+<button class="probe-btn" style="background:#600;color:#f66;border-color:#f66;" onclick="navigate('/f4f')">
+  [f4f] same-type post-free reclaim + tx fragment census (free alias canvas → GC → 300 fresh canvases → two-handle overlap + addrof seed census — CRASH_CLASS HIGH, run cold)
+</button>
+<button class="probe-btn" style="background:#600;color:#f66;border-color:#f66;" onclick="navigate('/f4g')">
+  [f4g] cross-handle pointer census + wide post-free AB reclaim (write alias→read inner low-halves census, 6 rounds + free→GC→AB spray 256..4096 wide scan + cross-write overlap — CRASH_CLASS HIGH, run cold)
+</button>
+<button class="probe-btn" style="background:#600;color:#f66;border-color:#f66;" onclick="navigate('/f4h')">
+  [f4h] p568v11 desync trigger (300x150 appendChild) + AB 768 reclaim + state-object HEADER disclosure (vtable/m_canvas/m_stateStack as doubles) — CRASH_CLASS HIGH, run cold
+</button>
+<button class="probe-btn" style="background:#600;color:#f66;border-color:#f66;" onclick="navigate('/f4i')">
+  [f4i] desync UAF STANDALONE (p568v11 trigger only, no C/D accumulation) + GC pressure + 500x768B AB spray + header disclosure — CRASH_CLASS HIGH, run cold
+</button>
+<button class="probe-btn" style="background:#600;color:#f66;border-color:#f66;" onclick="navigate('/f4j')">
+  [f4j] initial-UAF AB 768 reclaim + header disclosure: alpha 1x1 (no free) + desync 64x64 no-appendChild — the never-tested combo on this console — CRASH_CLASS HIGH, run cold
+</button>
+<button class="probe-btn" style="background:#600;color:#f66;border-color:#f66;" onclick="navigate('/f4k')">
+  [f4k] AB spray IMMEDIATE after trigger (no pre-write, f4j OOM fix) + write-then-rescan + header disclosure — alpha 1x1 + desync 64x64 — CRASH_CLASS HIGH, run cold
+</button>
+<button class="probe-btn" style="background:#600;color:#f66;border-color:#f66;" onclick="navigate('/f4l')">
+  [f4l] FORGED stateStack ORACLE (devravik V650+V653 port): AB768 reclaim + forge m_buffer@+112 → lineWidth/ml/ga/sb read 8B at arbitrary addr — crash-respawn scan of 14.20 bases (eboot/libc/heap/libkernel) — let it cycle, localStorage tracks
+</button>
+<button class="probe-btn" style="background:#600;color:#f66;border-color:#f66;" onclick="navigate('/f4m')">
+  [f4m] ORACLE LITE — stack-first (FreeBSD stack almost always mapped → first target should HIT), spray 500 (f4k-proven reclaim), single-field lineWidth, no flush. Rules out read-path OOM on Pro. 16 targets, localStorage f4n_attempt
+</button>
+<button class="probe-btn" style="background:#066;color:#6ff;border-color:#6ff;" onclick="navigate('/f4n')">
+  [f4n] FONT LOCA OOB → heap bytes as pixels (devravik p260 port): TTF loca past glyf end + 200xAB(4096) 0xDEAD spray + FontFace fillText + getImageData, offsets 32-1024. PIXEL-BASED, no engine-read, no OOM crash
+</button>
+<button class="probe-btn" style="background:#066;color:#6ff;border-color:#6ff;" onclick="navigate('/f4o')">
+  [f4o] PNG IDAT OVERREAD → raw heap bytes as pixels (devravik V674 style): 256x256 RGBA PNG, IDAT inflates only 2 rows, rows 2-255 unfilter past buffer → heap. + 0xDEAD spray + pointer scan. PIXEL-BASED, no crash
+</button>
+<button class="probe-btn" style="background:#066;color:#6ff;border-color:#6ff;" onclick="navigate('/f4p')">
+  [f4p] OVERREAD VECTORS — which decoder path leaks heap: A) APNG fdAT short, B) APNG IDAT+fdAT, C) 4-bit gray partial, D) PNG oversized inflate (300 rows vs 256). f4o showed plain PNG zero-fills; these try APNG/interlaced/low-bitdepth paths
+</button>
+<button class="probe-btn" style="background:#066;color:#6ff;border-color:#6ff;" onclick="navigate('/f4q')">
+  [f4q] DRAWIMAGE SOURCE OVERREAD — canvas blit past source pixel buffer: src 64x64 → dst 256/512, source rect larger than src → reads past src buffer into heap. + createImageBitmap. PIXEL-BASED, no crash
+</button>
+<button class="probe-btn" style="background:#600;color:#f66;border-color:#f66;" onclick="navigate('/f4r')">
+  [f4r] AB RECLAIM + FORGE VTABLE/M_CANVAS/M_BUFFER — fix null-deref: forge vtable+0, m_canvas+32, m_buffer+112 (size_t layout: m_cap+120 u64, m_size+128 u64), lineWidth reads 8B at target. 4 variants (vtable=stack/heap/eboot), localStorage f4r3_attempt cycles one per run
+</button>
+<button class="probe-btn" style="background:#600;color:#f66;border-color:#f66;" onclick="navigate('/f4s')">
+  [f4s] EXACT V650 PORT — bmr+alpha getter UAF (canvas 1x1), flush 600xAB(16), AB(768)x200, forge m_buffer+112=target/m_cap+120=1/m_size+124=1 (u32, NO vtable), lineWidth reads 8B at target+48. 6 targets, localStorage f4s_attempt cycles on crash
+</button>
+<button class="probe-btn" style="background:#600;color:#f66;border-color:#f66;" onclick="navigate('/f4t')">
+  [f4t] V650 DIAGNOSTIC — which read OOMs: phase0 V650 exact+spray500, read innerCtx.canvas then lineWidth; phase1 no-spray (zeroed slot) lineWidth; phase2 same-type reclaim (300 canvases) lineWidth. localStorage f4t_phase cycles 0→1→2
+</button>
+<button class="probe-btn" style="background:#066;color:#6ff;border-color:#6ff;" onclick="navigate('/f4u')">
+  [f4u] SAME-TYPE RAW DUMP — f4t phase2-proven (inner aliases spray[s] live ctx). setLineDash + save()x20 (state to heap), read raw bits of lineWidth/miterLimit/globalAlpha/shadowBlur/offsets/lineDashOffset/transform + getLineDash + pointer scan. Finds heap/eboot pointers in state
+</button>
+<button class="probe-btn" style="background:#066;color:#6ff;border-color:#6ff;" onclick="navigate('/f4v')">
+  [f4v] TWO-STAGE RAW CONTEXT DUMP — same-type reclaim (spray[11] live), setLineDash+save20, FREE spray[11]+GC, AB(768)x500 reclaim, DataView scan nonzero + raw 768B dump: vtable+0 (eboot), m_canvas+32 (heap), m_buffer+112 (heap state), state+128. POINTER LEAK
+</button>
+<button class="probe-btn" style="background:#066;color:#6ff;border-color:#6ff;" onclick="navigate('/f4w')">
+  [f4w] STATE LAYOUT CALIB — same-type reclaim, set known distinct doubles (11.111/22.222/0.3333/44.444/55.555/66.666/77.777) + lineDash + transform, read innerCtx raw bits at every field offset (inline m_size=1, heap m_size=4 after save3, m_size=2 after restore2) + innerCtx.canvas + pointer scan. Maps state struct, catches heap pointers
+</button>
+<button class="probe-btn" style="background:#066;color:#6ff;border-color:#6ff;" onclick="navigate('/f4x')">
+  [f4x] LINEDASH OOB GROOM — getLineDash reads past setLineDash([1.1,2.2,3.3]) into adjacent heap (f4w: returned 6 not 3). Groom heap with 300 canvas ctx (768B, vtable+0=eboot, m_canvas+32=heap), read getLineDash raw bits baseline/groom/save20 + pointer scan. Leaks ctx vtable/m_canvas as doubles
+</button>
+<button class="probe-btn" style="background:#066;color:#6ff;border-color:#6ff;" onclick="navigate('/f4y')">
+  [f4y] INLINE OVERFLOW SWEEP — same-type reclaim, sentinels on R, save x1..x10 reading raw lw/ml/ga/sb/sox/soy/ldo each step (if inline cap>=2, state[N] overflows ctx C+768+ into adjacent heap/ctx tail), setLineDash sweep 1-16 + getLineDash raw, innerCtx.canvas. Catches ctx vtable/m_canvas/backing-store ptrs
+</button>
+<button class="probe-btn" style="background:#066;color:#6ff;border-color:#6ff;" onclick="navigate('/f4z')">
+  [f4z] STALE M_SIZE DESYNC — V650 trigger bmr+alpha but getter save x3 (freed ctx m_size=4). Same-type reclaim spray[k] (m_size=1). If innerCtx reads STALE m_size=4 -> state[3] at C+1328 PAST ctx into adjacent heap (groomed ctx vtables). Reads lw/ml/ga/sb/sox/soy/ldo raw + ptr scan. Leaks adjacent heap pointers
+</button>
 <button class="probe-btn" style="background:#630;color:#fa0;border-color:#fa0;" onclick="navigate('/f5')">
   [f5] canvas info-leak strategies A–E (pixel/shadow/gradient/toDataURL/double-UAF) — the path to addrof
 </button>
