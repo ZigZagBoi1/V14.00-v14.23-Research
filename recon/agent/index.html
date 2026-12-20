@@ -1,0 +1,71 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PS5 14.23 recon</title>
+<style>
+  html, body { margin: 0; background: #111; color: #ddd; font: 13px monospace; }
+</style>
+</head>
+<body>
+<script>
+(function () {
+  // If the guide nests our page in a subframe, two copies of the trigger
+  // would share one WebProcess. Only the top frame runs the campaign.
+  try {
+    if (window.top !== window.self) {
+      try {
+        navigator.sendBeacon('/beacon/RC_SUBFRAME_SKIP', 'href=' + encodeURIComponent(location.href));
+      } catch (ignore) {}
+      return;
+    }
+  } catch (crossOrigin) {
+    // Cross-origin top: definitely not the campaign frame.
+    return;
+  }
+
+  // The guide caches aggressively. Load every script with the same unique
+  // stamp, in order, so a stale compat/arw/phase cannot mix with a fresh
+  // /rc.js.
+  var stamp = String(Date.now());
+  var files = ['/rc.js', '/agent/compat.js', '/agent/arw23.js'];
+  var index = 0;
+
+  function fail(source) {
+    if (typeof window.settle === 'function') {
+      window.settle('RECON_SCRIPT_LOAD_FAILED|' + source, false);
+    } else {
+      document.title = 'recon load failed: ' + source;
+    }
+  }
+
+  function phase() {
+    var script = document.createElement('script');
+    script.src = '/agent/phases/' + encodeURIComponent(window.RC.phase || '00_env') + '.js?t=' + stamp;
+    script.onerror = function () {
+      fail(window.RC.phase || '00_env');
+    };
+    document.head.appendChild(script);
+  }
+
+  function next() {
+    if (index >= files.length) {
+      phase();
+      return;
+    }
+    var source = files[index++];
+    var script = document.createElement('script');
+    script.src = source + '?t=' + stamp;
+    script.onload = next;
+    script.onerror = function () {
+      fail(source);
+    };
+    document.head.appendChild(script);
+  }
+
+  next();
+})();
+</script>
+</body>
+</html>
