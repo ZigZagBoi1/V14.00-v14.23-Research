@@ -1,0 +1,256 @@
+<!--
+  launcher.html — PS5 browser probe launcher.
+  
+  Serves as the index page (/) and lets you select which probe to run
+  without typing URLs. Each probe button navigates to the corresponding
+  probe page.
+  
+  Usage: Open https://<SERVER_IP>/ in the PS5 browser, then click the
+  probe you want to run.
+-->
+<!DOCTYPE html>
+<html><head>
+<meta charset="utf-8">
+<title>PS5 14.10 WebKit Probes — Launcher</title>
+<style>
+body { font-family: monospace; background: #1a1a1a; color: #0f0; padding: 20px; }
+h1 { color: #fff; font-size: 18px; }
+h2 { color: #ff0; font-size: 14px; margin-top: 20px; }
+.probe-btn {
+  display: block; width: 100%; padding: 15px; margin: 5px 0;
+  background: #333; color: #0f0; border: 1px solid #0f0;
+  cursor: pointer; font-family: monospace; font-size: 14px;
+  text-align: left;
+}
+.probe-btn:hover { background: #0f0; color: #000; }
+.probe-btn.active { background: #0a0; color: #000; }
+.info { color: #888; font-size: 12px; margin: 10px 0; }
+.status { color: #ff0; font-size: 12px; margin: 10px 0; }
+</style>
+</head><body>
+<h1>PS5 14.10 WebKit Probes</h1>
+<div class="info">Select a probe to run. Each probe will load in the browser.</div>
+
+<h2>fw1423 — 14.23 offset derivation (run f1 FIRST)</h2>
+<button class="probe-btn" style="background:#050;color:#0f0;border-color:#0f0;" onclick="navigate('/f1-base-magic.html')">
+  [f1] 14.23 base discovery — ELF magic scan from VP (STEP 1, repeat across boots)
+</button>
+<button class="probe-btn" onclick="runF2()">
+  [f2] 14.23 vtable slots + gadget scan — enter RVA from f1 (STEP 2)
+</button>
+<button class="probe-btn" style="background:#550;color:#ff0;border-color:#ff0;" onclick="navigate('/f1-base-magic.html?k=300&pw=300')">
+  [f1 SWEEP A] k=300 carriers, pw=300ms — 14.23 geometry probe
+</button>
+<button class="probe-btn" style="background:#550;color:#ff0;border-color:#ff0;" onclick="navigate('/f1-base-magic.html?k=1000&pw=500')">
+  [f1 SWEEP B] k=1000 carriers, pw=500ms — max small geometry
+</button>
+<button class="probe-btn" style="background:#505;color:#f0f;border-color:#f0f;" onclick="navigate('/f3-canvas-discriminator.html')">
+  [f3] canvas UAF discriminator — PATCHED vs RW_CONFIRMED verdict (FontFace is dead on 14.23)
+</button>
+<button class="probe-btn" style="background:#505;color:#f0f;border-color:#f0f;" onclick="navigate('/f3-canvas-discriminator.html?spray=300&rounds=5')">
+  [f3 BIG] spray=300, rounds=5 — stronger reclaim attempt
+</button>
+<button class="probe-btn" style="background:#036;color:#0cf;border-color:#0cf;" onclick="navigate('/p635')">
+  [p635] CVE-2026-43720 full escalation — 7 phases incl. getImageData byte channel (RUN ON 14.23 NOW)
+</button>
+<button class="probe-btn" style="background:#036;color:#0cf;border-color:#0cf;" onclick="navigate('/p629')">
+  [p629] Canvas2D field offset map — run AFTER p635 to map the aliased state
+</button>
+<button class="probe-btn" style="background:#600;color:#f66;border-color:#f66;" onclick="navigate('/f4')">
+  [f4] canvas double-free → ArrayBuffer + offset map (CRASH_CLASS HIGH — run cold, one boot per attempt)
+</button>
+<button class="probe-btn" style="background:#600;color:#f66;border-color:#f66;" onclick="navigate('/f4e')">
+  [f4e] double-free ArrayBuffer SIZE SWEEP (18 classes 64–2048, raw spray + cross-write overlap test — CRASH_CLASS HIGH, run cold)
+</button>
+<button class="probe-btn" style="background:#600;color:#f66;border-color:#f66;" onclick="navigate('/f4f')">
+  [f4f] same-type post-free reclaim + tx fragment census (free alias canvas → GC → 300 fresh canvases → two-handle overlap + addrof seed census — CRASH_CLASS HIGH, run cold)
+</button>
+<button class="probe-btn" style="background:#600;color:#f66;border-color:#f66;" onclick="navigate('/f4g')">
+  [f4g] cross-handle pointer census + wide post-free AB reclaim (write alias→read inner low-halves census, 6 rounds + free→GC→AB spray 256..4096 wide scan + cross-write overlap — CRASH_CLASS HIGH, run cold)
+</button>
+<button class="probe-btn" style="background:#600;color:#f66;border-color:#f66;" onclick="navigate('/f4h')">
+  [f4h] p568v11 desync trigger (300x150 appendChild) + AB 768 reclaim + state-object HEADER disclosure (vtable/m_canvas/m_stateStack as doubles) — CRASH_CLASS HIGH, run cold
+</button>
+<button class="probe-btn" style="background:#600;color:#f66;border-color:#f66;" onclick="navigate('/f4i')">
+  [f4i] desync UAF STANDALONE (p568v11 trigger only, no C/D accumulation) + GC pressure + 500x768B AB spray + header disclosure — CRASH_CLASS HIGH, run cold
+</button>
+<button class="probe-btn" style="background:#600;color:#f66;border-color:#f66;" onclick="navigate('/f4j')">
+  [f4j] initial-UAF AB 768 reclaim + header disclosure: alpha 1x1 (no free) + desync 64x64 no-appendChild — the never-tested combo on this console — CRASH_CLASS HIGH, run cold
+</button>
+<button class="probe-btn" style="background:#600;color:#f66;border-color:#f66;" onclick="navigate('/f4k')">
+  [f4k] AB spray IMMEDIATE after trigger (no pre-write, f4j OOM fix) + write-then-rescan + header disclosure — alpha 1x1 + desync 64x64 — CRASH_CLASS HIGH, run cold
+</button>
+<button class="probe-btn" style="background:#600;color:#f66;border-color:#f66;" onclick="navigate('/f4l')">
+  [f4l] FORGED stateStack ORACLE (devravik V650+V653 port): AB768 reclaim + forge m_buffer@+112 → lineWidth/ml/ga/sb read 8B at arbitrary addr — crash-respawn scan of 14.20 bases (eboot/libc/heap/libkernel) — let it cycle, localStorage tracks
+</button>
+<button class="probe-btn" style="background:#600;color:#f66;border-color:#f66;" onclick="navigate('/f4m')">
+  [f4m] ORACLE LITE — stack-first (FreeBSD stack almost always mapped → first target should HIT), spray 500 (f4k-proven reclaim), single-field lineWidth, no flush. Rules out read-path OOM on Pro. 16 targets, localStorage f4n_attempt
+</button>
+<button class="probe-btn" style="background:#066;color:#6ff;border-color:#6ff;" onclick="navigate('/f4n')">
+  [f4n] FONT LOCA OOB → heap bytes as pixels (devravik p260 port): TTF loca past glyf end + 200xAB(4096) 0xDEAD spray + FontFace fillText + getImageData, offsets 32-1024. PIXEL-BASED, no engine-read, no OOM crash
+</button>
+<button class="probe-btn" style="background:#066;color:#6ff;border-color:#6ff;" onclick="navigate('/f4o')">
+  [f4o] PNG IDAT OVERREAD → raw heap bytes as pixels (devravik V674 style): 256x256 RGBA PNG, IDAT inflates only 2 rows, rows 2-255 unfilter past buffer → heap. + 0xDEAD spray + pointer scan. PIXEL-BASED, no crash
+</button>
+<button class="probe-btn" style="background:#066;color:#6ff;border-color:#6ff;" onclick="navigate('/f4p')">
+  [f4p] OVERREAD VECTORS — which decoder path leaks heap: A) APNG fdAT short, B) APNG IDAT+fdAT, C) 4-bit gray partial, D) PNG oversized inflate (300 rows vs 256). f4o showed plain PNG zero-fills; these try APNG/interlaced/low-bitdepth paths
+</button>
+<button class="probe-btn" style="background:#066;color:#6ff;border-color:#6ff;" onclick="navigate('/f4q')">
+  [f4q] DRAWIMAGE SOURCE OVERREAD — canvas blit past source pixel buffer: src 64x64 → dst 256/512, source rect larger than src → reads past src buffer into heap. + createImageBitmap. PIXEL-BASED, no crash
+</button>
+<button class="probe-btn" style="background:#600;color:#f66;border-color:#f66;" onclick="navigate('/f4r')">
+  [f4r] AB RECLAIM + FORGE VTABLE/M_CANVAS/M_BUFFER — fix null-deref: forge vtable+0, m_canvas+32, m_buffer+112 (size_t layout: m_cap+120 u64, m_size+128 u64), lineWidth reads 8B at target. 4 variants (vtable=stack/heap/eboot), localStorage f4r3_attempt cycles one per run
+</button>
+<button class="probe-btn" style="background:#600;color:#f66;border-color:#f66;" onclick="navigate('/f4s')">
+  [f4s] EXACT V650 PORT — bmr+alpha getter UAF (canvas 1x1), flush 600xAB(16), AB(768)x200, forge m_buffer+112=target/m_cap+120=1/m_size+124=1 (u32, NO vtable), lineWidth reads 8B at target+48. 6 targets, localStorage f4s_attempt cycles on crash
+</button>
+<button class="probe-btn" style="background:#600;color:#f66;border-color:#f66;" onclick="navigate('/f4t')">
+  [f4t] V650 DIAGNOSTIC — which read OOMs: phase0 V650 exact+spray500, read innerCtx.canvas then lineWidth; phase1 no-spray (zeroed slot) lineWidth; phase2 same-type reclaim (300 canvases) lineWidth. localStorage f4t_phase cycles 0→1→2
+</button>
+<button class="probe-btn" style="background:#066;color:#6ff;border-color:#6ff;" onclick="navigate('/f4u')">
+  [f4u] SAME-TYPE RAW DUMP — f4t phase2-proven (inner aliases spray[s] live ctx). setLineDash + save()x20 (state to heap), read raw bits of lineWidth/miterLimit/globalAlpha/shadowBlur/offsets/lineDashOffset/transform + getLineDash + pointer scan. Finds heap/eboot pointers in state
+</button>
+<button class="probe-btn" style="background:#066;color:#6ff;border-color:#6ff;" onclick="navigate('/f4v')">
+  [f4v] TWO-STAGE RAW CONTEXT DUMP — same-type reclaim (spray[11] live), setLineDash+save20, FREE spray[11]+GC, AB(768)x500 reclaim, DataView scan nonzero + raw 768B dump: vtable+0 (eboot), m_canvas+32 (heap), m_buffer+112 (heap state), state+128. POINTER LEAK
+</button>
+<button class="probe-btn" style="background:#066;color:#6ff;border-color:#6ff;" onclick="navigate('/f4w')">
+  [f4w] STATE LAYOUT CALIB — same-type reclaim, set known distinct doubles (11.111/22.222/0.3333/44.444/55.555/66.666/77.777) + lineDash + transform, read innerCtx raw bits at every field offset (inline m_size=1, heap m_size=4 after save3, m_size=2 after restore2) + innerCtx.canvas + pointer scan. Maps state struct, catches heap pointers
+</button>
+<button class="probe-btn" style="background:#066;color:#6ff;border-color:#6ff;" onclick="navigate('/f4x')">
+  [f4x] LINEDASH OOB GROOM — getLineDash reads past setLineDash([1.1,2.2,3.3]) into adjacent heap (f4w: returned 6 not 3). Groom heap with 300 canvas ctx (768B, vtable+0=eboot, m_canvas+32=heap), read getLineDash raw bits baseline/groom/save20 + pointer scan. Leaks ctx vtable/m_canvas as doubles
+</button>
+<button class="probe-btn" style="background:#066;color:#6ff;border-color:#6ff;" onclick="navigate('/f4y')">
+  [f4y] INLINE OVERFLOW SWEEP — same-type reclaim, sentinels on R, save x1..x10 reading raw lw/ml/ga/sb/sox/soy/ldo each step (if inline cap>=2, state[N] overflows ctx C+768+ into adjacent heap/ctx tail), setLineDash sweep 1-16 + getLineDash raw, innerCtx.canvas. Catches ctx vtable/m_canvas/backing-store ptrs
+</button>
+<button class="probe-btn" style="background:#066;color:#6ff;border-color:#6ff;" onclick="navigate('/f4z')">
+  [f4z] STALE M_SIZE DESYNC — V650 trigger bmr+alpha but getter save x3 (freed ctx m_size=4). Same-type reclaim spray[k] (m_size=1). If innerCtx reads STALE m_size=4 -> state[3] at C+1328 PAST ctx into adjacent heap (groomed ctx vtables). Reads lw/ml/ga/sb/sox/soy/ldo raw + ptr scan. Leaks adjacent heap pointers
+</button>
+<button class="probe-btn" style="background:#630;color:#fa0;border-color:#fa0;" onclick="navigate('/f5')">
+  [f5] canvas info-leak strategies A–E (pixel/shadow/gradient/toDataURL/double-UAF) — the path to addrof
+</button>
+<button class="probe-btn" style="background:#630;color:#fa0;border-color:#fa0;" onclick="navigate('/f6')">
+  [f6] canvas leak round 3 (p635g port): safe adjacent / putImageData / measureText / path / lineDash / resize — after f5 came up clean
+</button>
+<button class="probe-btn" style="background:#630;color:#fa0;border-color:#fa0;" onclick="navigate('/f7')">
+  [f7] canvas BMR context (p635h port v3): re-getContext identity / drawImage / toBlob — D→F→E order, crash channels skipped
+</button>
+<button class="probe-btn" style="background:#600;color:#f66;border-color:#f66;" onclick="navigate('/f7?full=1')">
+  [f7 FULL] + createImageBitmap/transfer crash channels (SEGV-confirmed on 14.23 — run LAST, one boot)
+</button>
+<button class="probe-btn" style="background:#600;color:#f66;border-color:#f66;" onclick="navigate('/f7?canvas=1')">
+  [f7 RISKY] + bmr.canvas access (old-FW crash channel — SEGV here is itself a finding)
+</button>
+<button class="probe-btn" style="background:#600;color:#f66;border-color:#f66;" onclick="navigate('/f8')">
+  [f8] intermediate-object reclaim (AB/strings/gradient/Path2D/FontFace) + pre-spray baseline — CRASH_CLASS HIGH, one boot per run, cold
+</button>
+<button class="probe-btn" style="background:#630;color:#fa0;border-color:#fa0;" onclick="navigate('/f9')">
+  [f9] state-stack desync + underflow read (p635f-A port) — last in-repo leak channel; runs after same-type reclaim (safe getters)
+</button>
+<button class="probe-btn" style="background:#050;color:#0f0;border-color:#0f0;" onclick="navigate('/f10')">
+  [f10] APNG two-arm leak probe (crossref pre-registered): truncation arms + APNG×UAF combo + valid control — the decisive V674 replication experiment
+</button>
+
+<h2>Active Probes (Latest)</h2>
+<button class="probe-btn" style="background:#050;color:#0f0;border-color:#0f0;" onclick="navigate('/p579-combined.html')">
+  [p579] All-in-one chain test — cold boot, leak+forge in ONE page
+</button>
+<button class="probe-btn" onclick="navigate('/p579-leak.html')">
+  [p579 LEAK] Cold boot FontFace UAF — captures T only
+</button>
+<button class="probe-btn" onclick="navigate('/p579-forge.html')">
+  [p579 FORGE] V102 80B chain test — CONTROL then TEST (run AFTER leak)
+</button>
+<button class="probe-btn" style="background:#550;color:#ff0;border-color:#ff0;" onclick="navigate('/p579-forge.html#retry')">
+  [p579 RETRY] Reset forge (keep T, redo CONTROL/TEST)
+</button>
+<button class="probe-btn" style="background:#550;color:#ff0;border-color:#ff0;" onclick="navigate('/p579-leak.html#reset')">
+  [p579 RESET] Clear ALL state (need cold boot again)
+</button>
+<button class="probe-btn" onclick="navigate('/p578-lane-va-sweep.html')">
+  [p578] Lane_VA sweep — brute-force ArrayBuffer address (DEAD — wrong size class)
+</button>
+<button class="probe-btn" onclick="navigate('/p577-full-cssfontface-dump.html')">
+  [p577] Full 192B CSSFontFace dump — every field, find Lane VA
+</button>
+<button class="probe-btn" onclick="navigate('/p576-diagnostic-forge-sweep.html')">
+  [p576] Diagnostic forge sweep — which CSSFontFace offsets cause SEGV?
+</button>
+<button class="probe-btn" style="background:#550;color:#ff0;border-color:#ff0;" onclick="navigate('/p576-diagnostic-forge-sweep.html#reset')">
+  [p576 RESET] Clear localStorage state and start over
+</button>
+<button class="probe-btn" onclick="navigate('/p570-forged-state-linedash.html')">
+  [p570] Forged stateStack experiment (Canvas forge route)
+</button>
+<button class="probe-btn" onclick="navigate('/p571-fontface-vtable-forge.html')">
+  [p571] FontFace vtable forge — baseline (self, cross, null, bad)
+</button>
+<button class="probe-btn" onclick="navigate('/p572-vtable-forge-advanced.html')">
+  [p572] FontFace vtable forge — advanced (controlled heap memory)
+</button>
+<button class="probe-btn" onclick="navigate('/p573-get-webkit-version.html')">
+  [p573] Get WebKit version (user agent, feature detection) — OPTION C
+</button>
+
+<h2>Previous Probes</h2>
+<button class="probe-btn" onclick="navigate('/p568-refcount-monitor.html')">
+  [p568] Refcount monitor (latest results: S1-HIT, S2-SURVIVED)
+</button>
+<button class="probe-btn" onclick="navigate('/p564-fontface-reclaim-template.html')">
+  [p564] FontFace reclaim template (S2-RESOLVED, S2-ALIVE-1)
+</button>
+<button class="probe-btn" onclick="navigate('/p563-fontface-reclaim-leak.html')">
+  [p563] FontFace reclaim leak (U6-HIT, +0x58/+0x68 pointers)
+</button>
+<button class="probe-btn" onclick="navigate('/p569-boot-stability.html')">
+  [p569a] FontFace state
+</button>
+<button class="probe-btn" onclick="navigate('/p569b-baseline-mem.html')">
+  [p569b] Baseline memory
+</button>
+<button class="probe-btn" onclick="navigate('/p569c-fontface-steps.html')">
+  [p569c] FontFace steps
+</button>
+<button class="probe-btn" onclick="navigate('/p569d-then-isolation.html')">
+  [p569d] Then isolation
+</button>
+
+<h2>Canvas UAF Probes</h2>
+<button class="probe-btn" onclick="navigate('/p550.html')">
+  [p550] Canvas UAF transform leak
+</button>
+<button class="probe-btn" onclick="navigate('/p553.html')">
+  [p553] Canvas UAF (bidirectional R/W)
+</button>
+
+<h2>Debug</h2>
+<button class="probe-btn" onclick="navigate('/fuzz.html')">
+  [fuzz] Fuzz page
+</button>
+
+<script>
+function runF2() {
+  var rva = prompt('RVA from f1 (F1-RVA- beacon, hex e.g. 0x724db28):');
+  if (!rva) return;
+  var textlo = prompt('Optional textlo (exec PT_LOAD RVA from f1 PHDR, or blank):') || '';
+  var textlen = prompt('Optional textlen (that segment memsz, or blank):') || '';
+  var wins = prompt('Windows across .text (default 64):') || '64';
+  var url = '/f2-slots-gadgets.html?rva=' + encodeURIComponent(rva.trim());
+  if (textlo.trim()) url += '&textlo=' + encodeURIComponent(textlo.trim());
+  if (textlen.trim()) url += '&textlen=' + encodeURIComponent(textlen.trim());
+  if (wins.trim()) url += '&wins=' + encodeURIComponent(wins.trim());
+  navigate(url);
+}
+function navigate(url) {
+  // Show status
+  var status = document.createElement('div');
+  status.className = 'status';
+  status.textContent = 'Loading ' + url + '...';
+  document.body.appendChild(status);
+  
+  // Navigate after a short delay
+  setTimeout(function() {
+    window.location.href = url;
+  }, 500);
+}
+</script>
+</body></html>

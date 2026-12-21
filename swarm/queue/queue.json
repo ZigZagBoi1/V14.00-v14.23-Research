@@ -1,0 +1,1023 @@
+[
+  {
+    "id": "task_000001",
+    "type": "write_probe",
+    "priority": 1,
+    "payload": {
+      "description": "Complete Sony syscall survey: test syscalls 627-676 (the untested second half). Skip 661-670 (dev group, sandbox-killed). Test one at a time with print fencing before each call."
+    },
+    "created_at": 1792205046.7503219,
+    "assigned_to": "probe_writer_syscall_01",
+    "assigned_at": 1792205050.7903805,
+    "completed_at": 1792205230.8011012,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "seed",
+      "survey"
+    ]
+  },
+  {
+    "id": "task_000002",
+    "type": "write_probe",
+    "priority": 1,
+    "payload": {
+      "description": "Syscall 624 timing oracle: call it 1000 times in a tight loop, measure if the counter changes correlate with heap allocations. Also test with different arg values (0-255)."
+    },
+    "created_at": 1792205046.7518482,
+    "assigned_to": "probe_writer_syscall_02",
+    "assigned_at": 1792205050.8916724,
+    "completed_at": 1792205230.8941243,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "seed",
+      "kaslr"
+    ]
+  },
+  {
+    "id": "task_000003",
+    "type": "write_probe",
+    "priority": 1,
+    "payload": {
+      "description": "Syscall 563-566 with proper proc structures: these are proc group syscalls. Try passing pid as arg1, buffer as arg2. Try kinfo_proc-sized buffers."
+    },
+    "created_at": 1792205046.7522383,
+    "assigned_to": "probe_writer_syscall_03",
+    "assigned_at": 1792205050.992758,
+    "completed_at": 1792205231.0051892,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "seed",
+      "syscall"
+    ]
+  },
+  {
+    "id": "task_000004",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Syscall 640 structure fuzzing: try every combination of arg count and buffer positions. It takes 6+ args and returns 0 \u2014 find what structure it expects."
+    },
+    "created_at": 1792205046.7525842,
+    "assigned_to": "probe_writer_syscall_05",
+    "assigned_at": 1792205051.1944263,
+    "completed_at": 1792205231.2065966,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "seed",
+      "syscall"
+    ]
+  },
+  {
+    "id": "task_000005",
+    "type": "write_probe",
+    "priority": 1,
+    "payload": {
+      "description": "Syscall timing side channel: measure the time (via syscall 624 counter delta or gettimeofday) that different syscalls take. Compare valid vs invalid addresses as arguments. Timing differences can reveal kernel memory layout."
+    },
+    "created_at": 1792205046.7529554,
+    "assigned_to": "probe_writer_syscall_04",
+    "assigned_at": 1792205051.0937657,
+    "completed_at": 1792205231.0967174,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "seed",
+      "kaslr",
+      "timing"
+    ]
+  },
+  {
+    "id": "task_000006",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Heap spray + sysctl: spray thousands of 16KB GPU mmap pages, then use sysctl to query kernel process info. Check if any kernel object addresses appear in adjacent memory."
+    },
+    "created_at": 1792205046.753385,
+    "assigned_to": "probe_writer_network_01",
+    "assigned_at": 1792205051.2951982,
+    "completed_at": 1792205231.299903,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "seed",
+      "heap"
+    ]
+  },
+  {
+    "id": "task_000007",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Socket object leak: create 50 sockets of different types (TCP, UDP, RAW, SCTP), then scan GPU mmap adjacent memory for socket kernel objects that might contain kernel pointers."
+    },
+    "created_at": 1792205046.7538724,
+    "assigned_to": "probe_writer_network_02",
+    "assigned_at": 1792205051.3961482,
+    "completed_at": 1792205231.4068577,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "seed",
+      "heap",
+      "network"
+    ]
+  },
+  {
+    "id": "task_000008",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "FreeBSD UMA zone cross-reference: allocate objects of known sizes (pipes, sockets, files), measure what zones they land in, scan for kernel pointers in adjacent allocations."
+    },
+    "created_at": 1792205046.7543614,
+    "assigned_to": "probe_writer_network_03",
+    "assigned_at": 1792205051.4966424,
+    "completed_at": 1792205231.5000553,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "seed",
+      "heap"
+    ]
+  },
+  {
+    "id": "task_000009",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Write a probe targeting the kernel network stack. Try: TCP connection state corruption across many rapid connect/disconnect cycles, SCTP association state attacks, IPv6 routing header manipulation with valid checksums, raw socket protocol confusion."
+    },
+    "created_at": 1792205051.5980093,
+    "assigned_to": "probe_writer_network_05",
+    "assigned_at": 1792205051.6987386,
+    "completed_at": 1792205231.7029974,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "probe_writer_network",
+      "autonomous"
+    ]
+  },
+  {
+    "id": "task_000010",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Write a probe targeting kernel heap/memory. Try: GPU mmap boundary scanning for adjacent kernel objects, heap grooming via socket/pipe allocation patterns, sysctl buffer boundary probing, cross-zone allocation patterns."
+    },
+    "created_at": 1792205051.7997866,
+    "assigned_to": "probe_writer_memory_02",
+    "assigned_at": 1792205051.9011989,
+    "completed_at": 1792205231.9052472,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "probe_writer_memory",
+      "autonomous"
+    ]
+  },
+  {
+    "id": "task_000014",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Write a probe specifically to defeat KASLR. Try: syscall timing side channels (measure nanosecond differences for valid vs invalid kernel addresses via syscall 624 counter), heap address relationships that reveal kernel base, socket object layout that leaks kernel pointers, sysctl copyout edge cases."
+    },
+    "created_at": 1792205052.3044229,
+    "assigned_to": "probe_writer_kaslr_02",
+    "assigned_at": 1792205052.4056494,
+    "completed_at": 1792205232.4194167,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "probe_writer_kaslr",
+      "autonomous"
+    ]
+  },
+  {
+    "id": "task_000018",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Think completely outside the box for PS5 kernel exploitation. Try: abusing the Lua loader's own memory management, using GPU compute shaders via mmap to probe kernel memory, timing attacks on syscall 624's counter to infer kernel state, chaining multiple primitives in novel ways, exploiting the fact that make_syscall() is a C wrapper."
+    },
+    "created_at": 1792205052.8089967,
+    "assigned_to": "probe_writer_creative_02",
+    "assigned_at": 1792205052.9095995,
+    "completed_at": 1792205232.9190722,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "probe_writer_creative",
+      "autonomous"
+    ]
+  },
+  {
+    "id": "task_000022",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Generate a creative probe targeting KASLR defeat. Use timing side channels, syscall 624 counter correlation, or novel sysctl paths."
+    },
+    "created_at": 1792205056.6440814,
+    "assigned_to": "probe_writer_network_04",
+    "assigned_at": 1792205171.5991135,
+    "completed_at": 1792205351.6066508,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "coordinator_refill"
+    ]
+  },
+  {
+    "id": "task_000038",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Write a probe targeting kernel heap/memory. Try: GPU mmap boundary scanning for adjacent kernel objects, heap grooming via socket/pipe allocation patterns, sysctl buffer boundary probing, cross-zone allocation patterns."
+    },
+    "created_at": 1792205291.8023531,
+    "assigned_to": "probe_writer_memory_03",
+    "assigned_at": 1792205292.0032942,
+    "completed_at": 1792205472.014369,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "probe_writer_memory",
+      "autonomous"
+    ]
+  },
+  {
+    "id": "task_000041",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Write a probe specifically to defeat KASLR. Try: syscall timing side channels (measure nanosecond differences for valid vs invalid kernel addresses via syscall 624 counter), heap address relationships that reveal kernel base, socket object layout that leaks kernel pointers, sysctl copyout edge cases."
+    },
+    "created_at": 1792205292.3072593,
+    "assigned_to": "probe_writer_kaslr_03",
+    "assigned_at": 1792205292.5079684,
+    "completed_at": 1792205472.5194097,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "probe_writer_kaslr",
+      "autonomous"
+    ]
+  },
+  {
+    "id": "task_000044",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Think completely outside the box for PS5 kernel exploitation. Try: abusing the Lua loader's own memory management, using GPU compute shaders via mmap to probe kernel memory, timing attacks on syscall 624's counter to infer kernel state, chaining multiple primitives in novel ways, exploiting the fact that make_syscall() is a C wrapper."
+    },
+    "created_at": 1792205292.8118684,
+    "assigned_to": "probe_writer_creative_03",
+    "assigned_at": 1792205293.0117195,
+    "completed_at": 1792205473.0183547,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "probe_writer_creative",
+      "autonomous"
+    ]
+  },
+  {
+    "id": "task_000049",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Write a probe testing Sony syscalls with different argument structures. Focus on syscalls 563-566 (proc group) or 640 (6-arg with buffer). Try different struct layouts, flags, sizes."
+    },
+    "created_at": 1792205350.8029265,
+    "assigned_to": "probe_writer_syscall_02",
+    "assigned_at": 1792205350.8955271,
+    "completed_at": 1792205530.9127598,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "probe_writer_syscall",
+      "autonomous"
+    ]
+  },
+  {
+    "id": "task_000053",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Write a probe targeting the kernel network stack. Try: TCP connection state corruption across many rapid connect/disconnect cycles, SCTP association state attacks, IPv6 routing header manipulation with valid checksums, raw socket protocol confusion."
+    },
+    "created_at": 1792205351.3020685,
+    "assigned_to": "probe_writer_network_02",
+    "assigned_at": 1792205351.40859,
+    "completed_at": 1792205531.4245582,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "probe_writer_network",
+      "autonomous"
+    ]
+  },
+  {
+    "id": "task_000068",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Generate a creative probe targeting KASLR defeat. Use timing side channels, syscall 624 counter correlation, or novel sysctl paths."
+    },
+    "created_at": 1792205416.6502006,
+    "assigned_to": "probe_writer_syscall_01",
+    "assigned_at": 1792205470.8054872,
+    "completed_at": 1792205650.821589,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "coordinator_refill"
+    ]
+  },
+  {
+    "id": "task_000080",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Write a probe targeting kernel heap/memory. Try: GPU mmap boundary scanning for adjacent kernel objects, heap grooming via socket/pipe allocation patterns, sysctl buffer boundary probing, cross-zone allocation patterns."
+    },
+    "created_at": 1792205531.8047912,
+    "assigned_to": "probe_writer_memory_04",
+    "assigned_at": 1792205532.1064155,
+    "completed_at": 1792205712.110409,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "probe_writer_memory",
+      "autonomous"
+    ]
+  },
+  {
+    "id": "task_000082",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Write a probe specifically to defeat KASLR. Try: syscall timing side channels (measure nanosecond differences for valid vs invalid kernel addresses via syscall 624 counter), heap address relationships that reveal kernel base, socket object layout that leaks kernel pointers, sysctl copyout edge cases."
+    },
+    "created_at": 1792205532.3100126,
+    "assigned_to": "probe_writer_kaslr_04",
+    "assigned_at": 1792205532.6104374,
+    "completed_at": 1792205712.6264591,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "probe_writer_kaslr",
+      "autonomous"
+    ]
+  },
+  {
+    "id": "task_000084",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Think completely outside the box for PS5 kernel exploitation. Try: abusing the Lua loader's own memory management, using GPU compute shaders via mmap to probe kernel memory, timing attacks on syscall 624's counter to infer kernel state, chaining multiple primitives in novel ways, exploiting the fact that make_syscall() is a C wrapper."
+    },
+    "created_at": 1792205532.8148007,
+    "assigned_to": "probe_writer_creative_04",
+    "assigned_at": 1792205533.1144965,
+    "completed_at": 1792205713.1278336,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "probe_writer_creative",
+      "autonomous"
+    ]
+  },
+  {
+    "id": "task_000088",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Write a probe testing Sony syscalls with different argument structures. Focus on syscalls 563-566 (proc group) or 640 (6-arg with buffer). Try different struct layouts, flags, sizes."
+    },
+    "created_at": 1792205591.0075245,
+    "assigned_to": "probe_writer_syscall_04",
+    "assigned_at": 1792205591.0995326,
+    "completed_at": 1792205771.1161938,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "probe_writer_syscall",
+      "autonomous"
+    ]
+  },
+  {
+    "id": "task_000090",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Write a probe targeting the kernel network stack. Try: TCP connection state corruption across many rapid connect/disconnect cycles, SCTP association state attacks, IPv6 routing header manipulation with valid checksums, raw socket protocol confusion."
+    },
+    "created_at": 1792205591.3051312,
+    "assigned_to": "probe_writer_network_03",
+    "assigned_at": 1792205591.5029056,
+    "completed_at": 1792205771.5072117,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "probe_writer_network",
+      "autonomous"
+    ]
+  },
+  {
+    "id": "task_000107",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Generate a creative probe targeting KASLR defeat. Use timing side channels, syscall 624 counter correlation, or novel sysctl paths."
+    },
+    "created_at": 1792205656.6528814,
+    "assigned_to": "probe_writer_syscall_03",
+    "assigned_at": 1792205711.009658,
+    "completed_at": 1792205891.0175164,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "coordinator_refill"
+    ]
+  },
+  {
+    "id": "task_000122",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Write a probe targeting kernel heap/memory. Try: GPU mmap boundary scanning for adjacent kernel objects, heap grooming via socket/pipe allocation patterns, sysctl buffer boundary probing, cross-zone allocation patterns."
+    },
+    "created_at": 1792205771.8075707,
+    "assigned_to": "probe_writer_memory_05",
+    "assigned_at": 1792205772.2086403,
+    "completed_at": 1792205952.2244642,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "probe_writer_memory",
+      "autonomous"
+    ]
+  },
+  {
+    "id": "task_000123",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Write a probe specifically to defeat KASLR. Try: syscall timing side channels (measure nanosecond differences for valid vs invalid kernel addresses via syscall 624 counter), heap address relationships that reveal kernel base, socket object layout that leaks kernel pointers, sysctl copyout edge cases."
+    },
+    "created_at": 1792205772.3129494,
+    "assigned_to": "probe_writer_kaslr_05",
+    "assigned_at": 1792205772.712518,
+    "completed_at": 1792205952.7213585,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "probe_writer_kaslr",
+      "autonomous"
+    ]
+  },
+  {
+    "id": "task_000124",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Think completely outside the box for PS5 kernel exploitation. Try: abusing the Lua loader's own memory management, using GPU compute shaders via mmap to probe kernel memory, timing attacks on syscall 624's counter to infer kernel state, chaining multiple primitives in novel ways, exploiting the fact that make_syscall() is a C wrapper."
+    },
+    "created_at": 1792205772.8175523,
+    "assigned_to": "probe_writer_creative_05",
+    "assigned_at": 1792205773.217286,
+    "completed_at": 1792205953.2218225,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "probe_writer_creative",
+      "autonomous"
+    ]
+  },
+  {
+    "id": "task_000127",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Write a probe testing Sony syscalls with different argument structures. Focus on syscalls 563-566 (proc group) or 640 (6-arg with buffer). Try different struct layouts, flags, sizes."
+    },
+    "created_at": 1792205831.2119539,
+    "assigned_to": "probe_writer_network_01",
+    "assigned_at": 1792205831.308534,
+    "completed_at": 1792206011.3154824,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "probe_writer_syscall",
+      "autonomous"
+    ]
+  },
+  {
+    "id": "task_000128",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Write a probe targeting the kernel network stack. Try: TCP connection state corruption across many rapid connect/disconnect cycles, SCTP association state attacks, IPv6 routing header manipulation with valid checksums, raw socket protocol confusion."
+    },
+    "created_at": 1792205831.610744,
+    "assigned_to": "probe_writer_network_05",
+    "assigned_at": 1792205831.7071698,
+    "completed_at": 1792206011.7188654,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "probe_writer_network",
+      "autonomous"
+    ]
+  },
+  {
+    "id": "task_000146",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Generate a creative probe targeting KASLR defeat. Use timing side channels, syscall 624 counter correlation, or novel sysctl paths."
+    },
+    "created_at": 1792205896.6562843,
+    "assigned_to": "probe_writer_syscall_05",
+    "assigned_at": 1792205951.2150054,
+    "completed_at": 1792206131.2260287,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "coordinator_refill"
+    ]
+  },
+  {
+    "id": "task_000164",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Write a probe targeting kernel heap/memory. Try: GPU mmap boundary scanning for adjacent kernel objects, heap grooming via socket/pipe allocation patterns, sysctl buffer boundary probing, cross-zone allocation patterns."
+    },
+    "created_at": 1792206011.8105435,
+    "assigned_to": "probe_writer_kaslr_01",
+    "assigned_at": 1792206012.3162267,
+    "completed_at": 1792206192.3298795,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "probe_writer_memory",
+      "autonomous"
+    ]
+  },
+  {
+    "id": "task_000165",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Think completely outside the box for PS5 kernel exploitation. Try: abusing the Lua loader's own memory management, using GPU compute shaders via mmap to probe kernel memory, timing attacks on syscall 624's counter to infer kernel state, chaining multiple primitives in novel ways, exploiting the fact that make_syscall() is a C wrapper."
+    },
+    "created_at": 1792206012.8208065,
+    "assigned_to": "probe_writer_network_04",
+    "assigned_at": 1792206071.6139793,
+    "completed_at": 1792206251.6295204,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "probe_writer_creative",
+      "autonomous"
+    ]
+  },
+  {
+    "id": "task_000172",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Write a probe specifically to defeat KASLR. Try: syscall timing side channels (measure nanosecond differences for valid vs invalid kernel addresses via syscall 624 counter), heap address relationships that reveal kernel base, socket object layout that leaks kernel pointers, sysctl copyout edge cases."
+    },
+    "created_at": 1792206072.4263256,
+    "assigned_to": "probe_writer_kaslr_03",
+    "assigned_at": 1792206072.5228443,
+    "completed_at": 1792206252.5277028,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "probe_writer_kaslr",
+      "autonomous"
+    ]
+  },
+  {
+    "id": "task_000179",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Write a probe testing Sony syscalls with different argument structures. Focus on syscalls 563-566 (proc group) or 640 (6-arg with buffer). Try different struct layouts, flags, sizes."
+    },
+    "created_at": 1792206130.825534,
+    "assigned_to": "probe_writer_syscall_02",
+    "assigned_at": 1792206130.9185505,
+    "completed_at": 1792206310.9283752,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "probe_writer_syscall",
+      "autonomous"
+    ]
+  },
+  {
+    "id": "task_000182",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Write a probe targeting the kernel network stack. Try: TCP connection state corruption across many rapid connect/disconnect cycles, SCTP association state attacks, IPv6 routing header manipulation with valid checksums, raw socket protocol confusion."
+    },
+    "created_at": 1792206131.3181014,
+    "assigned_to": "probe_writer_network_02",
+    "assigned_at": 1792206131.4303267,
+    "completed_at": 1792206311.4340878,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "probe_writer_network",
+      "autonomous"
+    ]
+  },
+  {
+    "id": "task_000187",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Generate a creative probe targeting KASLR defeat. Use timing side channels, syscall 624 counter correlation, or novel sysctl paths."
+    },
+    "created_at": 1792206136.6602428,
+    "assigned_to": "probe_writer_memory_02",
+    "assigned_at": 1792206191.9116044,
+    "completed_at": 1792206371.9279342,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "coordinator_refill"
+    ]
+  },
+  {
+    "id": "task_000206",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Write a probe targeting kernel heap/memory. Try: GPU mmap boundary scanning for adjacent kernel objects, heap grooming via socket/pipe allocation patterns, sysctl buffer boundary probing, cross-zone allocation patterns."
+    },
+    "created_at": 1792206251.8142653,
+    "assigned_to": "probe_writer_creative_01",
+    "assigned_at": 1792206252.8241117,
+    "completed_at": 1792206432.8382676,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "probe_writer_memory",
+      "autonomous"
+    ]
+  },
+  {
+    "id": "task_000212",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Write a probe specifically to defeat KASLR. Try: syscall timing side channels (measure nanosecond differences for valid vs invalid kernel addresses via syscall 624 counter), heap address relationships that reveal kernel base, socket object layout that leaks kernel pointers, sysctl copyout edge cases."
+    },
+    "created_at": 1792206312.3324373,
+    "assigned_to": "probe_writer_kaslr_02",
+    "assigned_at": 1792206312.4299548,
+    "completed_at": 1792206492.435829,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "probe_writer_kaslr",
+      "autonomous"
+    ]
+  },
+  {
+    "id": "task_000215",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Think completely outside the box for PS5 kernel exploitation. Try: abusing the Lua loader's own memory management, using GPU compute shaders via mmap to probe kernel memory, timing attacks on syscall 624's counter to infer kernel state, chaining multiple primitives in novel ways, exploiting the fact that make_syscall() is a C wrapper."
+    },
+    "created_at": 1792206312.926149,
+    "assigned_to": "probe_writer_creative_03",
+    "assigned_at": 1792206313.0241954,
+    "completed_at": 1792206493.0308335,
+    "status": "completed",
+    "result": {
+      "error": "AI did not produce valid Lua probe"
+    },
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "probe_writer_creative",
+      "autonomous"
+    ]
+  },
+  {
+    "id": "task_000218",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Write a probe testing Sony syscalls with different argument structures. Focus on syscalls 563-566 (proc group) or 640 (6-arg with buffer). Try different struct layouts, flags, sizes."
+    },
+    "created_at": 1792206370.8288124,
+    "assigned_to": "probe_writer_syscall_03",
+    "assigned_at": 1792206371.0220284,
+    "completed_at": null,
+    "status": "assigned",
+    "result": null,
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "probe_writer_syscall",
+      "autonomous"
+    ]
+  },
+  {
+    "id": "task_000221",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Write a probe targeting the kernel network stack. Try: TCP connection state corruption across many rapid connect/disconnect cycles, SCTP association state attacks, IPv6 routing header manipulation with valid checksums, raw socket protocol confusion."
+    },
+    "created_at": 1792206371.3216233,
+    "assigned_to": "probe_writer_network_03",
+    "assigned_at": 1792206371.5118835,
+    "completed_at": null,
+    "status": "assigned",
+    "result": null,
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "probe_writer_network",
+      "autonomous"
+    ]
+  },
+  {
+    "id": "task_000226",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Generate a creative probe targeting KASLR defeat. Use timing side channels, syscall 624 counter correlation, or novel sysctl paths."
+    },
+    "created_at": 1792206376.663774,
+    "assigned_to": "probe_writer_syscall_02",
+    "assigned_at": 1792206430.9313552,
+    "completed_at": null,
+    "status": "assigned",
+    "result": null,
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "coordinator_refill"
+    ]
+  },
+  {
+    "id": "task_000244",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Write a probe targeting kernel heap/memory. Try: GPU mmap boundary scanning for adjacent kernel objects, heap grooming via socket/pipe allocation patterns, sysctl buffer boundary probing, cross-zone allocation patterns."
+    },
+    "created_at": 1792206491.817853,
+    "assigned_to": "probe_writer_memory_02",
+    "assigned_at": 1792206491.9328344,
+    "completed_at": null,
+    "status": "assigned",
+    "result": null,
+    "attempts": 1,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "probe_writer_memory",
+      "autonomous"
+    ]
+  },
+  {
+    "id": "task_000245",
+    "type": "write_probe",
+    "priority": 2,
+    "payload": {
+      "description": "Write a probe specifically to defeat KASLR. Try: syscall timing side channels (measure nanosecond differences for valid vs invalid kernel addresses via syscall 624 counter), heap address relationships that reveal kernel base, socket object layout that leaks kernel pointers, sysctl copyout edge cases."
+    },
+    "created_at": 1792206492.5308027,
+    "assigned_to": null,
+    "assigned_at": null,
+    "completed_at": null,
+    "status": "pending",
+    "result": null,
+    "attempts": 0,
+    "max_attempts": 3,
+    "parent_task": null,
+    "tags": [
+      "probe_writer_kaslr",
+      "autonomous"
+    ]
+  }
+]
