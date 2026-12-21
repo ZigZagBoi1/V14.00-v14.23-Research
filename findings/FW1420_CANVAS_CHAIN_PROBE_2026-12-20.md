@@ -54,3 +54,17 @@ Canvas2D chain probe (`canvas-chain.js`) executed on **PS5 Pro CFI-7000 / 14.20*
 - Revisit FontFace with corrected trigger + 13-size sweep (deprioritized).
 - `payload.probe730-1420.js` still has `calibrated: false` (placeholder offsets/geometry).
 - opencode still broken: `The model 'qwen4' does not exist` (direct fallback used by the Dev).
+
+## Audit context / design rationale
+
+This probe was designed with controls that address error patterns found in earlier
+Canvas2D addrof probes (audited 2026-12-19/20), which invalidated several earlier
+conclusions:
+- zero-initialized ArrayBuffer backing can mask reclaim (zero is inconclusive, not negative);
+- lazy `save()` realization means "state at heap"/"m_size" labels were not direct reads;
+- unidirectional alias checks produced false positives (e.g. a lineWidth coincidence).
+
+The new probe therefore uses: bidirectional alias validation (ALIAS-FOUND + REVERSE-OK)
+before any [M] grade, `zero => INCONCLUSIVE`, a generic nonzero-byte census, and honest
+[I]/[M] grades. The first audit of this new probe found the same error patterns again;
+they were fixed before the PS5 run (38/38 regression tests).
