@@ -1,0 +1,24 @@
+# Sanitized excerpt from one PS5 User's Guide run
+# Date: 2026-12-22 00:32 UTC
+# Run ID: rmxxyz6e1-04b8069dcd2a4d24
+# Operator-reported firmware: 14.23 (version screen not independently captured)
+# Console was fully restarted; Guide was first browser page after boot.
+# Source: frozen local beacons-at-success.log, SHA-256
+# 3d16ed0fa1fd545514783e310896791f2010f2497dad2efdaa2fdf493feeeb1a9
+# The excerpt omits host IPs, console identifiers, kernel addresses, and raw logs.
+1121 p12fd-root-check|getuid=0x00000000|geteuid=0x00000000
+1139 p12fd-gpu-leaf-patch|wr=0x00000008
+1140 p12fd-gpu-dma-submit|io=0x00000000
+1142 p12fd-gpu-leaf-restore|newOk=1|restoreWr=0x00000008
+1143 p12fd-gpu-leaf-verified|rd=0x00000008|ok=1
+1144 p12fd-gpu-srccheck|srcFlags=0x100000000000017|want=0x100000000000017
+1330 p12esc2-sdk-rw|val=0x1122334455667788|expect=0x1122334455667788|ok=1
+1331 p12esc2-sdk-copyout|rv=8|val=0x1122334455667788|expect=0x1122334455667788|ok=1
+1332 p12esc2-sdk-copyin|wrv=8|val=0x8877665544332211|expect=0x8877665544332211|ok=1
+1336 p12esc2-elx-fetch|status=200|len=394480|magic=7f454c46
+1337 p12esc2-elx-loaded|mainRet=0|stopSys=0|stopKernel=0|stopInit=0
+1342 p12esc2-elx-pre
+1343 p12esc2-elx-ret|out=0
+1344 VERDICT|P12FD_GPU_WRITE|jxOk=1
+# After the run, operator photo showed the PS5 Settings menu with ★Debug Settings.
+# TCP 9021 payload acceptance, HEN, kstuff, PKG install and persistence were not checked.
