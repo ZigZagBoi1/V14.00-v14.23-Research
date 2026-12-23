@@ -6,7 +6,7 @@ Historical handoff notes follow. For current scope, read [the ledger guide](find
 
 ## ROLE
 
-You are continuing PS5 firmware 14.10 kernel exploit research. The repo is at `https://github.com/ZigZagBoi1/ps5-14.10-research`. Clone it first. Read `CLAUDE.md` thoroughly — it has all environment constraints, probe patterns, and dead ends.
+You are continuing PS5 firmware 14.10 kernel exploit research. The repo is at `https://github.com/ZigZagBoi1/ps5-14.10-research`. Clone it first. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) (environment constraints, probe patterns) and [`findings/DEAD_ENDS.md`](findings/DEAD_ENDS.md) (all documented dead ends) thoroughly — CLAUDE.md was removed upstream in the 2026-12-21 restore and its content lives in those files.
 
 ## WHAT EXISTS
 
@@ -100,7 +100,8 @@ Follow-up probes are pre-written:
 These need a `kernel_base` value filled in from the leak. The sysent table is at kernel_base + 0xe6e5c0.
 
 ## KEY REFERENCE FILES
-- `CLAUDE.md` — environment, constraints, probe template, ALL dead ends
+- `CONTRIBUTING.md` — environment, constraints, probe template ("Writing Probes", Lua 5.1 rules)
+- `findings/DEAD_ENDS.md` — ALL dead ends (moved out of the removed CLAUDE.md)
 - `findings/VERIFIED_HANDLER_ANALYSIS.md` — 8 critical findings from 13.60 handler RE (4 byte-verified, 4 plausible)
 - `findings/WEBKIT_FINDINGS.md` — WebKit entry vector (JSC Bug 317632, heap corruption + OOB read on 14.10)
 - `findings/FINDINGS.md` — detailed technical findings
@@ -110,13 +111,13 @@ These need a `kernel_base` value filled in from the leak. The sysent table is at
 - `tools/analyze_result.py` — auto-analyzer for probe output (if it exists)
 
 ## RULES
-1. **Read CLAUDE.md fully before writing any probe.** It has Lua 5.1 constraints, the make_syscall pattern, uint64 requirements, and 50+ documented dead ends.
+1. **Read CONTRIBUTING.md ("Writing Probes") and findings/DEAD_ENDS.md fully before writing any probe.** They carry the Lua 5.1 constraints, the make_syscall pattern, uint64 requirements, and 50+ documented dead ends.
 2. **Verify claims against raw bytes before acting on them.** The overnight batch had syscall mislabeling errors. Cross-check handler numbers against `findings/ps5_13.60_sysent.json`.
 3. **Every address must be re-derived per connection.** Never hardcode addresses. Use dynlib_get_info or tostring(syscall.pipe).
 4. **pcall everything.** XO page reads and bad syscall args kill the process.
 5. **Kernel pointers: h >= 0xFFFF8000 AND h < 0xFFFFFFFF.** Values like 0xFFFFFFFF_00000000 are bitmasks/sentinels, NOT pointers.
 6. **No AI attribution in commits, PRs, or code.** Author: ZigZagBoi1 <redacted@users.noreply.github.com>
-7. **Don't repeat dead ends** — the list in CLAUDE.md is extensive. Read it.
+7. **Don't repeat dead ends** — the list in findings/DEAD_ENDS.md is extensive. Read it.
 8. **Be honest about what is verified vs. speculative.** The previous AI session was too optimistic in places.
 
 ## THE HONEST ASSESSMENT

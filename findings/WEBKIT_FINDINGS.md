@@ -58,6 +58,8 @@ The page also emits `V164-WATCHDOG-ALIVE` at 20 s, which separates a hung render
 
 **Not available:** WebAssembly, SharedArrayBuffer, WebGL, WebAudio, IndexedDB, ServiceWorker
 
+Correction (2026-12-23): the two API lists above (:57, :59) are the upstream-imported reported lists (pastawithpesto, commit 467203a71, 2026-10-18), already qualified as "Reported available APIs" at :9. structuredClone availability is additionally measured in committed captures: `details/phase13_webkit/p630_textbase_leak_survey_20261105.txt:112,120` ("J-CLONE structuredClone available"; graded M via the appended row at `details/INDEX.md:3567`) and `details/phase13_webkit/p601-dataview-overflow-wasm_20261104_063643.txt:53` ("STRUCTURED-CLONE: available"). The p567 bench rows in `TODO.md` stay open, and the p719 vectors D/F behaviors remain untested.
+
 ## Finding 1: Unpatched MetadataTable Integer Overflow (JSC Bug 317632)
 
 `UnlinkedMetadataTable::finalize()` in JavaScriptCore uses an `unsigned` accumulator to sum metadata entry sizes. With 38,348,816 `op_call` sites at 112 bytes each:

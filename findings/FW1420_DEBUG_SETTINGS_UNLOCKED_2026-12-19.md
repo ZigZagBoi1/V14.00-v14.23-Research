@@ -71,3 +71,5 @@ Canvas2D UAF PR.
   is claimed. The evidence log is a selected excerpt, not the full host capture.
 - The `security_flags` addresses in the log are for the recorded boot
   (`slide=0x5d320000`); a different boot has a different slide.
+
+Reporter attribution (added 2026-12-23): git shows this result entered the repository via commit fe5a8fea, "docs(fw1420): add Debug Settings physical LOAD2 write result [M]", authored by wsjardijn on 2026-12-19 and landed through Unkown607's PR #397 branch (merge 46da0ee4). The original writeup did not name its reporter.

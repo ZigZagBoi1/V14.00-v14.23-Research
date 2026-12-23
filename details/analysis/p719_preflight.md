@@ -91,3 +91,5 @@ Safari 18.6 fix. PS5 cherry-pick cutoff is stated as "Safari 26.3 (Feb 2026)." T
 4. [ ] Prepare beacon capture infrastructure (tools/browser_runner/serve.py)
 5. [ ] Review p719 for crash-inducing patterns — MODERATE risk (OOB access may segfault WebProcess)
 6. [ ] Record exact probe revision (git hash) before execution
+
+Correction (2026-12-23): §3's "structuredClone | UNKNOWN | Not tested" row (:50) and §2's "Needs structuredClone check" cells (:25, :27) were already stale at this document's 2026-11-11 date — dedicated probes had measured availability before it was written: p558 (2026-10-27, `details/phase13_webkit/p558_rab_escalation_20261027.txt:56` "structuredClone: true"), p601 (2026-11-04, `details/phase13_webkit/p601-dataview-overflow-wasm_20261104_063643.txt:53` "STRUCTURED-CLONE: available"), and p630 (2026-11-05, `details/phase13_webkit/p630_textbase_leak_survey_20261105.txt:112,120` "J-CLONE structuredClone available", grade M per `details/INDEX.md:3567`). Vectors D and F are therefore not blocked on API availability; the bug-294182-specific behaviors remain untested. The original rows above stand as the 2026-11-11 record.
