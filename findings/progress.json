@@ -297,7 +297,7 @@
     "findings/PROBE_INDEX.md": "914dc5bf1faab0e878aadf5a0b962fd49780612e4cd239bdf3b6f77a242aa4cc",
     "findings/STRATEGY.md": "4c9f673052a9d7c6364f543411e7263ed462ae4b20c21dc6eb7a2e30fd7c406d",
     "findings/ATTACK_SURFACE.md": "5adb2e26fb134cbfe870bf36308fe8927c885101e3b4a8c52e9d2352b229ef3d",
-    "findings/WEBKIT_FINDINGS.md": "c65b488752c6b0af958c7c833339913e072cded9556aaa3dcbec524f9b2aa29c",
+    "findings/WEBKIT_FINDINGS.md": "d669145c076b38d48bcd1b47da9cde875697d0d0399f1129c029c388b787be0c",
     "details/45c_execution_reality_check_20261016_192713.txt": "5515271b9128072d6296e329c8d41006650dfefe6a4a5ae0bf5a2fe9ecbb5fb6",
     "details/51b_accessible_syscall_deep_20261016_214832.txt": "dc6291a5c5e40f3bc738b9c6af0a3b8f7c416b8c6add75b9d06711c9e6f95c8a",
     "details/51b_dynlib_cluster_fuzz_20261016_230416.txt": "7e5f6df2cc98582f5a50f2efa72b691fc62ee7caedbef03756bed74071501f2a",

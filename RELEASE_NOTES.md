@@ -54,3 +54,14 @@ Follow the same setup as the original release (see upstream README). The only di
 - **MotoSquid** — original PS5 14.00 Debug Settings exploit and ELF loader chain
 - **mja00** — 14.00 kernel R/W writeup and GPU stale-PTE technique
 - **Andrew-dll** — userland WebKit exploit
+
+## Release updates — 2026-12-20 to 2026-12-22
+
+- **Inkjet** — official PS5 14.00–14.10 jailbreak launcher released (fdceb4e4, 2026-12-20); its dead launcher code was later dropped with the marhen-1400 self-start fix (b4cb7863, PR #420, 2026-12-22).
+- **Kraken** community jailbreak repository linked (738748d5, 2026-12-20).
+- **probe757** — live-tested 384-page fixes published; VERDICT 83 is commit-reported only, no raw capture committed (60fcdb6e, 2026-12-20).
+- **MarHEN v0.2** — multi-target fd injection (bde4154c, 2026-12-20).
+- **FW 14.20 Canvas2D chain results** (PR #413, 0f91cd89, elanonimo832, 2026-12-20) — run-level grades regraded [R] pending committed beacons (dated note in the findings doc).
+- **14.20 full WebKit chain** — added under payloads/14.20-full/ with a committed run log (PR #415, 0a877198, Unkown607, 2026-12-22).
+- **Repository restore** after an accidental root replacement (0c95ad71, 2026-12-21).
+- **Documentation** — phase-13 64-capture grading reland (PR #418, c7787136) and MarHEN snapshot static safety audit (PR #419, fb780f38), both 2026-12-22.

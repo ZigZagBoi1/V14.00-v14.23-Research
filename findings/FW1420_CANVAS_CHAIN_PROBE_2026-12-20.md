@@ -68,3 +68,9 @@ The new probe therefore uses: bidirectional alias validation (ALIAS-FOUND + REVE
 before any [M] grade, `zero => INCONCLUSIVE`, a generic nonzero-byte census, and honest
 [I]/[M] grades. The first audit of this new probe found the same error patterns again;
 they were fixed before the PS5 run (38/38 regression tests).
+
+---
+
+## Correction (2026-12-23): run-level grades regraded to [R] — beacons are not committed
+
+The run-level claims above grade the two runs as measured on-device **[M]** (:9-12, :14-17, :39-43). Their beacon evidence is `scratch/1420-port/host-1420.log` (:5, :48), and the probe and harness doc cited under "Files" live under `scratch/1420-port/` (:46-47) — no `scratch/` path is tracked in this repository, and a repo-wide search finds no committed `CVX-*`/`FFX-*` capture. Per the ledger rule (`details/INDEX.md:6` — "a row without a capture path is not evidence"), the run-level grades are regraded to author-attributed **[R]** — reported by elanonimo832 (PR #413, commit 0f91cd89) — pending a committed beacon capture. The other cited files are likewise absent from the tracked tree: `tests/test_canvas2d_chain.js` and companions (:49; `tests/` contains no such files) and `payload.probe730-1420.js` (:26, :55). The methodology and audit-context commentary (:58-70) is unaffected. Committing the `CVX-*` beacon log under `details/` would restore the run-level [M] grades; the title and Summary remain accurate as a results report — this note changes only the evidence grades.

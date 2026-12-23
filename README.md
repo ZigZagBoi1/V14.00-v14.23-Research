@@ -145,7 +145,7 @@ Audited 2026-12-10. [Evidence and counting rules](findings/PROGRESS_AUDIT.md) ·
 Independent replication is the most valuable contribution. Please:
 
 - bring **evidence**, a probe and the console capture it produced, and grade it (`[M]` measured, `[R]` reported, `[I]` inferred);
-- keep contributions **scrubbed** of IPs, MACs, URLs, console identifiers, keys, and personal data (see the checklist in [`CLAUDE.md`](CLAUDE.md));
+- keep contributions **scrubbed** of IPs, MACs, URLs, console identifiers, keys, and personal data (see [`CONTRIBUTING.md`](CONTRIBUTING.md) for the contribution and evidence-grade rules);
 - keep the offline suite green (`python tools/verify_offline.py`).
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for details.
