@@ -81,6 +81,10 @@ observable side effect.
 
 It is recognised and inert: an 8-byte message with no reply.
 
+A later probe set reached the driver's `0x80208218` / `0x80308217` sub-dispatch
+and mapped its op-0x38 record/index behavior; see
+[DCE ioctl ABI and op-0x38 index-width defect](./DCE_IOCTL_ABI_14_10.md).
+
 ## `/dev/gc`
 
 The graphic-core driver is the only node with a command table. Twenty-five
