@@ -101,6 +101,7 @@ browse the topic findings; kernel-specific analysis is in its own section.
 - [PS5 14.10 Debug Settings: offline path](./DEBUG_SETTINGS_14_10_PATH.md)
 - [Debug Settings Enablement Chain -- PS5 14.10](./DEBUG_SETTINGS_CHAIN_14_10.md)
 - [Debug Settings Dependency Graph -- PS5 14.10](./DEBUG_SETTINGS_DEPENDENCY_GRAPH.md)
+- [PS5 14.10 `/dev/dce` ioctl ABI and op-0x38 index-width defect](./DCE_IOCTL_ABI_14_10.md)
 - [Descriptor-teardown races on 14.10: three shapes, all clean](./DESCRIPTOR_RACES_14_10.md)
 - [DEVFS gap analysis, PS5 firmware 14.10](./DEVFS_GAP_ANALYSIS_14_10.md)
 - [DEVFS / cdev-method census -- PS5 14.10 (13.60 text capture)](./DEVFS_IOCTL_CENSUS_14_10.md)
