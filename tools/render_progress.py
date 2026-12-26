@@ -147,6 +147,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true', help='Fail when generated output is stale')
     args = parser.parse_args()
+    readme_text = (ROOT / 'README.md').read_text(encoding='utf-8')
+    if args.check and (START not in readme_text or END not in readme_text):
+        parser.error('Stale generated output: README.md (RESEARCH_PROGRESS markers missing)')
     stale = []
     for path, content in render().items():
         if args.check:

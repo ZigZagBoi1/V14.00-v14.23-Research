@@ -3,6 +3,8 @@
 **Compiled:** October 16, 2026
 **Scope:** Publicly available information only. Every claim is cited inline. Anything unverified, rumored, or not found is explicitly flagged. No information was fabricated.
 
+> **Correction (2026-12-26):** The statements below are an October 16, 2026 snapshot. On 2026-12-21 a complete WebKit exploit chain was verified end to end on a retail **PS5 Pro on firmware 14.20** and published in [`payloads/14.20-full/`](payloads/14.20-full/README.md) (PR #415, commit `0a877198`; raw run log at [`payloads/14.20-full/evidence/14.20-verified-run.log`](payloads/14.20-full/evidence/14.20-verified-run.log)). Claims such as "nothing public exists for 14.1x" below are therefore historical, not the current state; the 14.00/14.10 assessments are unchanged by the 14.20 result.
+
 ---
 
 ## TL;DR

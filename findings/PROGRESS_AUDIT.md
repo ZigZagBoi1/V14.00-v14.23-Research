@@ -15,7 +15,7 @@ Endpoint: a repeatable kernel exploit on **14.10** with demonstrated kernel read
 
 ## Method and scope
 
-- Inventoried **1838 Lua probe files**, **26 JS probe files** and **2029 text result files** across 32 phases, at the 2026-10-24 snapshot this audit examined. The tree has grown since (3539 Lua, 81 JS, 392 HTML, 4366 captures, 60 phases; `findings/progress.json`), so these figures are the audit's baseline, not current counts. These are artifact counts, not unique experiments or successful tests.
+- Inventoried **1838 Lua probe files**, **26 JS probe files** and **2029 text result files** across 32 phases, at the 2026-10-24 snapshot this audit examined. The tree has grown since (3544 Lua, 123 JS, 434 HTML, 4397 captures, 63 phases; `findings/progress.json`), so these figures are the audit's baseline, not current counts. These are artifact counts, not unique experiments or successful tests.
 - Searched the raw-result corpus for kernel-access claims, sentinel/false-positive indicators, and crash outcomes; closely reviewed identity, the 45c retraction, baseline memory observations, the 51-series survey logs, all phase 13-32 results, WebKit findings, and all current strategy/findings summaries.
 - This is an offline repository audit, not exhaustive manual validation, independent reproduction, or firmware attestation. The firmware identity is reported by the captured session.
 - Later counter-evidence overrides earlier positive headlines. A nonnegative return code, a writable userland value, or a loader crash does not establish kernel exploitation.
@@ -44,14 +44,14 @@ Endpoint: a repeatable kernel exploit on **14.10** with demonstrated kernel read
 - 5/5: Firmware identified in a captured session
 - 5/5: Lua/userland experiments produce observable output
 
-Evidence: [results/phase1_identity_layout/01_identity_20261015_184244.txt](https://github.com/ZigZagBoi1/PS5-14.10-Research/blob/master/results/phase1_identity_layout/01_identity_20261015_184244.txt).
+Evidence: [details/phase1_identity_layout/01_identity_20261015_184244.txt](https://github.com/ZigZagBoi1/V14.00-v14.23-Research/blob/master/details/phase1_identity_layout/01_identity_20261015_184244.txt).
 
 #### Probe tooling and captured evidence (10/10)
 
 - 5/5: Probe runner and source available
 - 5/5: Dated raw outputs retained
 
-Evidence: [tools/send_probe.py](https://github.com/ZigZagBoi1/PS5-14.10-Research/blob/master/tools/send_probe.py), [docs/PROBE_INDEX.md](https://github.com/ZigZagBoi1/PS5-14.10-Research/blob/master/docs/PROBE_INDEX.md).
+Evidence: [tools/send_probe.py](https://github.com/ZigZagBoi1/V14.00-v14.23-Research/blob/master/tools/send_probe.py), [findings/PROBE_INDEX.md](https://github.com/ZigZagBoi1/V14.00-v14.23-Research/blob/master/findings/PROBE_INDEX.md).
 
 #### Target characterization (15/15)
 
@@ -92,14 +92,14 @@ Evidence: findings/ATTACK_SURFACE.md, findings/FINDINGS.md.
 - 4/4: Memory-safety vulnerability validated with crash rate data
 - 3/3: Controlled corruption or R/W from browser
 
-**Browser entry (3/3):** Second entry vector via browser engine. Guide redirect demonstrated on 14.10. 392 HTML probes, 12+ findings documented.
+**Browser entry (3/3):** Second entry vector via browser engine. Guide redirect demonstrated on 14.10. 434 HTML probes, 12+ findings documented.
 
 **FontFaceSet UAF (4/4):** FontFaceSet::load() UAF validated on 14.10: heap pointer leak confirmed (p563/p564 — a 192-byte ArrayBuffer reclaims the freed CSSFontFace and the engine writes two live heap pointers at +0x58/+0x68, readable by script). Cross-firmware exploitability confirmed on 14.00 and 14.10 (issue #155). All three upstream FontFace UAF fixes (312202, 313577, 322233) committed 2026, absent from WebKit 605.1.15. Second reclaim works in the fresh-face-per-phase + GC page shape (p599 P2:HIT, p590 TWO_UAF=YES), not in the repeated-load() field-forge shape (S2-b=0) — reconciled in `findings/FONTFACE_SECOND_RECLAIM_RECONCILIATION_2026-11-06.md`. Canvas UAF (CVE-2026-43720) write primitive confirmed (p553, bidirectional alias).
 
 **Controlled corruption (3/3):** 518-case LayoutTests crash corpus replayed with no memory-safety death. Canvas UAF gives a confirmed bidirectional R/W channel over Canvas2D numeric fields (p553), and the FontFace UAF gives a JS-only heap-pointer disclosure (p563/p564) — two distinct browser-side primitives. Controlled WebProcess R/W (OOB read + OOB-window write) and on-device RIP control (forged vtable dispatch) are demonstrated, with the walk reproduced on a second retail 14.10 board (issue #295). The remaining absolute-VA blocker is the text-base landing mechanism (Lane_VA closed by the corrected V102 run).
 
 
-Evidence: [docs/WEBKIT_FINDINGS.md](https://github.com/ZigZagBoi1/PS5-14.10-Research/blob/master/docs/WEBKIT_FINDINGS.md), docs/FONTFACE_RECLAIM_LEAK_14_10.md, results/phase13_webkit/p553_canvas_uaf_rw_20261104_194910.txt.
+Evidence: [findings/WEBKIT_FINDINGS.md](https://github.com/ZigZagBoi1/V14.00-v14.23-Research/blob/master/findings/WEBKIT_FINDINGS.md), [findings/FONTFACE_RECLAIM_LEAK_14_10.md](findings/FONTFACE_RECLAIM_LEAK_14_10.md), [details/phase13_webkit/p553_canvas_uaf_rw_20261104_194910.txt](details/phase13_webkit/p553_canvas_uaf_rw_20261104_194910.txt).
 
 #### Exploit infrastructure (5/5) — NEW
 
