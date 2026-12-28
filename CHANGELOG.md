@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-20 → 2026-12-22 — Inkjet launcher, probe757 384-page fixes, MarHEN v0.2, fw1420 results, repo restore, phase-13 reland
+
+- **Inkjet launcher released** (fdceb4e4, 2026-12-20): official PS5 14.00–14.10 jailbreak launcher. Dead Inkjet launcher code was later dropped together with the marhen-1400 self-start fix (b4cb7863, 2026-12-22, PR #420; the commit also references #414).
+- **Kraken community jailbreak repository linked** (738748d5, 2026-12-20).
+- **probe757: live-tested 384-page fixes published** (60fcdb6e, 2026-12-20): VERDICT 83 is commit-reported from live testing; no raw capture of that run is committed, so per the ledger rule (details/INDEX.md:6) this stays commit-message-level evidence.
+- **MarHEN v0.2 — multi-target fd injection** (bde4154c, 2026-12-20).
+- **FW 14.20 Pro Canvas2D chain probe results** (0f91cd89, PR #413, elanonimo832, 2026-12-20): canvas R/W re-confirmed and a bidirectional addrof-alias candidate reported; underflow no-op; GPU handoff not reached. The run-level [M] grades rest on an uncommitted scratch log and are regraded author-attributed [R] by the dated correction note in the findings doc.
+- **Verified PS5 14.20 full WebKit chain added under payloads/14.20-full/** (0a877198, PR #415, Unkown607, 2026-12-22), with a committed run log at payloads/14.20-full/evidence/14.20-verified-run.log.
+- **Repository restored after an accidental root replacement** (0c95ad71, 2026-12-21); the repo-level CLAUDE.md was removed upstream at the restore.
+- **Phase-13 grading reland** (PR #418, merge c7787136; content commits 06bff8ba and 4c48ef4e, 2026-12-22): 64 capture gradings re-landed plus the offline-gate inventory repin.
+- **MarHEN 14.00/14.10 snapshot static safety audit** (PR #419, merge fb780f38; content commit dff064bc, 2026-12-22): shipping/executing any prebuilt blocked; host scripts blocked; snapshot README "verified" claims unproven against this repository's measured record.
+
 ## Phase 25 — Offline 13.60 handler decode + copyout reachability (2026-10-23)
 
 - Ghidra 12.2 headless project over `kernel_text.bin` (25,617 functions); new
