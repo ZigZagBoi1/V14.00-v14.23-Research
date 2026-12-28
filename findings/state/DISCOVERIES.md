@@ -196,6 +196,8 @@
 | ⚠ DISPUTED — thr_new on 14.00: L95 (STATE.md, 11-29) claimed WORKS; the newer row below (threadless, thr_new=-1, 12-01) contradicts it. UNCONFIRMED this session. The LEAN GATE probe (payload.js `thr_new(NULL,0)` → r3) is the arbiter. Do NOT build any 2-thread race until a live boot confirms thr_new works. | gate pending | 2026-12-01 |
 | ⚠ DISPUTED — "multi-threaded race viable on 14.00" depends entirely on the thr_new question above. Treat as UNCONFIRMED. | gate pending | 2026-12-01 |
 
+**CORRECTION (2026-12-21, re-landed 2026-12-23):** the DISPUTED / "gate pending" framing above is retired; the 2026-12-01 rows are kept as history. The thr_new question has live-boot evidence on current master: `findings/DEAD_ENDS.md:17` (1341a2, 2026-11-09) and `:45` (383a) show `thr_new(455)` returns 0 with real TIDs (`0x18F0B`, `0x18F0D`) when given a real `struct thr_param` (`param_size=0x38`; `0x100` returns -1), and row 76 of this file shows `thr_create(430)` running child ROP chains on WebKit (live UDP, 2026-12-05). The LEAN GATE arbiter is therefore no longer pending. Row 49 of this file is a conflicting 2026-12-05 ROP-chain negative ("BLOCKED even with valid params") and is disclosed here rather than silently resolved; it does not restore the 2026-12-01 "UNCONFIRMED / do not build any 2-thread race" status.
+
 ## Kernel offsets (14.22, stable across 14.xx unless noted)
 
 | Fact | Source | Date |
@@ -299,3 +301,18 @@
 
 The 2026-12-01 row above is retained as the record of what was known then; it must not be
 read as the current 14.00 status. Full scope and grades: `findings/POST_MARHEN_STATUS_RECONCILIATION_2026-12-19.md`.
+
+## Correction 2026-12-23 — 14.20 kernel R/W and ELF entry supersede the 2026-12-19 "14.10–14.23 unproven" row
+
+| Fact | Source | Date |
+|------|--------|------|
+| 14.20 kernel R/W and compiled ELF entry verified end-to-end on a retail PS5 Pro (external bench, [R]; sanitized run excerpt committed) | `payloads/14.20-full/README.md` (Unkown607, PR #415, merged 2026-12-22); `payloads/14.20-full/evidence/14.20-verified-run.log` | 2026-12-23 |
+| 14.20 Canvas2D userland R/W independently demonstrated ([M], committed log) | `findings/FW1420_CANVAS_RW_CONFIRMED_2026-12-19.md`; `details/fw1420_f3_canvas_rw_20261219.log` (elanonimo832, PR #396) | 2026-12-23 |
+| 14.20 Debug Settings unlocked ([M], committed log) | `findings/FW1420_DEBUG_SETTINGS_UNLOCKED_2026-12-19.md`; `evidence/14.20-debug-settings-p12fd.log` (PR #397) | 2026-12-23 |
+| 14.20 chain re-confirmation probe — treat as [R] until its beacons are committed (the doc's run-level [M] grades cite an uncommitted scratch log) | `findings/FW1420_CANVAS_CHAIN_PROBE_2026-12-20.md` (elanonimo832, PR #413) | 2026-12-23 |
+| 14.23 WebKit userland R/W verified ([M], committed beacon excerpt) | `findings/WEBKIT_14_23_FONTSEG_ARW_2026-12-16.md`; `recon/evidence/fontseg_arw_proof_20261216.jsonl` (PR #404) | 2026-12-23 |
+| 14.10, 14.22 and 14.23 **kernel** R/W remains unproven; FSELF/FPKG verification bypass remains unshipped | unchanged from the 2026-12-19 row above | 2026-12-23 |
+
+The 2026-12-19 row is retained as the record of what was known then; it must not be read
+as the current 14.10–14.23 status. Full scope and grades:
+`findings/POST_1420_CHAIN_RECONCILIATION_2026-12-23.md`.

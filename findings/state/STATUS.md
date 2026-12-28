@@ -8,13 +8,19 @@
 ---
 
 ## Last updated
-2026-12-19 — post-MarHEN status reconciliation (14.00 kernel R/W + ELF and MarHEN scope; 14.10 unchanged). See `findings/POST_MARHEN_STATUS_RECONCILIATION_2026-12-19.md`.
+2026-12-23 — post-14.20-chain status reconciliation (14.20 externally verified [R]; PR #409's 2026-12-21 corrections re-landed; 14.10 unchanged). See `findings/POST_1420_CHAIN_RECONCILIATION_2026-12-23.md`.
+
+Previous: 2026-12-19 — post-MarHEN status reconciliation (14.00 kernel R/W + ELF and MarHEN scope; 14.10 unchanged). See `findings/POST_MARHEN_STATUS_RECONCILIATION_2026-12-19.md`.
 
 Previous: 2026-12-07 by Claude (marathon session: PF_ROUTE leak patched, recvfrom MSG_TRUNC ghost flag found, dce_close=8 bytes UAF confirmed, kinfo_proc pointer fields unverified — tonight's payload probes both)
 
 ## Correction 2026-12-19 — 14.00 kernel R/W is no longer unsolved
 
 The "KERNEL R/W = UNSOLVED FOR THE WHOLE SCENE" section below is the 2026-12-01 record and stays for history. For current 14.00 status see `findings/POST_MARHEN_STATUS_RECONCILIATION_2026-12-19.md`: kernel R/W and compiled ELF execution are [M] on two retail 14.00 consoles (`evidence/14.00-local-probe730-pid79.log`, `evidence/14.00-retail-probe730-pid83.log`), and MarHEN's fat-CFI-1000 escalation is [R] from commit `ea5c5fdbf`. No 14.10–14.23 result is claimed; the FSELF/FPKG bypass remains unshipped.
+
+## Correction 2026-12-23 — a 14.20 result now exists
+
+The "No 14.10–14.23 result is claimed" sentence above was written 2026-12-19 and stays for history. PR #415 (merged 2026-12-22) ships a 14.20 chain verified end-to-end on a retail PS5 Pro by an external bench — [R], `payloads/14.20-full/README.md:13-23` + sanitized run excerpt `payloads/14.20-full/evidence/14.20-verified-run.log` — and 14.20 Canvas2D R/W and Debug Settings are [M] with committed logs (`findings/FW1420_CANVAS_RW_CONFIRMED_2026-12-19.md`, `findings/FW1420_DEBUG_SETTINGS_UNLOCKED_2026-12-19.md`). 14.10, 14.22 and 14.23 kernel R/W remain unclaimed and the FSELF/FPKG bypass remains unshipped. Full grades and scope: `findings/POST_1420_CHAIN_RECONCILIATION_2026-12-23.md`.
 
 ## SESSION 2026-12-07 — KASLR grind + DCE lifetime bug discovery
 
@@ -117,6 +123,8 @@ Payload swap: `python scripts/deploy_payload.py <name>` (forge, full_forge, mega
 5. If chain crashes (no notification) → UMIP blocks SGDT → use timing oracle
 Key fix: use malloc(8) for SGDT bytes (not stg+offset — arena bounds error)
 Memory mode script: `python scripts/set_memory_mode.py [half|full]`
+
+**UPDATE (2026-12-21, re-landed 2026-12-23):** this "NEXT SESSION: SGDT TEST" plan is retired; the historical plan is retained as a record. `findings/SIDT_HYPERVISOR_TRAP_14_10.md` (probe 144a, 2026-10-22) shows the hypervisor traps SIDT/SGDT and kills the process — "SIDT/SGDT-based KASLR defeat is impossible on PS5 14.10" (loc. cit. line 37) — and loader-side KASLR defeat is already DONE per `findings/ATTACK_PRIORITY_REFERENCE.md` NEXT STEPS item 1 (probes 1199a-1199c, 2026-11-04). Do not re-run this session.
 
 ### THREE WINNING PATHS
 **A (fastest):** mmap(RWX) PROVEN → forge SGDT → GDT base → kbase → write qa_flag (1 fire)
@@ -526,6 +534,8 @@ at the upgrade step, making the jailbreak phase UNREACHABLE via this path.
 - logs/history/ directory doesn't exist — the durable JSONL logging hasn't been set up
 - history.py and events.jsonl need to be created before the next console test run
 
+**UPDATE (2026-12-21, re-landed 2026-12-23):** this section is retired; it is a 2026-12-01-era snapshot kept for the record. Durable JSONL logging exists at `details/console-logs/events.jsonl` (39,886 rows, tail `2026-12-07T21:04:09Z`, `VERDICT`/`MIX_DONE` beacons from run 1786). No `logs/history/` directory or new logger needs to be created.
+
 ## 🌙 NIGHT SESSION 2026-11-30/12-01 (batch model + diff-scan tests + AF_ROUTE)
 1. **KILLED the live interactive channel.** It popped commands fine (queue 1→2→3,
    console drained fd) but CRASH-RELOADED the WebProcess on EVERY command execution
@@ -771,6 +781,8 @@ PS5 jailbreak targeting firmware 14.00/14.10. WebKit FontFace UAF → code execu
 ## Remaining gaps
 1. **H5 → pipe corruption bridge**: H5 output dump + heap leaks give addresses, but the actual unlink targeting needs the leaked values to compute pipe+0x10 target. First boot beacons provide the data.
 2. **Console testing** — nothing tested on real hardware
+
+3. **UPDATE (2026-12-21, re-landed 2026-12-23):** gap 2 is retired, not open; the line above is a historical 2026-12-01 snapshot. Real-hardware testing is on record in this file's "LIVE CONSOLE RESULTS (2026-12-07 evening)" section ("PROVEN ON PS5 14.00 (from actual UDP data)"), in `findings/state/DISCOVERIES.md:119-121` (live UDP PID 85/157: mmap PROT_RWX, shm_open, mmap PROT_RW), in `findings/state/KRECON-14.10-RESULTS.md` (retail 14.10 live-console recon), and in `details/console-logs/events.jsonl`.
 
 ## Key insight from kernel diff (2026-12-01)
 - **ZERO IPMI fixes** in the entire 13.60→14.22 diff (25,913 functions analyzed)

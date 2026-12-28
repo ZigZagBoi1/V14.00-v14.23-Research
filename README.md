@@ -113,7 +113,11 @@ Everything above is yours to clone, read, run offline, and extend.
 | **14.00** | Proven | Proven | Proven | Proven |
 | 14.01, 14.02 | Expected (same WebKit) | Untested | Untested | Untested |
 | 14.10 | Proven | Untested | Untested | Untested |
-| 14.20, 14.22, 14.23 | Analysis only | Analysis only | Analysis only | Analysis only |
+| 14.20 | Verified (external [R]) | Verified (external [R]) | Unlocked ([M]) | Verified (external [R]) |
+| 14.22 | Analysis only | Analysis only | Analysis only | Analysis only |
+| 14.23 | Userland R/W ([M]) | Analysis only | Analysis only | Analysis only |
+
+14.20 cells are an external bench result, not a local measurement ([R], Unkown607 — `payloads/14.20-full/`, PR #415, merged 2026-12-22; sanitized run excerpt `payloads/14.20-full/evidence/14.20-verified-run.log`); the Debug Settings cell is [M] via a committed log (`findings/FW1420_DEBUG_SETTINGS_UNLOCKED_2026-12-19.md`), and 14.20 Canvas2D R/W is separately [M] (`findings/FW1420_CANVAS_RW_CONFIRMED_2026-12-19.md`). The 14.23 cell is [M] via a committed beacon excerpt (`findings/WEBKIT_14_23_FONTSEG_ARW_2026-12-16.md`). None of this transfers to 14.10 — grades and scope: `findings/POST_1420_CHAIN_RECONCILIATION_2026-12-23.md`.
 
 <!-- RESEARCH_PROGRESS:START -->
 ## Research progress
