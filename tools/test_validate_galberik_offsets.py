@@ -1,6 +1,11 @@
 """Offline checks for the galberik offset validator."""
+import contextlib
+import io
+import re
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from tools import validate_galberik_offsets as v
 
@@ -28,6 +33,33 @@ class FourBootTests(unittest.TestCase):
 class P818Tests(unittest.TestCase):
     def test_slides_keep_distance_and_offset(self):
         self.assertEqual(v.check_p818_slides(), [])
+
+
+class MainTests(unittest.TestCase):
+    def test_main_passes_on_the_committed_p818_evidence(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = v.main()
+        self.assertEqual(code, 0, out.getvalue())
+
+    def test_main_fails_when_a_p818_slide_is_missing(self):
+        source = ROOT / "details" / "p818_fw1400_rva_20261118.md"
+        lines = source.read_text(encoding="utf-8").splitlines(keepends=True)
+        slide = re.compile(r"^\| \d+ \| `(0x[0-9a-f]+)` \| `(0x[0-9a-f]+)` \|")
+        hit = next(i for i, line in enumerate(lines) if slide.match(line))
+        mutated = lines[:hit] + lines[hit + 1:]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target = root / "details" / "p818_fw1400_rva_20261118.md"
+            target.parent.mkdir(parents=True)
+            target.write_text("".join(mutated), encoding="utf-8")
+            out = io.StringIO()
+            with mock.patch.object(v, "ROOT", root):
+                with contextlib.redirect_stdout(out):
+                    code = v.main()
+        self.assertEqual(code, 1, out.getvalue())
+        self.assertIn("expected 16 p818 slides, got 15", out.getvalue())
 
 
 if __name__ == "__main__":

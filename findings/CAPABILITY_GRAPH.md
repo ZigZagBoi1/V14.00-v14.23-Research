@@ -20,7 +20,7 @@
                                     └─────────────────┘
 ```
 
-**Gap 1 — WebProcess text base RVA:** VP is leaked per-boot [M], but the RVA offset is [I] (p807 overclaim retracted 2026-11-10). Needs a measured ELF-magic anchor or binary analysis. Active vector.
+**Gap 1 — WebProcess text base RVA:** VP is leaked per-boot [M]; RVA `0x724DB28` is independently measured [M] on 14.10 (p809v25e37, p811; the p807 "SOLVED" banner remains retracted) and `BASE = VP - 0x324DB28` is settled offline (2026-12-09, issue #339). Remaining: absolute per-boot text base on a fresh boot (no fresh boot needed for the offline anchor). Active vector.
 
 **Gap 2 — Kernel vulnerability:** Lua-side syscall surface exhausted (~400 BSD + Sony 532-676 + 32M ioctls). WebKit FontFace UAF → forged vtable dispatch → kernel exploit is the sole remaining path.
 
@@ -95,13 +95,13 @@
 
 ### Capability 10: WebKit Canvas2D UAF (CVE-2026-43720)
 - **Status**: VERIFIED [M]
-- **Evidence**: Probe p553 (executed 2026-10-26). Bidirectional R/W, spray[9] alias, 7 numeric properties confirmed. Result: `details/phase13_webkit/p553_canvas_uaf_write_confirm_20261026.txt`
+- **Evidence**: Probe p553 (executed 2026-10-26). Bidirectional R/W, spray[9] alias, 7 numeric properties confirmed. `[M]` evidence is p635 (`details/INDEX.md:3572`) and v675 (`details/INDEX.md:3607`); the p553 reconstruction capture is graded `I` (`details/INDEX.md:3577`), not `[M]`.
 - **Dependencies**: Userland code execution (for WebKit entry), browser access from Lua loader
 - **Enables**: Browser-side write primitive (48B transform + properties). Control primitive for exploitation chain.
 - **Blockers**: NOT arbitrary write — limited to 48B transform + properties. WebProcess restarts on every navigation (single-shot, single-page constraint, p584).
 
 ### Capability 11: FontFace UAF Chain (VP Leaked)
-- **Status**: VERIFIED [M] for VP leak; INFERRED [I] for RVA
+- **Status**: VERIFIED [M] for VP leak and RVA; [S] for the offline image-base offset
 - **Evidence**:
   - VP leak: p691 (4-read walk chain, VP = `0x80f4b9b28` on one committed boot)
   - Delta invariance: p804 (16/16 WALK-ok + DELTA-INVARIANT across 16 distinct per-boot VPs) [M@16]
@@ -112,9 +112,9 @@
   - Spray buffer self-address: p691 (+0x38 marker oracle, SELF = 0x1000384480)
   - **RVA overclaim retracted (2026-11-10)**: p807 `0x724DB28` regraded to [I]; zero `P807-BASE`/`RVA`/`SCAN`/`HIT` beacons in committed corpus. **Later independently measured [M] on 14.10**: p809v25e37 4/4 `.rodata` cross-checks (`details/p809v25e37_try17_rodata_backwalk.md`) + p811 (`details/p811_addrof_read_results.md`).
 - **Dependencies**: Browser access from Lua loader, Canvas2D UAF (control primitive)
-- **Enables**: Once RVA is measured → WebProcess text base per boot → code-reuse chain through forged vtable dispatch → kernel exploit entry
+- **Enables**: RVA [M] and `BASE = VP - 0x324DB28` settled → WebProcess text base per boot → code-reuse chain through forged vtable dispatch → kernel exploit entry
 - **Blockers**:
-  1. RVA not measured — needs fresh-boot capture with ELF-magic discriminator
+  1. Absolute per-boot text base not captured on device (RVA and base offset are settled; no fresh boot is needed for the offline anchor)
   2. Heap NX — forged vtable dispatch dies on NX heap; must use code-reuse (ROP/gadgets in WebProcess .text)
   3. LLInt-only (all JIT tiers OFF) — no DFG/FTL/Baseline, limits CVE applicability
   4. W^X enforced — all code exec must be ROP/gadgets
@@ -175,7 +175,7 @@ Lua Loader (entry)
         ├── VP leak [M] + Delta invariance [M@16]
         ├── 100% reclaim + Two-phase forge write
         ├── GC destructor path + Null-spray survival
-        └── [BLOCKED: RVA [I]] ──▸ Text base ──▸ Code-reuse chain ──▸ Kernel exploit
+        └── [RVA M + BASE = VP - 0x324DB28 [S]] ──▸ Text base ──▸ Code-reuse chain ──▸ Kernel exploit
 ```
 
 ---
@@ -193,8 +193,8 @@ Lua Loader (entry)
 | 7 | CClosure redirect | S | 56c/56f: selected Lua C targets | Machine-register args NOT established |
 | 8 | native.fcall_with_rax | M | 129b: getpid/socket/close confirmed | Userland only |
 | 9 | Network packet injection | M | 48a-50d: 700+ packets sent | Zero crashes — DEAD as attack vector |
-| 10 | Canvas2D UAF (CVE-2026-43720) | M | p553: bidirectional R/W, spray alias | 48B limited, not arbitrary write |
-| 11 | FontFace UAF — VP leak | M | p691: 4-read walk chain; p804: 16/16 boots | RVA is [I] not [M] (p807 overclaim retracted) |
+| 10 | Canvas2D UAF (CVE-2026-43720) | M | p635, v675 (`details/INDEX.md:3572,3607`); p553 reconstruction graded I (`:3577`) | 48B limited, not arbitrary write |
+| 11 | FontFace UAF — VP leak | M | p691: 4-read walk chain; p804: 16/16 boots | RVA [M] (p809v25e37/p811); BASE = VP - 0x324DB28 [S] (issue #339); p807 overclaim retracted |
 | 12 | FontFace UAF — reclaim | M | p580/p581: refcount 0→1, WeakPtrImpl at +0x68 | Single-shot constraint (WebProcess restarts) |
 | 13 | FontFace UAF — forge write | M | p656: forged +0x58 retained, W2 nonzero | Write is BLIND (needs target VA) |
 | 14 | FontFace UAF — GC destructor | M | p599 v1/v2/v4a: destructor reachable via GC | Ordering constraint: forge AFTER unpin |

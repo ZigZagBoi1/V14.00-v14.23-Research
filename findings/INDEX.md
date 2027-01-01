@@ -148,7 +148,7 @@ browse the topic findings; kernel-specific analysis is in its own section.
 - [forgeRead Mechanism — Reconstruction from p690/p691/p672 Evidence](./FORGEREAD_RECONSTRUCTION_14_10.md)
 - [frag6_input @ 0xffffffff80659ef0 — byte-level audit (14.22, KIMUNAKI_PS5_kernel_1422.elf)](./FRAG6_INPUT_1422.md)
 - [FreeBSD CVE Triage for PS5 14.10 (r230171)](./FREEBSD_CVE_TRIAGE_14_10.md)
-- [FreeBSD Kernel Heap Exploitation Techniques — Applicability to PS5 14.10](./FREEBSD_EXPLOITATION_TECHNIQUES.md)
+- [FreeBSD Kernel Heap Exploitation Techniques — Applicability to PS5 14.10](./FREEBSD_EXPLOIT_TECHNIQUES.md)
 - [FW 14.20 Pro — Canvas2D chain probe results (2026-12-20): run-level [M] grades regraded [R] pending committed beacons; GPU handoff not reached](./FW1420_CANVAS_CHAIN_PROBE_2026-12-20.md)
 - [FW 14.20 Pro — Canvas2D UAF bidirectional R/W confirmed on retail, [M] with committed beacon log (2026-12-19)](./FW1420_CANVAS_RW_CONFIRMED_2026-12-19.md)
 - [FW 14.20 — ★ Debug Settings visible after a physical LOAD2 security_flags GPU write, direct-on-device [M] (2026-12-19)](./FW1420_DEBUG_SETTINGS_UNLOCKED_2026-12-19.md)

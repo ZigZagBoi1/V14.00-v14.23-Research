@@ -165,8 +165,10 @@ def analyze(tags):
     c["freelist_link_c78_eq_vt_q2"] = f["c78"] == q[2]
     c["vptr_untouched_c88_eq_vp"] = f["c88"] == r["vp"]
     s2 = r["slots"].get("s2")
-    if s2 is not None:
-        c["probe_vt_s2_matches_dump_q2"] = s2 == q[2]
+    if s2 is None:
+        r["missing"] = "P693-VT s2 beacon is required to grade"
+        return "INCOMPLETE", r
+    c["probe_vt_s2_matches_dump_q2"] = s2 == q[2]
     band = module_band(r.get("vp"), *r["slots"].values())
     c["header_h60_in_module_band"] = (
         band is not None and band[0] <= f["h60"] < band[1])
@@ -188,9 +190,24 @@ def analyze(tags):
                         % idx)
         return "INCOMPLETE", r
 
-    if all(v is True for k, v in c.items() if isinstance(v, bool)):
+    required_checks = (
+        "rc_word_zeroed_c68_eq_0",
+        "icf_collapse_vt_q2_eq_q4_eq_q5",
+        "freelist_link_c70_eq_vt_q2",
+        "freelist_link_c78_eq_vt_q2",
+        "vptr_untouched_c88_eq_vp",
+        "probe_vt_s2_matches_dump_q2",
+        "header_h60_in_module_band",
+        "c80_small_nonzero",
+        "freed_addr_in_spray_band",
+    )
+    missing_checks = [k for k in required_checks if k not in c]
+    if missing_checks:
+        r["missing"] = "required checks absent: " + ", ".join(missing_checks)
+        return "INCOMPLETE", r
+    if all(c[k] is True for k in required_checks):
         return "FREE_SIGNATURE_CONSISTENT", r
-    hard_fail = [k for k, v in c.items() if v is False]
+    hard_fail = [k for k in required_checks if c[k] is False]
     if hard_fail:
         r["failed"] = hard_fail
         return "INCONSISTENT", r

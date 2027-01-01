@@ -205,13 +205,17 @@ class RepositoryAuditTests(unittest.TestCase):
         ]
         if not all(p.exists() for p in required):
             self.skipTest("13.60 handler artifacts not present")
+        if audit._capstone() is None:
+            self.skipTest("capstone not installed (stdlib-only CI); "
+                          "fail-closed behavior is covered by "
+                          "test_check_fails_closed_without_capstone")
 
         import contextlib
         import io
 
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
-            code = audit.main(["handler_claim_audit.py"])
+            code = audit.main(["handler_claim_audit.py", "--check"])
         report = buf.getvalue()
         self.assertEqual(code, 0, report)
         # Every row must hold, and the summary must agree with the row count.
@@ -220,6 +224,20 @@ class RepositoryAuditTests(unittest.TestCase):
         self.assertTrue(rows, report)
         self.assertFalse([m.group(0) for m in rows if m.group(2) == "REFUTED"], report)
         self.assertIn(f"{len(rows)}/{len(rows)} checks hold", report)
+
+    def test_check_fails_closed_without_capstone(self):
+        import contextlib
+        import io
+        from unittest import mock
+
+        buf = io.StringIO()
+        with mock.patch.object(audit, "_capstone", return_value=None):
+            with contextlib.redirect_stdout(buf):
+                code = audit.main(["handler_claim_audit.py", "--check"])
+        report = buf.getvalue()
+        self.assertEqual(code, 1, report)
+        self.assertTrue(re.search(r"^claim1-field-reads-owner\s+REFUTED", report, re.M), report)
+        self.assertTrue(re.search(r"^claim1-copy-gate\s+REFUTED", report, re.M), report)
 
 
 if __name__ == "__main__":

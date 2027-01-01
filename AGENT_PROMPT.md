@@ -49,10 +49,10 @@ Each tick, follow this priority order:
 - XOM — system lib .text is execute-only (reading crashes past pcall)
 - No kernel pointers found — extensive scanning, all sentinels
 - kldstat(308) and kldnext(307) terminate their probes (56k4/56k5). The isolated kldsym(337) call in 53e stopped after its pre-call marker and the game process exited; no return value was captured. Do not generalize these outcomes to every kld syscall.
-- AF_ROUTE KASLR dead — kernel sanitizes route messages (53b confirmed)
+- AF_ROUTE KASLR dead for the original 53b layout only — **[ERRATUM 2026-12-09]** with the `0x1f0/0x41` layout the 14.10 WebContent returns kernel pointers (see `findings/DEAD_ENDS.md:37`, `findings/ISSUE_357_1400_RTM_GET_VERDICT_2026-12-11.md`); p901 [M] confirms the RTM_GET reply on 14.10
 - sys 661 kills the process — instant death on 14.10
 - sys 622/601/548 — all dead (no device context, no init state)
-- fork/rfork/thr_new — all blocked. Use Thrd_create instead.
+- fork/rfork blocked; thr_create(430) and thr_new(455) WORK for thread ROP (see `findings/progress.json` characterization note and `findings/DEAD_ENDS.md`)
 - Read the full list in findings/DEAD_ENDS.md — there are 50+ dead ends
 1. UMTX SHM race (CVE-2024-43102) — Use Thrd_create threads to race SHM create/destroy on syscall 454. Spray GPU mmap to reclaim freed objects, scan for kernel pointers. Probes 152a/153a ready (fix libc_addrofs bug first).
 2. Race condition probes — kqueue close race (154a), socketpair close race (155a). Threading WORKS so these are viable. Classic UAF patterns.

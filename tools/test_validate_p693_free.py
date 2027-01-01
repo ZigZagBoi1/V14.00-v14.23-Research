@@ -56,6 +56,13 @@ class AdversarialInputTests(unittest.TestCase):
         self.assertEqual(verdict, "INCOMPLETE")
         self.assertIn("VP", r["missing"])
 
+    def test_missing_vt_s2_is_incomplete_not_a_silent_pass(self):
+        tags = [t for t in self._tags() if not v.VT_RE.search(t)]
+        verdict, r = v.analyze(tags)
+        self.assertEqual(verdict, "INCOMPLETE")
+        self.assertIn("s2", r["missing"])
+        self.assertNotIn("probe_vt_s2_matches_dump_q2", r["checks"])
+
     def test_missing_scanpin_is_incomplete_not_a_silent_pass(self):
         tags = [t for t in self._tags() if not v.SCANPIN_RE.search(t)]
         verdict, r = v.analyze(tags)

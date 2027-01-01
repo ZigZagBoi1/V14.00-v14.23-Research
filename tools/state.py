@@ -114,7 +114,10 @@ def _read_state():
         end = next(i for i, line in enumerate(lines[start + 1:], start + 1)
                    if line.strip() == END)
     except StopIteration:
-        return list(DEFAULT_STATE)
+        raise SystemExit(
+            "STATE.md is missing a %s / %s block; refusing to overwrite state"
+            % (BEGIN, END)
+        )
     block = "\n".join(lines[start + 1:end])
     pairs = []
     for line in block.splitlines():

@@ -55,7 +55,7 @@ Legend: **[PROVEN]** demonstrated on a real console, **[ANALYSIS]** designed or 
 
 - **4,101 probe files** in [`probes/`](probes/): 3,544 Lua, 434 HTML, and 123 JavaScript scripts that ran live against the console.
 - **417 decompiled kernel functions** in [`details/kernel-decomp/`](details/kernel-decomp/): 145 ioctl handlers, 130 IPMI handlers, and 70 syscall functions.
-- **5,927 capture files** in [`details/`](details/), including 71 live beacon logs and the durable event history.
+- **5,989 files** (4,397 `.txt` result captures, including 70 live beacon-named files) in [`details/`](details/), plus the durable event history.
 - **420+ findings documents** in [`findings/`](findings/), each graded `[M]` measured, `[R]` reported, or `[I]` inferred.
 - An **offline test suite** (`python tools/verify_offline.py`) that checks the tooling and offset data with no console attached.
 

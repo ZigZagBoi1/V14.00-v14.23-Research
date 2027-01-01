@@ -8,7 +8,7 @@ After a full audit of 90+ probes, all result files, kernel handler RE data, CVE 
 
 ## VECTOR 1: thr_* Family Syscalls on the Panicking Thread (HIGHEST PRIORITY)
 
-**2026-10-19 correction:** The proposed `thr_suspend(442, tid)` race in this section is based on the wrong API signature. [FreeBSD's `thr_suspend(2)`](https://man.freebsd.org/cgi/man.cgi?apropos=0&manpath=FreeBSD+14.4-RELEASE&query=thr_suspend&sektion=2) takes a `struct timespec *timeout` and suspends the **calling** thread, not a target TID. The live [59b survey](../results/phase15_native_sysent/59b_thr_family_survey_20261019_194932.txt) found `thr_suspend(&{0,0})=-1`, consistent with a zero-timeout self-suspend. Probe 78a passes the created TID where a pointer is expected, so its central race cannot test the claimed freeze. It should be redesigned before any console run. The target-specific semantics of Sony's 632/633 variants remain unverified.
+**2026-10-19 correction:** The proposed `thr_suspend(442, tid)` race in this section is based on the wrong API signature. [FreeBSD's `thr_suspend(2)`](https://man.freebsd.org/cgi/man.cgi?apropos=0&manpath=FreeBSD+14.4-RELEASE&query=thr_suspend&sektion=2) takes a `struct timespec *timeout` and suspends the **calling** thread, not a target TID. The live [59b survey](../details/phase15_native_sysent/59b_thr_family_survey_20261019_194932.txt) found `thr_suspend(&{0,0})=-1`, consistent with a zero-timeout self-suspend. Probe 78a passes the created TID where a pointer is expected, so its central race cannot test the claimed freeze. It should be redesigned before any console run. The target-specific semantics of Sony's 632/633 variants remain unverified.
 
 **Status:** Probe 59b written, NEVER RUN.
 
