@@ -99,7 +99,7 @@ Evidence: findings/ATTACK_SURFACE.md, findings/FINDINGS.md.
 **Controlled corruption (3/3):** 518-case LayoutTests crash corpus replayed with no memory-safety death. Canvas UAF gives a confirmed bidirectional R/W channel over Canvas2D numeric fields (p553), and the FontFace UAF gives a JS-only heap-pointer disclosure (p563/p564) — two distinct browser-side primitives. Controlled WebProcess R/W (OOB read + OOB-window write) and on-device RIP control (forged vtable dispatch) are demonstrated, with the walk reproduced on a second retail 14.10 board (issue #295). The remaining absolute-VA blocker is the text-base landing mechanism (Lane_VA closed by the corrected V102 run).
 
 
-Evidence: [findings/WEBKIT_FINDINGS.md](https://github.com/ZigZagBoi1/V14.00-v14.23-Research/blob/master/findings/WEBKIT_FINDINGS.md), [findings/FONTFACE_RECLAIM_LEAK_14_10.md](findings/FONTFACE_RECLAIM_LEAK_14_10.md), [details/phase13_webkit/p553_canvas_uaf_rw_20261104_194910.txt](details/phase13_webkit/p553_canvas_uaf_rw_20261104_194910.txt).
+Evidence: [findings/WEBKIT_FINDINGS.md](https://github.com/ZigZagBoi1/V14.00-v14.23-Research/blob/master/findings/WEBKIT_FINDINGS.md), [findings/FONTFACE_RECLAIM_LEAK_14_10.md](../FONTFACE_RECLAIM_LEAK_14_10.md), [details/phase13_webkit/p553_canvas_uaf_rw_20261104_194910.txt](../details/phase13_webkit/p553_canvas_uaf_rw_20261104_194910.txt).
 
 #### Exploit infrastructure (5/5) — NEW
 

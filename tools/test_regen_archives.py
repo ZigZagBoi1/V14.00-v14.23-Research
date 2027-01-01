@@ -76,6 +76,30 @@ class RegenArchivesCheckTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("current", out)
 
+    def test_appending_a_stale_line_to_a_current_archive_is_detected(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(regen_archives.main([]), 0)
+        path = self.root / "findings" / "ALL_PROBES.md"
+        path.write_text(path.read_text(encoding="utf-8") + "- `extra.lua` (1 bytes)\n",
+                        encoding="utf-8")
+        code, out = self._check()
+        self.assertEqual(code, 1)
+        self.assertIn("ALL_PROBES.md: STALE", out)
+
+
+class CommittedArchiveTests(unittest.TestCase):
+    """The gate must check the real generated archives, not a fixture only."""
+
+    def test_committed_archives_are_current(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = regen_archives.main(["--check"])
+        self.assertEqual(
+            code, 0,
+            "committed archives are stale; regenerate with "
+            "python3 tools/regen_archives.py from a canonical LF checkout: "
+            + out.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

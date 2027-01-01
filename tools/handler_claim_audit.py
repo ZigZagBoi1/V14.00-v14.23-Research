@@ -213,7 +213,7 @@ def body_owner(starts: list[int], addr: int) -> int | None:
 
 
 def _capstone():
-    """Optional disassembler; the checks that need it are skipped without it."""
+    """Disassembler required by the claim-1 checks; absent means fail closed."""
     try:
         from capstone import CS_ARCH_X86, CS_MODE_64, Cs
     except ImportError:
@@ -471,17 +471,18 @@ def main(argv: list[str]) -> int:
 
     md = _capstone()
     if md is None:
+        # Fail closed: an unverifiable claim must never be counted as holding.
         add(
             "claim1-field-reads-owner",
             "the cited module-field reads occur in 608 only, not 593 or 660",
             "skipped: capstone not installed",
-            True,
+            False,
         )
         add(
             "claim1-copy-gate",
             "593 copies module layout only when priv_check(1) returns 0",
             "skipped: capstone not installed",
-            True,
+            False,
         )
     else:
         per_syscall = {}

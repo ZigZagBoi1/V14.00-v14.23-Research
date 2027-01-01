@@ -213,6 +213,15 @@ class StateToolTests(unittest.TestCase):
         self._run(["set", "notes=" + value])
         self.assertEqual(dict(state._read_state())["notes"], value)
 
+    def test_missing_state_markers_fail_closed_without_overwriting(self):
+        self._run(["set", "console=127.0.0.1:9026", "notes=calm"])
+        path = Path(state.STATE)
+        broken = path.read_text(encoding="utf-8").replace("<!-- STATE:BEGIN -->", "")
+        path.write_text(broken, encoding="utf-8")
+        with self.assertRaises(SystemExit):
+            self._run(["set", "notes=replaced"])
+        self.assertEqual(broken, path.read_text(encoding="utf-8"))
+
     def test_every_splitlines_separator_is_refused_in_state(self):
         self._run(["set", "notes=calm"])
         before = (self.root / "details" / "STATE.md").read_text(encoding="utf-8")

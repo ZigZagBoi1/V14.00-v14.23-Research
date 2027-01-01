@@ -70,4 +70,4 @@ reasoning lives under `findings/`. Dated captures use `<probe>_<YYYYMMDD>_<HHMMS
 | [`phase9_kaslr_defeat`](./phase9_kaslr_defeat/) | 23 |  |
 | [`stages`](./stages/) | 1 |  |
 
-> Totals: 3544 Lua, 97 JS, 402 HTML probe files across 62 types.
+> Totals: 3544 Lua, 123 JS, 434 HTML probe files across 63 types.

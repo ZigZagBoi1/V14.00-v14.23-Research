@@ -811,7 +811,7 @@ PS5 jailbreak targeting firmware 14.00/14.10. WebKit FontFace UAF → code execu
 - `zig-userland/scripts/parse_beacons.py` — parse beacon logs
 - `kernel-exploits/verified_offsets_14.22.md` — all struct offsets with sources
 - `kernel-exploits/ipmi_h5_exploitation_plan.md` — H5 race details
-- `CLAUDE.md` — full project guide (READ THIS TOO)
+- `README.md` — project overview and raw corpus summary
 
 ## Architecture (the R/W bridge we need to build)
 From Lapse exploit source analysis:
